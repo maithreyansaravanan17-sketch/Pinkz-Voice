@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pinkz Voice — Your Voice for a Healthier School</title>
+<title>Health Voice — Your Voice for a Healthier School</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@ tailwind.config = {
         'slide-in-up': 'slideInUp 0.4s ease-out',
         'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
         'shimmer': 'shimmer 1.5s linear infinite',
+        'spin-slow': 'spin 1s linear infinite',
       },
       keyframes: {
         fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
@@ -35,6 +36,7 @@ tailwind.config = {
         slideInUp: { '0%': { opacity: 0, transform: 'translateY(40px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
         pulseSoft: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
         shimmer: { '0%': { backgroundPosition: '-1000px 0' }, '100%': { backgroundPosition: '1000px 0' } },
+        spin: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
       },
       boxShadow: { 'soft': '0 4px 20px -4px rgba(0, 0, 0, 0.06)', 'glow': '0 0 0 4px rgba(31, 147, 182, 0.15)' }
     }
@@ -49,7 +51,6 @@ tailwind.config = {
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
   .dark ::-webkit-scrollbar-thumb { background: #384251; }
-  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   *:focus-visible { outline: 3px solid #1f93b6; outline-offset: 2px; border-radius: 6px; }
   .dark *:focus-visible { outline-color: #7acce0; }
   .skip-link { position: absolute; top: -40px; left: 8px; background: #1f93b6; color: white; padding: 10px 16px; border-radius: 8px; z-index: 100; font-weight: 600; transition: top 0.2s; }
@@ -93,6 +94,19 @@ tailwind.config = {
   @media print { .no-print { display: none !important; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
   .empty-icon { animation: pulseSoft 3s ease-in-out infinite; }
+
+  /* Form validation styles */
+  .field-error { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important; }
+  .error-msg { color: #ef4444; font-size: 0.75rem; margin-top: 4px; display: flex; align-items: center; gap: 4px; animation: fadeIn 0.2s ease-out; }
+  .dark .error-msg { color: #f87171; }
+
+  /* Spinner */
+  .spinner { border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; width: 16px; height: 16px; animation: spin 0.8s linear infinite; display: inline-block; }
+  .spinner-dark { border: 2px solid rgba(31, 147, 182, 0.2); border-top-color: #1f93b6; border-radius: 50%; width: 16px; height: 16px; animation: spin 0.8s linear infinite; display: inline-block; }
+
+  /* Skeleton loading */
+  .skeleton-line { background: linear-gradient(90deg, #eef2f5 25%, #dbe2e8 50%, #eef2f5 75%); background-size: 1000px 100%; animation: shimmer 1.5s linear infinite; border-radius: 6px; height: 16px; }
+  .dark .skeleton-line { background: linear-gradient(90deg, #313a47 25%, #414d5e 50%, #313a47 75%); background-size: 1000px 100%; }
 </style>
 </head>
 <body class="bg-ink-50 dark:bg-ink-950 text-ink-900 dark:text-ink-100 min-h-screen">
@@ -102,20 +116,20 @@ tailwind.config = {
 <header id="header" class="sticky top-0 z-40 glass bg-white/80 dark:bg-ink-900/80 border-b border-ink-200 dark:border-ink-800 no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
-      <a href="#" data-nav="home" class="flex items-center gap-2.5 group">
+      <a href="/home" data-nav="home" class="flex items-center gap-2.5 group">
         <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-teal-500 flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
         </div>
         <div class="hidden sm:block">
-          <div class="font-bold text-lg leading-tight">Pinkz Voice</div>
+          <div class="font-bold text-lg leading-tight">Health Voice</div>
           <div class="text-[10px] text-ink-500 dark:text-ink-400 leading-tight">A Healthier School</div>
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
-        <a href="#" data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Home</a>
-        <a href="#" data-nav="submit" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Submit Issue</a>
-        <a href="#" data-nav="track" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Track Status</a>
-        <a href="#" data-nav="admin" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors flex items-center gap-1.5">
+        <a href="/home" data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Home</a>
+        <a href="/submit" data-nav="submit" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Submit Issue</a>
+        <a href="/track" data-nav="track" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Track Status</a>
+        <a href="/admin" data-nav="admin" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors flex items-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           Admin
         </a>
@@ -132,19 +146,19 @@ tailwind.config = {
       </div>
     </div>
     <div id="mobileMenu" class="md:hidden hidden border-t border-ink-200 dark:border-ink-800 py-2 animate-fade-in-up">
-      <a href="#" data-nav="home" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="/home" data-nav="home" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         Home
       </a>
-      <a href="#" data-nav="submit" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="/submit" data-nav="submit" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
         Submit Issue
       </a>
-      <a href="#" data-nav="track" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="/track" data-nav="track" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         Track Status
       </a>
-      <a href="#" data-nav="admin" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="/admin" data-nav="admin" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         Admin Dashboard
       </a>
@@ -212,19 +226,6 @@ tailwind.config = {
                 <circle cx="265" cy="345" r="2.5" fill="white"/>
                 <ellipse cx="250" cy="395" rx="200" ry="10" fill="#1f93b6" opacity="0.15"/>
               </svg>
-
-              <div class="absolute top-[8%] left-[2%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1faf7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
-              </div>
-              <div class="absolute top-[18%] right-[4%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </div>
-              <div class="absolute bottom-[22%] right-[2%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <div class="absolute bottom-[12%] left-[6%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
             </div>
           </div>
         </div>
@@ -233,10 +234,10 @@ tailwind.config = {
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
       <div class="text-center mb-12">
-        <div class="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-3">WHY PINKZ VOICE</div>
+        <div class="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-3">WHY HEALTH VOICE</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Built for Trust, Speed & Action</h2>
         <p class="text-ink-600 dark:text-ink-400 max-w-2xl mx-auto">
-          Whether you're raising a concern or tracking its resolution, Pinkz Voice makes the process seamless, secure and student-friendly.
+          Whether you're raising a concern or tracking its resolution, Health Voice makes the process seamless, secure and student-friendly.
         </p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -284,51 +285,6 @@ tailwind.config = {
         </div>
       </div>
     </div>
-
-    <div class="bg-gradient-to-br from-primary-50 via-white to-teal-50 dark:from-ink-900 dark:via-ink-950 dark:to-ink-900 py-16 lg:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">What You Can Report</h2>
-          <p class="text-ink-600 dark:text-ink-400 max-w-2xl mx-auto">
-            Seven categories cover every health and hygiene concern in your school environment.
-          </p>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">🧹</div>
-            <h3 class="font-semibold text-sm">Cleanliness</h3>
-          </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">🚻</div>
-            <h3 class="font-semibold text-sm">Washroom Issues</h3>
-          </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">💧</div>
-            <h3 class="font-semibold text-sm">Drinking Water</h3>
-          </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">♻️</div>
-            <h3 class="font-semibold text-sm">Waste Management</h3>
-          </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">🏫</div>
-            <h3 class="font-semibold text-sm">Classroom Hygiene</h3>
-          </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">⚕️</div>
-            <h3 class="font-semibold text-sm">Health & Safety</h3>
-          </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">💬</div>
-            <h3 class="font-semibold text-sm">Suggestions</h3>
-          </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
-            <div class="text-4xl mb-3">📝</div>
-            <h3 class="font-semibold text-sm">Other</h3>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section id="page-submit" class="page">
@@ -360,7 +316,7 @@ tailwind.config = {
         </div>
       </div>
 
-      <form id="submitForm" class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8">
+      <form id="submitForm" class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8" novalidate>
 
         <div class="form-step active" data-step="1">
           <h2 class="text-xl font-bold mb-1">Tell us who's reporting</h2>
@@ -384,16 +340,17 @@ tailwind.config = {
 
           <div class="mb-5">
             <label class="block text-sm font-semibold mb-3">I am a <span class="text-red-500">*</span></label>
+            <div id="userTypeError"></div>
             <div class="grid grid-cols-2 gap-3">
               <label class="cursor-pointer">
-                <input type="radio" name="userType" value="Student" class="peer sr-only" required>
+                <input type="radio" name="userType" value="Student" class="peer sr-only">
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-primary-400 dark:hover:border-primary-500 peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/30 transition-all text-center">
                   <div class="text-3xl mb-1">🎒</div>
                   <div class="font-semibold text-sm">Student</div>
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="userType" value="Teacher" class="peer sr-only" required>
+                <input type="radio" name="userType" value="Teacher" class="peer sr-only">
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-primary-400 dark:hover:border-primary-500 peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/30 transition-all text-center">
                   <div class="text-3xl mb-1">👨‍🏫</div>
                   <div class="font-semibold text-sm">Teacher</div>
@@ -406,10 +363,12 @@ tailwind.config = {
             <div>
               <label for="name" class="block text-sm font-semibold mb-2">Full Name <span class="text-red-500">*</span></label>
               <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="e.g., Riya Patel">
+              <div id="nameError"></div>
             </div>
             <div>
               <label for="classDept" class="block text-sm font-semibold mb-2">Class / Department <span class="text-red-500">*</span></label>
               <input type="text" id="classDept" name="classDept" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="e.g., Grade 10-B">
+              <div id="classDeptError"></div>
             </div>
           </div>
 
@@ -427,7 +386,7 @@ tailwind.config = {
 
           <div class="mb-5">
             <label for="category" class="block text-sm font-semibold mb-2">Category <span class="text-red-500">*</span></label>
-            <select id="category" name="category" required class="custom-select w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all">
+            <select id="category" name="category" class="custom-select w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all">
               <option value="">Select a category</option>
               <option value="Cleanliness">🧹 Cleanliness</option>
               <option value="Washroom Issues">🚻 Washroom Issues</option>
@@ -437,21 +396,26 @@ tailwind.config = {
               <option value="Health & Safety">⚕️ Health & Safety</option>
               <option value="Other">📝 Other</option>
             </select>
+            <div id="categoryError"></div>
           </div>
 
           <div class="mb-5">
             <label for="description" class="block text-sm font-semibold mb-2">
               Description <span class="text-red-500">*</span>
-              <span class="text-xs font-normal text-ink-500 ml-2"><span id="charCount">0</span> / 1000 characters</span>
+              <span class="text-xs font-normal text-ink-500 ml-2">
+                <span id="charCount">0</span> / 1000 characters
+              </span>
             </label>
-            <textarea id="description" name="description" rows="6" maxlength="1000" required class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all resize-none" placeholder="Describe the issue in detail. Where is it located? When did you first notice it?"></textarea>
+            <textarea id="description" name="description" rows="6" maxlength="1000" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all resize-none" placeholder="Describe the issue in detail. Where is it located? When did you first notice it?"></textarea>
+            <div id="descriptionError"></div>
           </div>
 
           <div class="mb-5">
             <label class="block text-sm font-semibold mb-3">Priority Level <span class="text-red-500">*</span></label>
+            <div id="priorityError"></div>
             <div class="grid grid-cols-3 gap-3">
               <label class="cursor-pointer">
-                <input type="radio" name="priority" value="Low" class="peer sr-only" required>
+                <input type="radio" name="priority" value="Low" class="peer sr-only">
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-green-400 peer-checked:border-green-500 peer-checked:bg-green-50 dark:peer-checked:bg-green-900/30 transition-all text-center">
                   <div class="text-2xl mb-1">🟢</div>
                   <div class="font-semibold text-sm text-green-700 dark:text-green-300">Low</div>
@@ -459,7 +423,7 @@ tailwind.config = {
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="priority" value="Medium" class="peer sr-only" required>
+                <input type="radio" name="priority" value="Medium" class="peer sr-only">
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-yellow-400 peer-checked:border-yellow-500 peer-checked:bg-yellow-50 dark:peer-checked:bg-yellow-900/30 transition-all text-center">
                   <div class="text-2xl mb-1">🟡</div>
                   <div class="font-semibold text-sm text-yellow-700 dark:text-yellow-300">Medium</div>
@@ -467,7 +431,7 @@ tailwind.config = {
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="priority" value="High" class="peer sr-only" required>
+                <input type="radio" name="priority" value="High" class="peer sr-only">
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-red-400 peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-900/30 transition-all text-center">
                   <div class="text-2xl mb-1">🔴</div>
                   <div class="font-semibold text-sm text-red-700 dark:text-red-300">High</div>
@@ -498,9 +462,15 @@ tailwind.config = {
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               Back
             </button>
-            <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-primary-600 hover:from-teal-600 hover:to-primary-700 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Submit Issue
+            <button type="submit" id="submitBtn" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-primary-600 hover:from-teal-600 hover:to-primary-700 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+              <span id="submitBtnContent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Submit Issue
+              </span>
+              <span id="submitBtnLoading" class="hidden">
+                <span class="spinner"></span>
+                Submitting...
+              </span>
             </button>
           </div>
         </div>
@@ -549,7 +519,7 @@ tailwind.config = {
       <div class="mb-8 text-center animate-fade-in-up">
         <div class="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-3">REAL-TIME TRACKING</div>
         <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Track Your Issue</h1>
-        <p class="text-ink-600 dark:text-ink-400 max-w-xl mx-auto">Enter your unique Complaint ID to see live status updates.</p>
+        <p class="text-ink-600 dark:text-ink-400 max-w-xl mx-auto">Enter the unique Complaint ID you received after submitting. We'll show you real-time status updates from the Health Minister.</p>
       </div>
       <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8 mb-6">
         <label for="trackInput" class="block text-sm font-semibold mb-2">Complaint ID</label>
@@ -559,18 +529,25 @@ tailwind.config = {
             <input type="text" id="trackInput" placeholder="e.g., HV-8392" class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all font-mono">
           </div>
           <button id="trackBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            Track
+            <span id="trackBtnContent">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Track
+            </span>
+            <span id="trackBtnLoading" class="hidden">
+              <span class="spinner"></span>
+              Searching...
+            </span>
           </button>
         </div>
+        <p class="text-xs text-ink-500 dark:text-ink-400 mt-3">💡 Tip: Your ID looks like <code class="px-1.5 py-0.5 bg-ink-100 dark:bg-ink-900 rounded font-mono">HV-XXXX</code> and was shown right after you submitted an issue.</p>
       </div>
       <div id="trackResult" class="hidden"></div>
       <div id="trackEmpty" class="text-center py-12">
         <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4 empty-icon">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#657589" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
-        <h3 class="font-bold text-lg mb-2">No issue selected</h3>
-        <p class="text-ink-500 dark:text-ink-400 text-sm">Enter a Complaint ID above to view its status.</p>
+        <h3 class="font-bold text-lg mb-2">Ready to track your issue</h3>
+        <p class="text-ink-500 dark:text-ink-400 text-sm max-w-md mx-auto">Enter your Complaint ID above and press <kbd class="px-2 py-0.5 bg-ink-100 dark:bg-ink-900 rounded text-xs font-mono">Track</kbd>. Your issue status, category, and any public resolution remarks will appear here.</p>
       </div>
     </div>
   </section>
@@ -593,9 +570,15 @@ tailwind.config = {
               <label for="loginPass" class="block text-sm font-semibold mb-2">Password</label>
               <input type="password" id="loginPass" name="password" required autocomplete="new-password" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter password">
             </div>
-            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all">
-              Sign In
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <button type="submit" id="loginBtn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all">
+              <span id="loginBtnContent">
+                Sign In
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="inline ml-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+              <span id="loginBtnLoading" class="hidden">
+                <span class="spinner"></span>
+                Signing in...
+              </span>
             </button>
           </form>
         </div>
@@ -605,7 +588,7 @@ tailwind.config = {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h1 class="text-2xl sm:text-3xl font-extrabold mb-1">Command Center</h1>
-            <p class="text-sm text-ink-500 dark:text-ink-400">Welcome back, Maithreyan. Here's your daily overview.</p>
+            <p class="text-sm text-ink-500 dark:text-ink-400">Welcome back, <span id="adminGreeting" class="font-semibold text-ink-700 dark:text-ink-200">Admin</span>. Here's your daily overview.</p>
           </div>
           <div class="flex items-center gap-3">
             <div class="hidden sm:flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400">
@@ -619,7 +602,14 @@ tailwind.config = {
           </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div id="kpiSkeleton" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+        </div>
+
+        <div id="kpiCards" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
             <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center mb-3">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -650,7 +640,12 @@ tailwind.config = {
           </div>
         </div>
 
-        <div class="grid lg:grid-cols-2 gap-4 mb-6">
+        <div id="chartsSkeleton" class="hidden grid lg:grid-cols-2 gap-4 mb-6">
+          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-80"><div class="skeleton-line w-1/3 mb-4"></div><div class="skeleton-line w-full h-48"></div></div>
+          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-80"><div class="skeleton-line w-1/3 mb-4"></div><div class="skeleton-line w-full h-48"></div></div>
+        </div>
+
+        <div id="chartsContainer" class="hidden grid lg:grid-cols-2 gap-4 mb-6">
           <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
             <h3 class="font-bold mb-4 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
@@ -735,14 +730,14 @@ tailwind.config = {
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
             </div>
             <h3 class="font-bold text-lg mb-1">No issues yet</h3>
-            <p class="text-sm text-ink-500 dark:text-ink-400">Submitted issues will appear here once students or teachers report them.</p>
+            <p class="text-sm text-ink-500 dark:text-ink-400 max-w-sm mx-auto">When students or teachers submit issues through the form, they'll show up here. You'll be able to update their status, add notes, and respond publicly.</p>
           </div>
           <div id="ticketNoMatch" class="hidden p-12 text-center">
             <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </div>
             <h3 class="font-bold text-lg mb-1">No matching issues</h3>
-            <p class="text-sm text-ink-500 dark:text-ink-400">Try adjusting your filters or search terms.</p>
+            <p class="text-sm text-ink-500 dark:text-ink-400">Try adjusting your filters or search terms above.</p>
           </div>
         </div>
       </div>
@@ -758,7 +753,7 @@ tailwind.config = {
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-teal-500 flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
           </div>
-          <span class="font-bold text-lg">Pinkz Voice</span>
+          <span class="font-bold text-lg">Health Voice</span>
         </div>
         <p class="text-sm text-ink-600 dark:text-ink-400 mb-3 max-w-md">
           Empowering students and teachers to build a cleaner, healthier, and safer school environment — one voice at a time.
@@ -768,10 +763,10 @@ tailwind.config = {
       <div>
         <h4 class="font-bold text-sm mb-3">Quick Links</h4>
         <ul class="space-y-2 text-sm text-ink-600 dark:text-ink-400">
-          <li><a href="#" data-nav="home" class="hover:text-primary-600 transition-colors">Home</a></li>
-          <li><a href="#" data-nav="submit" class="hover:text-primary-600 transition-colors">Submit Issue</a></li>
-          <li><a href="#" data-nav="track" class="hover:text-primary-600 transition-colors">Track Status</a></li>
-          <li><a href="#" data-nav="admin" class="hover:text-primary-600 transition-colors">Admin Login</a></li>
+          <li><a href="/home" data-nav="home" class="hover:text-primary-600 transition-colors">Home</a></li>
+          <li><a href="/submit" data-nav="submit" class="hover:text-primary-600 transition-colors">Submit Issue</a></li>
+          <li><a href="/track" data-nav="track" class="hover:text-primary-600 transition-colors">Track Status</a></li>
+          <li><a href="/admin" data-nav="admin" class="hover:text-primary-600 transition-colors">Admin Login</a></li>
         </ul>
       </div>
       <div>
@@ -789,7 +784,7 @@ tailwind.config = {
       </div>
     </div>
     <div class="pt-6 border-t border-ink-200 dark:border-ink-800 text-center text-xs text-ink-500 dark:text-ink-400">
-      <p>© 2026 Pinkz Voice Initiative. Built with 💙 for a Healthier School.</p>
+      <p>© 2026 Health Voice Initiative. Built with 💙 for a Healthier School.</p>
     </div>
   </div>
 </footer>
@@ -818,10 +813,11 @@ const STORAGE = {
   issues: 'hv_issues',
   theme: 'hv_theme',
   admin: 'hv_admin',
+  adminName: 'hv_admin_name',
   version: 'hv_version'
 };
 
-const APP_VERSION = '2.0.0-clean';
+const APP_VERSION = '3.0.0-fixes';
 
 const ADMIN_CREDENTIALS = {
   username: 'Pinkz',
@@ -834,14 +830,13 @@ let state = {
   filters: { category: '', status: '', priority: '', search: '' },
   sortBy: 'date',
   currentStep: 1,
-  isAnonymous: false
+  isAnonymous: false,
+  loggedInUser: null
 };
 
-// Check app version - if updated, clear stale data
 function checkVersion() {
   const savedVersion = localStorage.getItem(STORAGE.version);
   if (savedVersion !== APP_VERSION) {
-    // Clear all stale data from previous versions
     localStorage.removeItem('hv_issues');
     localStorage.setItem(STORAGE.version, APP_VERSION);
     state.issues = [];
@@ -854,16 +849,11 @@ function loadIssues() {
   if (stored) {
     try {
       const parsed = JSON.parse(stored);
-      // Double-check: if data exists and has the old demo IDs, wipe it
       if (Array.isArray(parsed) && parsed.length > 0) {
         const hasOldDemo = parsed.some(i =>
           ['HV-8392', 'HV-1043', 'HV-7720', 'HV-2156', 'HV-3491', 'HV-5602'].includes(i.id)
         );
-        if (hasOldDemo) {
-          state.issues = [];
-          saveIssues();
-          return;
-        }
+        if (hasOldDemo) { state.issues = []; saveIssues(); return; }
       }
       state.issues = parsed;
       return;
@@ -873,23 +863,18 @@ function loadIssues() {
   saveIssues();
 }
 
-function saveIssues() {
-  localStorage.setItem(STORAGE.issues, JSON.stringify(state.issues));
-}
+function saveIssues() { localStorage.setItem(STORAGE.issues, JSON.stringify(state.issues)); }
 
 function initTheme() {
   const saved = localStorage.getItem(STORAGE.theme);
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const theme = saved || (prefersDark ? 'dark' : 'light');
-  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.classList.toggle('dark', (saved || (prefersDark ? 'dark' : 'light')) === 'dark');
 }
 
 function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   localStorage.setItem(STORAGE.theme, isDark ? 'dark' : 'light');
-  if (state.currentPage === 'admin' && isAdminLoggedIn()) {
-    setTimeout(renderCharts, 50);
-  }
+  if (state.currentPage === 'admin' && isAdminLoggedIn()) setTimeout(renderCharts, 50);
 }
 
 function navigate(page) {
@@ -901,11 +886,18 @@ function navigate(page) {
   document.getElementById('menuIcon').classList.remove('hidden');
   document.getElementById('closeIcon').classList.add('hidden');
   document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+  window.history.pushState({}, '', `/${page}`);
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (page === 'admin' && isAdminLoggedIn()) {
-    renderDashboard();
-  }
+  if (page === 'admin' && isAdminLoggedIn()) renderDashboard();
 }
+
+function handleRouting() {
+  const path = window.location.pathname.replace('/', '') || 'home';
+  const validPages = ['home', 'submit', 'track', 'admin'];
+  if (validPages.includes(path)) navigate(path);
+}
+
+window.addEventListener('popstate', handleRouting);
 
 let toastTimeout;
 function showToast(type, title, message) {
@@ -926,6 +918,29 @@ function showToast(type, title, message) {
 }
 function hideToast() { document.getElementById('toast').classList.remove('show'); }
 
+/* ===== VALIDATION ===== */
+function showFieldError(fieldId, errorId, message) {
+  const field = document.getElementById(fieldId);
+  const error = document.getElementById(errorId);
+  if (field) field.classList.add('field-error');
+  if (error) error.innerHTML = `<div class="error-msg"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>${message}</div>`;
+}
+function clearFieldError(fieldId, errorId) {
+  const field = document.getElementById(fieldId);
+  const error = document.getElementById(errorId);
+  if (field) field.classList.remove('field-error');
+  if (error) error.innerHTML = '';
+}
+function clearAllErrors() {
+  clearFieldError('name', 'nameError');
+  clearFieldError('classDept', 'classDeptError');
+  clearFieldError('category', 'categoryError');
+  clearFieldError('description', 'descriptionError');
+  const ue = document.getElementById('userTypeError'); if (ue) ue.innerHTML = '';
+  const pe = document.getElementById('priorityError'); if (pe) pe.innerHTML = '';
+}
+
+/* ===== STEPS ===== */
 function setStep(step) {
   state.currentStep = step;
   document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
@@ -944,63 +959,56 @@ function setStep(step) {
       circle.textContent = stepNum;
     }
   });
-  const fill = ((step - 1) / 2) * 100;
-  document.getElementById('progressFill').style.width = fill + '%';
+  document.getElementById('progressFill').style.width = ((step - 1) / 2) * 100 + '%';
   if (step === 3) renderReview();
 }
 
 function validateStep(step) {
+  clearAllErrors();
+  let valid = true;
   if (step === 1) {
     const userType = document.querySelector('input[name="userType"]:checked');
-    if (!userType) { showToast('error', 'Missing Info', 'Please select if you are a Student or Teacher.'); return false; }
+    if (!userType) {
+      const ue = document.getElementById('userTypeError');
+      ue.innerHTML = `<div class="error-msg"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Please select whether you are a Student or Teacher.</div>`;
+      valid = false;
+    }
     if (!state.isAnonymous) {
       const name = document.getElementById('name').value.trim();
       const cls = document.getElementById('classDept').value.trim();
-      if (!name) { showToast('error', 'Missing Info', 'Please enter your name.'); return false; }
-      if (!cls) { showToast('error', 'Missing Info', 'Please enter your class/department.'); return false; }
+      if (!name) { showFieldError('name', 'nameError', 'Please enter your full name.'); valid = false; }
+      if (!cls) { showFieldError('classDept', 'classDeptError', 'Please enter your class or department.'); valid = false; }
     }
   }
   if (step === 2) {
     const cat = document.getElementById('category').value;
     const desc = document.getElementById('description').value.trim();
     const prio = document.querySelector('input[name="priority"]:checked');
-    if (!cat) { showToast('error', 'Missing Info', 'Please select a category.'); return false; }
-    if (desc.length < 10) { showToast('error', 'Missing Info', 'Please provide a description (min 10 characters).'); return false; }
-    if (!prio) { showToast('error', 'Missing Info', 'Please select a priority level.'); return false; }
+    if (!cat) { showFieldError('category', 'categoryError', 'Please select a category.'); valid = false; }
+    if (desc.length < 10) { showFieldError('description', 'descriptionError', 'Please provide at least 10 characters of description.'); valid = false; }
+    if (!prio) {
+      const pe = document.getElementById('priorityError');
+      pe.innerHTML = `<div class="error-msg"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Please select a priority level.</div>`;
+      valid = false;
+    }
   }
-  return true;
+  if (!valid) showToast('error', 'Please fix the errors', 'Some required fields are missing or invalid.');
+  return valid;
 }
 
 function renderReview() {
   const data = gatherFormData();
   const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
   const prioColor = { 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' };
-  const html = `
+  document.getElementById('reviewContent').innerHTML = `
     <div class="grid sm:grid-cols-2 gap-3">
-      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
-        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">User Type</div>
-        <div class="font-bold">${data.userType === 'Student' ? '🎒' : '👨‍🏫'} ${data.userType}</div>
-      </div>
-      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
-        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Identity</div>
-        <div class="font-bold text-sm">${data.anonymous ? '🔒 Anonymous' : '👤 ' + data.name}</div>
-        ${!data.anonymous ? `<div class="text-xs text-ink-500">${data.classDept}</div>` : ''}
-      </div>
-      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
-        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div>
-        <div class="font-bold">${catEmoji[data.category] || '📝'} ${data.category}</div>
-      </div>
-      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
-        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div>
-        <div><span class="badge ${prioColor[data.priority]}">${data.priority}</span></div>
-      </div>
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">User Type</div><div class="font-bold">${data.userType === 'Student' ? '🎒' : '👨‍🏫'} ${data.userType}</div></div>
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Identity</div><div class="font-bold text-sm">${data.anonymous ? '🔒 Anonymous' : '👤 ' + data.name}</div>${!data.anonymous ? `<div class="text-xs text-ink-500">${data.classDept}</div>` : ''}</div>
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div><div class="font-bold">${catEmoji[data.category] || '📝'} ${data.category}</div></div>
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div><div><span class="badge ${prioColor[data.priority]}">${data.priority}</span></div></div>
     </div>
-    <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
-      <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Description</div>
-      <div class="text-sm">${escapeHtml(data.description)}</div>
-    </div>
+    <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Description</div><div class="text-sm">${escapeHtml(data.description)}</div></div>
   `;
-  document.getElementById('reviewContent').innerHTML = html;
 }
 
 function gatherFormData() {
@@ -1016,7 +1024,23 @@ function gatherFormData() {
   };
 }
 
-function generateId() { return 'HV-' + Math.floor(1000 + Math.random() * 9000); }
+/* ===== DYNAMIC UNIQUE ID GENERATOR ===== */
+function generateId() {
+  // Get all existing IDs to ensure uniqueness
+  const existingIds = new Set(state.issues.map(i => i.id));
+  let newId;
+  let attempts = 0;
+  do {
+    newId = 'HV-' + Math.floor(1000 + Math.random() * 9000);
+    attempts++;
+  } while (existingIds.has(newId) && attempts < 100);
+  // Fallback to timestamp-based if we somehow get 100 collisions
+  if (existingIds.has(newId)) {
+    newId = 'HV-' + Date.now().toString().slice(-6);
+  }
+  return newId;
+}
+
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
@@ -1030,6 +1054,8 @@ function resetForm() {
   document.getElementById('name').required = true;
   document.getElementById('classDept').required = true;
   document.getElementById('anonymousNote').textContent = 'Your identity will remain completely hidden from the administration.';
+  document.getElementById('charCount').textContent = '0';
+  clearAllErrors();
   setStep(1);
   document.querySelectorAll('.form-step, #submitSuccess').forEach(el => {
     if (el.id === 'submitSuccess') el.classList.add('hidden');
@@ -1038,23 +1064,36 @@ function resetForm() {
   document.querySelector('.form-step[data-step="1"]').classList.add('active');
 }
 
+/* ===== TRACKER ===== */
 function searchIssue(id) {
   const input = (id || document.getElementById('trackInput').value.trim()).toUpperCase();
   if (!input) { showToast('error', 'Empty Field', 'Please enter a Complaint ID.'); return; }
-  const issue = state.issues.find(i => i.id.toUpperCase() === input);
-  if (!issue) {
-    document.getElementById('trackResult').classList.add('hidden');
-    document.getElementById('trackEmpty').innerHTML = `
-      <div class="inline-flex w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/40 items-center justify-center mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
-      </div>
-      <h3 class="font-bold text-lg mb-2">Issue Not Found</h3>
-      <p class="text-ink-500 dark:text-ink-400 text-sm">No issue matches the ID "<strong>${escapeHtml(input)}</strong>". Please check and try again.</p>
-    `;
-    document.getElementById('trackEmpty').classList.remove('hidden');
-    return;
-  }
-  renderTrackResult(issue);
+
+  // Show loading
+  document.getElementById('trackBtnContent').classList.add('hidden');
+  document.getElementById('trackBtnLoading').classList.remove('hidden');
+  document.getElementById('trackBtn').disabled = true;
+
+  setTimeout(() => {
+    const issue = state.issues.find(i => i.id.toUpperCase() === input);
+    document.getElementById('trackBtnContent').classList.remove('hidden');
+    document.getElementById('trackBtnLoading').classList.add('hidden');
+    document.getElementById('trackBtn').disabled = false;
+
+    if (!issue) {
+      document.getElementById('trackResult').classList.add('hidden');
+      document.getElementById('trackEmpty').innerHTML = `
+        <div class="inline-flex w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/40 items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Issue Not Found</h3>
+        <p class="text-ink-500 dark:text-ink-400 text-sm">No issue matches the ID "<strong>${escapeHtml(input)}</strong>". Please check and try again.</p>
+      `;
+      document.getElementById('trackEmpty').classList.remove('hidden');
+      return;
+    }
+    renderTrackResult(issue);
+  }, 400);
 }
 
 function renderTrackResult(issue) {
@@ -1066,6 +1105,7 @@ function renderTrackResult(issue) {
   const date = new Date(issue.date);
   const dateStr = date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const adminName = state.loggedInUser || 'Maithreyan';
 
   const privacyBlocked = issue.anonymous;
   const descriptionHtml = privacyBlocked
@@ -1076,12 +1116,9 @@ function renderTrackResult(issue) {
           <div class="text-yellow-700 dark:text-yellow-300">This issue was submitted anonymously. Description is hidden from public tracking to protect the reporter.</div>
         </div>
       </div>`
-    : `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
-        <div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div>
-        <p class="text-sm">${escapeHtml(issue.description)}</p>
-      </div>`;
+    : `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div><p class="text-sm">${escapeHtml(issue.description)}</p></div>`;
 
-  const html = `
+  document.getElementById('trackResult').innerHTML = `
     <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8 animate-fade-in-up">
       <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
         <div>
@@ -1131,24 +1168,30 @@ function renderTrackResult(issue) {
             <div class="font-bold text-green-800 dark:text-green-200">Resolution Remark</div>
           </div>
           <p class="text-sm text-green-700 dark:text-green-300">${escapeHtml(issue.resolutionNote)}</p>
-          <div class="text-xs text-green-600 dark:text-green-400 mt-2 italic">— Maithreyan, Health Minister</div>
+          <div class="text-xs text-green-600 dark:text-green-400 mt-2 italic">— ${escapeHtml(adminName)}, Health Minister</div>
         </div>` : ''}
     </div>
   `;
-  document.getElementById('trackResult').innerHTML = html;
   document.getElementById('trackResult').classList.remove('hidden');
 }
 
+/* ===== ADMIN ===== */
 function isAdminLoggedIn() { return sessionStorage.getItem(STORAGE.admin) === '1'; }
+
 function loginAdmin(user, pass) {
   if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
     sessionStorage.setItem(STORAGE.admin, '1');
+    sessionStorage.setItem(STORAGE.adminName, user);
+    state.loggedInUser = user;
     return true;
   }
   return false;
 }
+
 function logoutAdmin() {
   sessionStorage.removeItem(STORAGE.admin);
+  sessionStorage.removeItem(STORAGE.adminName);
+  state.loggedInUser = null;
   document.getElementById('adminDashboard').classList.add('hidden');
   document.getElementById('adminLogin').classList.remove('hidden');
   document.getElementById('loginUser').value = '';
@@ -1167,17 +1210,50 @@ function renderDashboard() {
   document.getElementById('adminLogin').classList.add('hidden');
   document.getElementById('adminDashboard').classList.remove('hidden');
 
-  const total = state.issues.length;
-  const pending = state.issues.filter(i => i.status === 'Pending').length;
-  const progress = state.issues.filter(i => i.status === 'In Progress').length;
-  const resolved = state.issues.filter(i => i.status === 'Resolved').length;
-  document.getElementById('kpiTotal').textContent = total;
-  document.getElementById('kpiPending').textContent = pending;
-  document.getElementById('kpiProgress').textContent = progress;
-  document.getElementById('kpiResolved').textContent = resolved;
+  // Set dynamic admin name
+  const adminName = state.loggedInUser || sessionStorage.getItem(STORAGE.adminName) || 'Admin';
+  document.getElementById('adminGreeting').textContent = adminName;
 
-  renderCharts();
-  renderTickets();
+  // Show skeletons briefly to indicate loading
+  document.getElementById('kpiSkeleton').classList.remove('hidden');
+  document.getElementById('chartsSkeleton').classList.remove('hidden');
+  document.getElementById('kpiCards').classList.add('hidden');
+  document.getElementById('chartsContainer').classList.add('hidden');
+
+  setTimeout(() => {
+    const total = state.issues.length;
+    const pending = state.issues.filter(i => i.status === 'Pending').length;
+    const progress = state.issues.filter(i => i.status === 'In Progress').length;
+    const resolved = state.issues.filter(i => i.status === 'Resolved').length;
+
+    // Animate numbers
+    animateNumber('kpiTotal', total);
+    animateNumber('kpiPending', pending);
+    animateNumber('kpiProgress', progress);
+    animateNumber('kpiResolved', resolved);
+
+    document.getElementById('kpiSkeleton').classList.add('hidden');
+    document.getElementById('chartsSkeleton').classList.add('hidden');
+    document.getElementById('kpiCards').classList.remove('hidden');
+    document.getElementById('chartsContainer').classList.remove('hidden');
+
+    renderCharts();
+    renderTickets();
+    document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  }, 300);
+}
+
+function animateNumber(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (target === 0) { el.textContent = '0'; return; }
+  let current = 0;
+  const step = Math.max(1, Math.ceil(target / 20));
+  const interval = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(interval); }
+    el.textContent = current;
+  }, 30);
 }
 
 function renderCharts() {
@@ -1186,24 +1262,17 @@ function renderCharts() {
   const isDark = document.documentElement.classList.contains('dark');
 
   if (categoryChart) categoryChart.destroy();
-  const ctx1 = document.getElementById('categoryChart').getContext('2d');
-  categoryChart = new Chart(ctx1, {
+  categoryChart = new Chart(document.getElementById('categoryChart').getContext('2d'), {
     type: 'doughnut',
     data: {
       labels: cats,
-      datasets: [{
-        data: catCounts,
-        backgroundColor: ['#1f93b6', '#1faf7a', '#f59e0b', '#a855f7', '#ec4899', '#ef4444', '#64748b'],
-        borderWidth: 0,
-        hoverOffset: 8
-      }]
+      datasets: [{ data: catCounts, backgroundColor: ['#1f93b6', '#1faf7a', '#f59e0b', '#a855f7', '#ec4899', '#ef4444', '#64748b'], borderWidth: 0, hoverOffset: 8 }]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
+      responsive: true, maintainAspectRatio: false,
       plugins: {
         legend: { position: 'right', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11, family: 'Plus Jakarta Sans' }, padding: 10, boxWidth: 12 } },
-        tooltip: { backgroundColor: isDark ? '#21262f' : '#1f2937', padding: 12, cornerRadius: 8, titleFont: { family: 'Plus Jakarta Sans' }, bodyFont: { family: 'Plus Jakarta Sans' } }
+        tooltip: { backgroundColor: isDark ? '#21262f' : '#1f2937', padding: 12, cornerRadius: 8 }
       },
       cutout: '65%'
     }
@@ -1223,8 +1292,7 @@ function renderCharts() {
   });
 
   if (resolutionChart) resolutionChart.destroy();
-  const ctx2 = document.getElementById('resolutionChart').getContext('2d');
-  resolutionChart = new Chart(ctx2, {
+  resolutionChart = new Chart(document.getElementById('resolutionChart').getContext('2d'), {
     type: 'bar',
     data: {
       labels: months,
@@ -1234,8 +1302,7 @@ function renderCharts() {
       ]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
+      responsive: true, maintainAspectRatio: false,
       plugins: {
         legend: { position: 'top', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11, family: 'Plus Jakarta Sans' }, boxWidth: 12 } },
         tooltip: { backgroundColor: isDark ? '#21262f' : '#1f2937', padding: 12, cornerRadius: 8 }
@@ -1262,9 +1329,8 @@ function getFilteredIssues() {
       (i.name || '').toLowerCase().includes(s)
     );
   }
-  if (state.sortBy === 'date') {
-    filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-  } else if (state.sortBy === 'priority') {
+  if (state.sortBy === 'date') filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+  else if (state.sortBy === 'priority') {
     const order = { 'High': 0, 'Medium': 1, 'Low': 2 };
     filtered.sort((a, b) => order[a.priority] - order[b.priority]);
   }
@@ -1286,7 +1352,6 @@ function renderTickets() {
     ticketNoMatch.classList.add('hidden');
     return;
   }
-
   if (filtered.length === 0) {
     ticketContent.classList.add('hidden');
     ticketEmpty.classList.add('hidden');
@@ -1348,14 +1413,10 @@ function renderTickets() {
           </div>
           <span class="badge ${prioBadge[i.priority]}">${i.priority}</span>
         </div>
-        <div class="flex items-center gap-2 mb-2 text-sm">
-          ${catEmoji[i.category]} <span class="font-medium">${i.category}</span>
-        </div>
+        <div class="flex items-center gap-2 mb-2 text-sm">${catEmoji[i.category]} <span class="font-medium">${i.category}</span></div>
         <div class="text-xs text-ink-600 dark:text-ink-400 mb-2 line-clamp-2">${escapeHtml(i.description)}</div>
         <div class="flex items-center justify-between">
-          <div class="text-xs">
-            <div class="font-medium">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div>
-          </div>
+          <div class="text-xs"><div class="font-medium">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div></div>
           <span class="badge ${statusBadge[i.status]}">${i.status}</span>
         </div>
       </div>
@@ -1378,7 +1439,7 @@ function openTicketModal(id) {
   const d = new Date(issue.date);
   const ds = d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
-  const html = `
+  document.getElementById('modalBody').innerHTML = `
     <div class="p-6 sm:p-8">
       <div class="flex items-start justify-between gap-3 mb-5 pb-5 border-b border-ink-200 dark:border-ink-700">
         <div>
@@ -1391,23 +1452,10 @@ function openTicketModal(id) {
         </button>
       </div>
       <div class="grid sm:grid-cols-2 gap-3 mb-5">
-        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
-          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div>
-          <div class="font-bold">${catEmoji[issue.category]} ${issue.category}</div>
-        </div>
-        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
-          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div>
-          <div><span class="badge ${prioBadge[issue.priority]}">${issue.priority}</span></div>
-        </div>
-        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
-          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Reporter</div>
-          <div class="font-bold text-sm">${issue.anonymous ? '🔒 Anonymous' : escapeHtml(issue.name)}</div>
-          <div class="text-xs text-ink-500">${escapeHtml(issue.classDept || '')} • ${issue.userType}</div>
-        </div>
-        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
-          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Current Status</div>
-          <div class="font-bold text-sm">${issue.status}</div>
-        </div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div><div class="font-bold">${catEmoji[issue.category]} ${issue.category}</div></div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div><div><span class="badge ${prioBadge[issue.priority]}">${issue.priority}</span></div></div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Reporter</div><div class="font-bold text-sm">${issue.anonymous ? '🔒 Anonymous' : escapeHtml(issue.name)}</div><div class="text-xs text-ink-500">${escapeHtml(issue.classDept || '')} • ${issue.userType}</div></div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Current Status</div><div class="font-bold text-sm">${issue.status}</div></div>
       </div>
       <div class="mb-5">
         <div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div>
@@ -1440,7 +1488,6 @@ function openTicketModal(id) {
       </div>
     </div>
   `;
-  document.getElementById('modalBody').innerHTML = html;
   document.getElementById('modal').classList.add('show');
   document.body.style.overflow = 'hidden';
 }
@@ -1465,11 +1512,16 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
+/* ===== INIT ===== */
 document.addEventListener('DOMContentLoaded', () => {
-  // Run version check FIRST to clear any stale data from previous versions
   checkVersion();
   initTheme();
   loadIssues();
+
+  // Restore logged-in user
+  if (isAdminLoggedIn()) {
+    state.loggedInUser = sessionStorage.getItem(STORAGE.adminName) || 'Admin';
+  }
 
   document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
@@ -1486,6 +1538,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('click', e => { e.preventDefault(); navigate(el.dataset.nav); });
   });
 
+  // Anonymous toggle
   document.getElementById('anonymousToggle').addEventListener('change', e => {
     state.isAnonymous = e.target.checked;
     const fields = document.getElementById('identityFields');
@@ -1495,6 +1548,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('name').required = false;
       document.getElementById('classDept').required = false;
       document.getElementById('anonymousNote').innerHTML = '<strong class="text-primary-700 dark:text-primary-300">✓ Anonymous mode active.</strong> Your identity will not be recorded or stored.';
+      clearFieldError('name', 'nameError');
+      clearFieldError('classDept', 'classDeptError');
     } else {
       fields.style.opacity = '1';
       fields.style.pointerEvents = 'auto';
@@ -1504,9 +1559,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  document.getElementById('description').addEventListener('input', e => {
-    document.getElementById('charCount').textContent = e.target.value.length;
+  // Real-time character counter
+  const descEl = document.getElementById('description');
+  const charCountEl = document.getElementById('charCount');
+  descEl.addEventListener('input', () => {
+    charCountEl.textContent = descEl.value.length;
+    if (descEl.value.trim().length >= 10) clearFieldError('description', 'descriptionError');
   });
+  document.getElementById('category').addEventListener('change', () => clearFieldError('category', 'categoryError'));
+  document.getElementById('name').addEventListener('input', () => clearFieldError('name', 'nameError'));
+  document.getElementById('classDept').addEventListener('input', () => clearFieldError('classDept', 'classDeptError'));
+  document.querySelectorAll('input[name="userType"]').forEach(el => el.addEventListener('change', () => {
+    const ue = document.getElementById('userTypeError'); if (ue) ue.innerHTML = '';
+  }));
+  document.querySelectorAll('input[name="priority"]').forEach(el => el.addEventListener('change', () => {
+    const pe = document.getElementById('priorityError'); if (pe) pe.innerHTML = '';
+  }));
 
   document.querySelectorAll('.btn-next').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1520,36 +1588,45 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => { setStep(state.currentStep - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   });
 
+  // Form submit with loading state
   document.getElementById('submitForm').addEventListener('submit', e => {
     e.preventDefault();
     const data = gatherFormData();
     const newId = generateId();
     const issue = {
-      id: newId,
-      ...data,
+      id: newId, ...data,
       status: 'Pending',
       date: new Date().toISOString(),
       adminNote: '',
       resolutionNote: ''
     };
-    state.issues.unshift(issue);
-    saveIssues();
-    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-    document.getElementById('submitSuccess').classList.remove('hidden');
-    document.getElementById('generatedId').textContent = '#' + newId;
-    document.getElementById('progressFill').style.width = '100%';
-    document.querySelectorAll('.step-circle').forEach(c => {
-      c.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
-      c.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-    });
-    showToast('success', 'Issue Submitted!', `Your Complaint ID is ${newId}`);
+
+    // Show loading
+    document.getElementById('submitBtnContent').classList.add('hidden');
+    document.getElementById('submitBtnLoading').classList.remove('hidden');
+    document.getElementById('submitBtn').disabled = true;
+
+    setTimeout(() => {
+      state.issues.unshift(issue);
+      saveIssues();
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('submitSuccess').classList.remove('hidden');
+      document.getElementById('generatedId').textContent = '#' + newId;
+      document.getElementById('progressFill').style.width = '100%';
+      document.querySelectorAll('.step-circle').forEach(c => {
+        c.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
+        c.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      });
+      document.getElementById('submitBtnContent').classList.remove('hidden');
+      document.getElementById('submitBtnLoading').classList.add('hidden');
+      document.getElementById('submitBtn').disabled = false;
+      showToast('success', 'Issue Submitted!', `Your Complaint ID is ${newId}`);
+    }, 600);
   });
 
   document.getElementById('copyIdBtn').addEventListener('click', () => {
     const id = document.getElementById('generatedId').textContent;
-    navigator.clipboard.writeText(id).then(() => {
-      showToast('success', 'Copied!', 'Complaint ID copied to clipboard.');
-    }).catch(() => { showToast('info', 'Copy', id); });
+    navigator.clipboard.writeText(id).then(() => showToast('success', 'Copied!', 'Complaint ID copied to clipboard.')).catch(() => showToast('info', 'Copy', id));
   });
 
   document.getElementById('trackNowBtn').addEventListener('click', () => {
@@ -1562,17 +1639,29 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('trackBtn').addEventListener('click', () => searchIssue());
   document.getElementById('trackInput').addEventListener('keypress', e => { if (e.key === 'Enter') searchIssue(); });
 
+  // Login with loading state
   document.getElementById('loginForm').addEventListener('submit', e => {
     e.preventDefault();
     const u = document.getElementById('loginUser').value.trim();
     const p = document.getElementById('loginPass').value;
-    if (loginAdmin(u, p)) {
-      showToast('success', 'Welcome Back', 'Signed in successfully.');
-      renderDashboard();
-    } else {
-      showToast('error', 'Login Failed', 'Invalid credentials. Please try again.');
-    }
+
+    document.getElementById('loginBtnContent').classList.add('hidden');
+    document.getElementById('loginBtnLoading').classList.remove('hidden');
+    document.getElementById('loginBtn').disabled = true;
+
+    setTimeout(() => {
+      if (loginAdmin(u, p)) {
+        showToast('success', 'Welcome Back', 'Signed in successfully.');
+        renderDashboard();
+      } else {
+        showToast('error', 'Login Failed', 'Invalid credentials. Please try again.');
+      }
+      document.getElementById('loginBtnContent').classList.remove('hidden');
+      document.getElementById('loginBtnLoading').classList.add('hidden');
+      document.getElementById('loginBtn').disabled = false;
+    }, 500);
   });
+
   document.getElementById('logoutBtn').addEventListener('click', logoutAdmin);
 
   document.getElementById('adminSearch').addEventListener('input', e => { state.filters.search = e.target.value; renderTickets(); });
@@ -1586,6 +1675,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Handle initial route
+  handleRouting();
 
   if (isAdminLoggedIn()) renderDashboard();
 });
