@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pinkz Voice — Your Voice for a Healthier School</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'] },
+      colors: {
+        primary: { 50:'#eef9fc',100:'#d6f0f6',200:'#b1e2ee',300:'#7acce0',400:'#3fb0cd',500:'#1f93b6',600:'#13769a',700:'#155f7d',800:'#185067',900:'#194458',950:'#0b2c3c' },
+        teal: { 50:'#effcf7',100:'#d8f7e7',200:'#b3eed3',300:'#7fdfb6',400:'#43c795',500:'#1faf7a',600:'#138c63',700:'#127051',800:'#135943',900:'#114a38',950:'#062a20' },
+        ink: { 50:'#f6f8fa',100:'#eef2f5',200:'#dbe2e8',300:'#bcc7d1',400:'#8c9bab',500:'#657589',600:'#4f5e72',700:'#414d5e',800:'#384251',900:'#313a47',950:'#21262f' }
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.4s ease-out',
+        'fade-in-up': 'fadeInUp 0.5s ease-out',
+        'slide-in-right': 'slideInRight 0.3s ease-out',
+        'slide-in-up': 'slideInUp 0.4s ease-out',
+        'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
+        'shimmer': 'shimmer 1.5s linear infinite',
+      },
+      keyframes: {
+        fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+        fadeInUp: { '0%': { opacity: 0, transform: 'translateY(20px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+        slideInRight: { '0%': { opacity: 0, transform: 'translateX(30px)' }, '100%': { opacity: 1, transform: 'translateX(0)' } },
+        slideInUp: { '0%': { opacity: 0, transform: 'translateY(40px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+        pulseSoft: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
+        shimmer: { '0%': { backgroundPosition: '-1000px 0' }, '100%': { backgroundPosition: '1000px 0' } },
+      },
+      boxShadow: { 'soft': '0 4px 20px -4px rgba(0, 0, 0, 0.06)', 'glow': '0 0 0 4px rgba(31, 147, 182, 0.15)' }
+    }
+  }
+}
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.3s ease, color 0.3s ease; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+  .dark ::-webkit-scrollbar-thumb { background: #384251; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  *:focus-visible { outline: 3px solid #1f93b6; outline-offset: 2px; border-radius: 6px; }
+  .dark *:focus-visible { outline-color: #7acce0; }
+  .skip-link { position: absolute; top: -40px; left: 8px; background: #1f93b6; color: white; padding: 10px 16px; border-radius: 8px; z-index: 100; font-weight: 600; transition: top 0.2s; }
+  .skip-link:focus { top: 8px; }
+  .page { display: none; animation: fadeIn 0.4s ease-out; }
+  .page.active { display: block; }
+  .gradient-text { background: linear-gradient(135deg, #1f93b6 0%, #1faf7a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .glass { backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%); }
+  .hero-pattern {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(31, 147, 182, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(31, 175, 122, 0.08) 0%, transparent 50%);
+  }
+  .dark .hero-pattern {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(31, 147, 182, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(31, 175, 122, 0.15) 0%, transparent 50%);
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; z-index: 0; }
+  .toggle-switch { position: relative; display: inline-block; width: 56px; height: 30px; }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; transition: 0.3s; border-radius: 999px; }
+  .dark .toggle-slider { background: #4f5e72; }
+  .toggle-slider::before { content: ""; position: absolute; height: 24px; width: 24px; left: 3px; top: 3px; background: white; transition: 0.3s; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  input:checked + .toggle-slider { background: linear-gradient(135deg, #1f93b6, #1faf7a); }
+  input:checked + .toggle-slider::before { transform: translateX(26px); }
+  .stepper-line { position: absolute; top: 18px; left: 0; right: 0; height: 3px; background: #dbe2e8; z-index: 0; }
+  .dark .stepper-line { background: #384251; }
+  .stepper-fill { position: absolute; top: 18px; left: 0; height: 3px; background: linear-gradient(90deg, #1f93b6, #1faf7a); z-index: 1; transition: width 0.6s ease; }
+  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 9999; transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+  .toast.show { transform: translateX(0); }
+  @media (max-width: 640px) { .toast { left: 16px; right: 16px; bottom: 16px; } }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s ease-out; }
+  .modal-backdrop.show { display: flex; }
+  .modal-content { background: white; border-radius: 20px; max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; animation: slideInUp 0.3s ease-out; }
+  .dark .modal-content { background: #21262f; border: 1px solid #313a47; }
+  .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -8px rgba(0,0,0,0.12); }
+  .custom-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23657389'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; padding-right: 40px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1; }
+  @media print { .no-print { display: none !important; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  .empty-icon { animation: pulseSoft 3s ease-in-out infinite; }
+</style>
+</head>
+<body class="bg-ink-50 dark:bg-ink-950 text-ink-900 dark:text-ink-100 min-h-screen">
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header id="header" class="sticky top-0 z-40 glass bg-white/80 dark:bg-ink-900/80 border-b border-ink-200 dark:border-ink-800 no-print">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#" data-nav="home" class="flex items-center gap-2.5 group">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-teal-500 flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-bold text-lg leading-tight">Pinkz Voice</div>
+          <div class="text-[10px] text-ink-500 dark:text-ink-400 leading-tight">A Healthier School</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="#" data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Home</a>
+        <a href="#" data-nav="submit" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Submit Issue</a>
+        <a href="#" data-nav="track" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Track Status</a>
+        <a href="#" data-nav="admin" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Admin
+        </a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" aria-label="Toggle dark mode" class="p-2.5 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">
+          <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden p-2.5 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">
+          <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <svg id="closeIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t border-ink-200 dark:border-ink-800 py-2 animate-fade-in-up">
+      <a href="#" data-nav="home" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="#" data-nav="submit" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        Submit Issue
+      </a>
+      <a href="#" data-nav="track" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Track Status
+      </a>
+      <a href="#" data-nav="admin" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Admin Dashboard
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="relative">
+
+  <section id="page-home" class="page active">
+    <div class="relative overflow-hidden hero-pattern">
+      <div class="blob bg-primary-300 dark:bg-primary-600 w-72 h-72 top-10 -left-20"></div>
+      <div class="blob bg-teal-300 dark:bg-teal-600 w-80 h-80 bottom-0 right-0"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-32">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="animate-fade-in-up">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-200 text-xs font-semibold mb-6">
+              <span class="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
+              School Health Minister Initiative
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight mb-6">
+              Your Voice for a <span class="gradient-text">Healthier School.</span>
+            </h1>
+            <p class="text-lg text-ink-600 dark:text-ink-300 mb-3 max-w-xl">
+              A safe, secure and confidential space to report health and hygiene concerns. Every voice matters — every action counts.
+            </p>
+            <p class="text-sm text-ink-500 dark:text-ink-400 mb-8 max-w-xl italic flex items-start gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary-500 flex-shrink-0 mt-0.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span><span class="not-italic">"Together, let's build a campus where every student thrives in safety and wellness."</span> <span class="font-semibold not-italic text-ink-700 dark:text-ink-200">— Maithreyan, Health Minister</span></span>
+            </p>
+            <div class="flex flex-wrap gap-3 mb-10">
+              <button data-nav="submit" class="inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/40 transition-all hover:-translate-y-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                Report an Issue
+              </button>
+              <button data-nav="track" class="inline-flex items-center gap-2 px-6 py-3.5 bg-white dark:bg-ink-800 border-2 border-ink-200 dark:border-ink-700 hover:border-primary-400 dark:hover:border-primary-500 font-semibold rounded-xl transition-all hover:-translate-y-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                Track Existing Issue
+              </button>
+            </div>
+          </div>
+
+          <div class="relative animate-fade-in lg:animate-slide-in-right">
+            <div class="relative aspect-square max-w-lg mx-auto">
+              <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <defs>
+                  <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1f93b6"/>
+                    <stop offset="100%" stop-color="#1faf7a"/>
+                  </linearGradient>
+                  <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#eef9fc"/>
+                    <stop offset="100%" stop-color="#effcf7"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="250" cy="250" r="220" fill="url(#grad2)" opacity="0.5"/>
+                <circle cx="250" cy="250" r="180" fill="none" stroke="#1f93b6" stroke-width="2" stroke-dasharray="4 6" opacity="0.3"/>
+                <rect x="150" y="220" width="200" height="160" rx="8" fill="white" stroke="#1f93b6" stroke-width="3"/>
+                <polygon points="140,220 250,140 360,220" fill="url(#grad1)"/>
+                <rect x="170" y="250" width="40" height="40" rx="4" fill="#d6f0f6" stroke="#1f93b6" stroke-width="2"/>
+                <rect x="290" y="250" width="40" height="40" rx="4" fill="#d6f0f6" stroke="#1f93b6" stroke-width="2"/>
+                <rect x="170" y="310" width="40" height="40" rx="4" fill="#d6f0f6" stroke="#1f93b6" stroke-width="2"/>
+                <rect x="290" y="310" width="40" height="40" rx="4" fill="#d6f0f6" stroke="#1f93b6" stroke-width="2"/>
+                <rect x="225" y="310" width="50" height="70" rx="4" fill="#1f93b6"/>
+                <circle cx="265" cy="345" r="2.5" fill="white"/>
+                <ellipse cx="250" cy="395" rx="200" ry="10" fill="#1f93b6" opacity="0.15"/>
+              </svg>
+
+              <div class="absolute top-[8%] left-[2%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1faf7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+              </div>
+              <div class="absolute top-[18%] right-[4%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <div class="absolute bottom-[22%] right-[2%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="absolute bottom-[12%] left-[6%] bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-3 hidden sm:flex items-center justify-center w-14 h-14">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="text-center mb-12">
+        <div class="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-3">WHY PINKZ VOICE</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Built for Trust, Speed & Action</h2>
+        <p class="text-ink-600 dark:text-ink-400 max-w-2xl mx-auto">
+          Whether you're raising a concern or tracking its resolution, Pinkz Voice makes the process seamless, secure and student-friendly.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/50 dark:to-primary-800/50 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">100% Anonymous Option</h3>
+          <p class="text-sm text-ink-600 dark:text-ink-400">Your identity is never stored if you choose anonymity. Report freely, without hesitation.</p>
+        </div>
+        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-100 to-teal-200 dark:from-teal-900/50 dark:to-teal-800/50 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Real-Time Tracking</h3>
+          <p class="text-sm text-ink-600 dark:text-ink-400">Get a unique ID and track your issue from "Pending" to "Resolved" with live updates.</p>
+        </div>
+        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900/50 dark:to-orange-800/50 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Smart Dashboard</h3>
+          <p class="text-sm text-ink-600 dark:text-ink-400">A complete command center for the Health Minister with analytics, filters and quick actions.</p>
+        </div>
+        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900/50 dark:to-purple-800/50 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">WCAG 2.1 AA Compliant</h3>
+          <p class="text-sm text-ink-600 dark:text-ink-400">Built with accessibility at its core — keyboard navigation, screen-reader friendly, high contrast.</p>
+        </div>
+        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 dark:from-pink-900/50 dark:to-pink-800/50 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Fast Turnaround</h3>
+          <p class="text-sm text-ink-600 dark:text-ink-400">Most issues are acknowledged within 24 hours and actively worked on by the Health Minister.</p>
+        </div>
+        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-900/50 dark:to-yellow-800/50 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="m4.93 10.93 4.24 4.24"/><path d="M2 18h6"/><path d="M22 18h-6"/><path d="m14.83 15.17 4.24-4.24"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Dark Mode</h3>
+          <p class="text-sm text-ink-600 dark:text-ink-400">A calming, easy-on-the-eyes dark theme that persists across your sessions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-primary-50 via-white to-teal-50 dark:from-ink-900 dark:via-ink-950 dark:to-ink-900 py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">What You Can Report</h2>
+          <p class="text-ink-600 dark:text-ink-400 max-w-2xl mx-auto">
+            Seven categories cover every health and hygiene concern in your school environment.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">🧹</div>
+            <h3 class="font-semibold text-sm">Cleanliness</h3>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">🚻</div>
+            <h3 class="font-semibold text-sm">Washroom Issues</h3>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">💧</div>
+            <h3 class="font-semibold text-sm">Drinking Water</h3>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">♻️</div>
+            <h3 class="font-semibold text-sm">Waste Management</h3>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">🏫</div>
+            <h3 class="font-semibold text-sm">Classroom Hygiene</h3>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">⚕️</div>
+            <h3 class="font-semibold text-sm">Health & Safety</h3>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">💬</div>
+            <h3 class="font-semibold text-sm">Suggestions</h3>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 text-center">
+            <div class="text-4xl mb-3">📝</div>
+            <h3 class="font-semibold text-sm">Other</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-submit" class="page">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-8 text-center animate-fade-in-up">
+        <div class="inline-block px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 text-xs font-semibold mb-3">VOICE YOUR CONCERN</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Submit a New Issue</h1>
+        <p class="text-ink-600 dark:text-ink-400 max-w-xl mx-auto">
+          Your report helps us make the school safer and healthier. Every submission is reviewed carefully.
+        </p>
+      </div>
+
+      <div class="mb-10">
+        <div class="flex items-center justify-between max-w-md mx-auto relative">
+          <div class="stepper-line"></div>
+          <div id="progressFill" class="stepper-fill" style="width: 0%"></div>
+          <div class="step-item relative z-10 flex flex-col items-center" data-step="1">
+            <div class="step-circle w-9 h-9 rounded-full bg-gradient-to-br from-primary-600 to-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft">1</div>
+            <span class="text-xs font-medium mt-2 hidden sm:block">Identity</span>
+          </div>
+          <div class="step-item relative z-10 flex flex-col items-center" data-step="2">
+            <div class="step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm">2</div>
+            <span class="text-xs font-medium mt-2 hidden sm:block">Details</span>
+          </div>
+          <div class="step-item relative z-10 flex flex-col items-center" data-step="3">
+            <div class="step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm">3</div>
+            <span class="text-xs font-medium mt-2 hidden sm:block">Review</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="submitForm" class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8">
+
+        <div class="form-step active" data-step="1">
+          <h2 class="text-xl font-bold mb-1">Tell us who's reporting</h2>
+          <p class="text-sm text-ink-500 dark:text-ink-400 mb-6">You can choose to remain fully anonymous.</p>
+
+          <div class="bg-gradient-to-br from-primary-50 to-teal-50 dark:from-primary-900/20 dark:to-teal-900/20 border border-primary-200 dark:border-primary-800 rounded-xl p-5 mb-6">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <label for="anonymousToggle" class="font-bold text-base cursor-pointer">Submit Anonymously</label>
+                </div>
+                <p id="anonymousNote" class="text-sm text-ink-600 dark:text-ink-400">Your identity will remain completely hidden from the administration.</p>
+              </div>
+              <label class="toggle-switch flex-shrink-0">
+                <input type="checkbox" id="anonymousToggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label class="block text-sm font-semibold mb-3">I am a <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="userType" value="Student" class="peer sr-only" required>
+                <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-primary-400 dark:hover:border-primary-500 peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/30 transition-all text-center">
+                  <div class="text-3xl mb-1">🎒</div>
+                  <div class="font-semibold text-sm">Student</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="userType" value="Teacher" class="peer sr-only" required>
+                <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-primary-400 dark:hover:border-primary-500 peer-checked:border-primary-500 peer-checked:bg-primary-50 dark:peer-checked:bg-primary-900/30 transition-all text-center">
+                  <div class="text-3xl mb-1">👨‍🏫</div>
+                  <div class="font-semibold text-sm">Teacher</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="identityFields" class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-sm font-semibold mb-2">Full Name <span class="text-red-500">*</span></label>
+              <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="e.g., Riya Patel">
+            </div>
+            <div>
+              <label for="classDept" class="block text-sm font-semibold mb-2">Class / Department <span class="text-red-500">*</span></label>
+              <input type="text" id="classDept" name="classDept" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="e.g., Grade 10-B">
+            </div>
+          </div>
+
+          <div class="flex justify-end mt-8">
+            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+              Next Step
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="2">
+          <h2 class="text-xl font-bold mb-1">Describe the issue</h2>
+          <p class="text-sm text-ink-500 dark:text-ink-400 mb-6">Help us understand exactly what's happening.</p>
+
+          <div class="mb-5">
+            <label for="category" class="block text-sm font-semibold mb-2">Category <span class="text-red-500">*</span></label>
+            <select id="category" name="category" required class="custom-select w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all">
+              <option value="">Select a category</option>
+              <option value="Cleanliness">🧹 Cleanliness</option>
+              <option value="Washroom Issues">🚻 Washroom Issues</option>
+              <option value="Drinking Water">💧 Drinking Water</option>
+              <option value="Waste Management">♻️ Waste Management</option>
+              <option value="Classroom Hygiene">🏫 Classroom Hygiene</option>
+              <option value="Health & Safety">⚕️ Health & Safety</option>
+              <option value="Other">📝 Other</option>
+            </select>
+          </div>
+
+          <div class="mb-5">
+            <label for="description" class="block text-sm font-semibold mb-2">
+              Description <span class="text-red-500">*</span>
+              <span class="text-xs font-normal text-ink-500 ml-2"><span id="charCount">0</span> / 1000 characters</span>
+            </label>
+            <textarea id="description" name="description" rows="6" maxlength="1000" required class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all resize-none" placeholder="Describe the issue in detail. Where is it located? When did you first notice it?"></textarea>
+          </div>
+
+          <div class="mb-5">
+            <label class="block text-sm font-semibold mb-3">Priority Level <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="priority" value="Low" class="peer sr-only" required>
+                <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-green-400 peer-checked:border-green-500 peer-checked:bg-green-50 dark:peer-checked:bg-green-900/30 transition-all text-center">
+                  <div class="text-2xl mb-1">🟢</div>
+                  <div class="font-semibold text-sm text-green-700 dark:text-green-300">Low</div>
+                  <div class="text-[10px] text-ink-500 mt-0.5">Minor issue</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="priority" value="Medium" class="peer sr-only" required>
+                <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-yellow-400 peer-checked:border-yellow-500 peer-checked:bg-yellow-50 dark:peer-checked:bg-yellow-900/30 transition-all text-center">
+                  <div class="text-2xl mb-1">🟡</div>
+                  <div class="font-semibold text-sm text-yellow-700 dark:text-yellow-300">Medium</div>
+                  <div class="text-[10px] text-ink-500 mt-0.5">Needs attention</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="priority" value="High" class="peer sr-only" required>
+                <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-red-400 peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-900/30 transition-all text-center">
+                  <div class="text-2xl mb-1">🔴</div>
+                  <div class="font-semibold text-sm text-red-700 dark:text-red-300">High</div>
+                  <div class="text-[10px] text-ink-500 mt-0.5">Urgent</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex justify-between mt-8">
+            <button type="button" class="btn-prev inline-flex items-center gap-2 px-6 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back
+            </button>
+            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+              Next Step
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="3">
+          <h2 class="text-xl font-bold mb-1">Review & Submit</h2>
+          <p class="text-sm text-ink-500 dark:text-ink-400 mb-6">Please double-check the details before submitting.</p>
+          <div id="reviewContent" class="space-y-3 mb-6"></div>
+          <div class="flex justify-between mt-8">
+            <button type="button" class="btn-prev inline-flex items-center gap-2 px-6 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back
+            </button>
+            <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-primary-600 hover:from-teal-600 hover:to-primary-700 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Submit Issue
+            </button>
+          </div>
+        </div>
+
+        <div id="submitSuccess" class="hidden text-center py-8">
+          <div class="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-teal-400 to-green-500 items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="text-2xl font-extrabold mb-2">Issue Submitted Successfully!</h2>
+          <p class="text-ink-600 dark:text-ink-400 mb-6">Save your unique Complaint ID to track its progress.</p>
+          <div class="inline-flex flex-col sm:flex-row items-center gap-3 bg-gradient-to-br from-primary-50 to-teal-50 dark:from-primary-900/30 dark:to-teal-900/30 border-2 border-primary-300 dark:border-primary-700 rounded-2xl p-6 mb-6">
+            <div class="text-left">
+              <div class="text-xs font-semibold text-primary-700 dark:text-primary-300 uppercase tracking-wider mb-1">Your Complaint ID</div>
+              <div id="generatedId" class="text-3xl sm:text-4xl font-extrabold gradient-text">#HV-0000</div>
+            </div>
+            <button type="button" id="copyIdBtn" class="px-4 py-2 bg-white dark:bg-ink-800 border border-ink-300 dark:border-ink-700 rounded-lg font-semibold text-sm hover:bg-ink-50 dark:hover:bg-ink-700 transition-colors inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4 mb-6 text-left max-w-md mx-auto">
+            <p class="text-sm font-semibold mb-2 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              How to track your issue:
+            </p>
+            <ol class="text-sm text-ink-600 dark:text-ink-400 space-y-1 list-decimal list-inside">
+              <li>Go to "Track Status" from the menu</li>
+              <li>Enter your Complaint ID</li>
+              <li>View real-time updates</li>
+            </ol>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" id="trackNowBtn" data-nav="track" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+              Track Now
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" id="newSubmitBtn" class="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-ink-800 border-2 border-ink-200 dark:border-ink-700 font-semibold rounded-xl transition-all hover:-translate-y-0.5">Submit Another</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="page-track" class="page">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-8 text-center animate-fade-in-up">
+        <div class="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-3">REAL-TIME TRACKING</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Track Your Issue</h1>
+        <p class="text-ink-600 dark:text-ink-400 max-w-xl mx-auto">Enter your unique Complaint ID to see live status updates.</p>
+      </div>
+      <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8 mb-6">
+        <label for="trackInput" class="block text-sm font-semibold mb-2">Complaint ID</label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-ink-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="trackInput" placeholder="e.g., HV-8392" class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all font-mono">
+          </div>
+          <button id="trackBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Track
+          </button>
+        </div>
+      </div>
+      <div id="trackResult" class="hidden"></div>
+      <div id="trackEmpty" class="text-center py-12">
+        <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4 empty-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#657589" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2">No issue selected</h3>
+        <p class="text-ink-500 dark:text-ink-400 text-sm">Enter a Complaint ID above to view its status.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-admin" class="page">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div id="adminLogin" class="max-w-md mx-auto mt-12">
+        <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-8 text-center animate-fade-in-up">
+          <div class="inline-flex w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-teal-500 items-center justify-center mb-4 shadow-soft">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h2 class="text-2xl font-extrabold mb-1">Admin Access</h2>
+          <p class="text-sm text-ink-500 dark:text-ink-400 mb-6">Authorized personnel only.</p>
+          <form id="loginForm" class="text-left space-y-4" autocomplete="off">
+            <div>
+              <label for="loginUser" class="block text-sm font-semibold mb-2">Username</label>
+              <input type="text" id="loginUser" name="username" required autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter username">
+            </div>
+            <div>
+              <label for="loginPass" class="block text-sm font-semibold mb-2">Password</label>
+              <input type="password" id="loginPass" name="password" required autocomplete="new-password" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter password">
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all">
+              Sign In
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold mb-1">Command Center</h1>
+            <p class="text-sm text-ink-500 dark:text-ink-400">Welcome back, Maithreyan. Here's your daily overview.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400">
+              <div class="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></div>
+              Live • <span id="lastUpdate">Just now</span>
+            </div>
+            <button id="logoutBtn" class="px-4 py-2 bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-lg font-semibold text-sm hover:bg-ink-50 dark:hover:bg-ink-700 transition-colors inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="text-2xl font-extrabold mb-1" id="kpiTotal">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">Total Tickets</div>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="text-2xl font-extrabold mb-1 text-orange-600 dark:text-orange-400" id="kpiPending">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">Pending</div>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/><path d="M2 12h4"/><path d="m3.6 16.6 2.8-2.8"/><path d="M12 18v4"/><path d="m17.6 16.6-2.8-2.8"/><path d="M18 12h4"/><path d="m16.6 7.4 2.8-2.8"/></svg>
+            </div>
+            <div class="text-2xl font-extrabold mb-1 text-blue-600 dark:text-blue-400" id="kpiProgress">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">In Progress</div>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+            <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="text-2xl font-extrabold mb-1 text-green-600 dark:text-green-400" id="kpiResolved">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">Resolved</div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4 mb-6">
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+            <h3 class="font-bold mb-4 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+              Issues by Category
+            </h3>
+            <div class="relative h-64">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+            <h3 class="font-bold mb-4 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              Monthly Resolution Efficiency
+            </h3>
+            <div class="relative h-64">
+              <canvas id="resolutionChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-ink-800 rounded-2xl border border-ink-200 dark:border-ink-700 p-4 mb-4">
+          <div class="flex flex-col lg:flex-row gap-3">
+            <div class="relative flex-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="adminSearch" placeholder="Search by ID, description, or name..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 outline-none transition-all text-sm">
+            </div>
+            <select id="filterCategory" class="custom-select px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
+              <option value="">All Categories</option>
+              <option>Cleanliness</option>
+              <option>Washroom Issues</option>
+              <option>Drinking Water</option>
+              <option>Waste Management</option>
+              <option>Classroom Hygiene</option>
+              <option>Health & Safety</option>
+              <option>Other</option>
+            </select>
+            <select id="filterStatus" class="custom-select px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
+              <option value="">All Statuses</option>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Resolved</option>
+            </select>
+            <select id="filterPriority" class="custom-select px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
+              <option value="">All Priorities</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-ink-800 rounded-2xl border border-ink-200 dark:border-ink-700 overflow-hidden">
+          <div class="px-5 py-3 border-b border-ink-200 dark:border-ink-700 flex items-center justify-between">
+            <h3 class="font-bold flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+              Ticket Registry
+              <span id="ticketCount" class="ml-2 px-2 py-0.5 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">0</span>
+            </h3>
+            <div class="text-xs text-ink-500 dark:text-ink-400 hidden sm:block">Click any row to manage</div>
+          </div>
+          <div id="ticketContent">
+            <div class="hidden lg:block overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-ink-50 dark:bg-ink-900 text-ink-600 dark:text-ink-400">
+                  <tr>
+                    <th class="px-5 py-3 text-left font-semibold">ID</th>
+                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable" data-sort="date">Date <span class="text-primary-500">↓</span></th>
+                    <th class="px-5 py-3 text-left font-semibold">Reporter</th>
+                    <th class="px-5 py-3 text-left font-semibold">Category</th>
+                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable" data-sort="priority">Priority</th>
+                    <th class="px-5 py-3 text-left font-semibold">Status</th>
+                    <th class="px-5 py-3 text-left font-semibold">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ticketTableBody" class="divide-y divide-ink-200 dark:divide-ink-700"></tbody>
+              </table>
+            </div>
+            <div id="ticketCardsContainer" class="lg:hidden divide-y divide-ink-200 dark:divide-ink-700"></div>
+          </div>
+          <div id="ticketEmpty" class="hidden p-12 text-center">
+            <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-1">No issues yet</h3>
+            <p class="text-sm text-ink-500 dark:text-ink-400">Submitted issues will appear here once students or teachers report them.</p>
+          </div>
+          <div id="ticketNoMatch" class="hidden p-12 text-center">
+            <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-1">No matching issues</h3>
+            <p class="text-sm text-ink-500 dark:text-ink-400">Try adjusting your filters or search terms.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 mt-16 no-print">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-teal-500 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+          </div>
+          <span class="font-bold text-lg">Pinkz Voice</span>
+        </div>
+        <p class="text-sm text-ink-600 dark:text-ink-400 mb-3 max-w-md">
+          Empowering students and teachers to build a cleaner, healthier, and safer school environment — one voice at a time.
+        </p>
+        <p class="text-xs text-ink-500 dark:text-ink-400 italic">"Your Voice for a Healthier School."</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-ink-600 dark:text-ink-400">
+          <li><a href="#" data-nav="home" class="hover:text-primary-600 transition-colors">Home</a></li>
+          <li><a href="#" data-nav="submit" class="hover:text-primary-600 transition-colors">Submit Issue</a></li>
+          <li><a href="#" data-nav="track" class="hover:text-primary-600 transition-colors">Track Status</a></li>
+          <li><a href="#" data-nav="admin" class="hover:text-primary-600 transition-colors">Admin Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm mb-3">Contact</h4>
+        <ul class="space-y-2 text-sm text-ink-600 dark:text-ink-400">
+          <li class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            health@school.edu
+          </li>
+          <li class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 98765 43210
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-ink-200 dark:border-ink-800 text-center text-xs text-ink-500 dark:text-ink-400">
+      <p>© 2026 Pinkz Voice Initiative. Built with 💙 for a Healthier School.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast">
+  <div class="flex items-start gap-3 bg-white dark:bg-ink-800 rounded-xl shadow-2xl border border-ink-200 dark:border-ink-700 p-4 max-w-sm">
+    <div id="toastIcon" class="flex-shrink-0"></div>
+    <div class="flex-1 min-w-0">
+      <div id="toastTitle" class="font-bold text-sm mb-0.5"></div>
+      <div id="toastMessage" class="text-xs text-ink-600 dark:text-ink-400"></div>
+    </div>
+    <button onclick="hideToast()" class="flex-shrink-0 text-ink-400 hover:text-ink-600 dark:hover:text-ink-200">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const STORAGE = {
+  issues: 'hv_issues',
+  theme: 'hv_theme',
+  admin: 'hv_admin',
+  version: 'hv_version'
+};
+
+const APP_VERSION = '2.0.0-clean';
+
+const ADMIN_CREDENTIALS = {
+  username: 'Pinkz',
+  password: 'Pinkz_health-management'
+};
+
+let state = {
+  currentPage: 'home',
+  issues: [],
+  filters: { category: '', status: '', priority: '', search: '' },
+  sortBy: 'date',
+  currentStep: 1,
+  isAnonymous: false
+};
+
+// Check app version - if updated, clear stale data
+function checkVersion() {
+  const savedVersion = localStorage.getItem(STORAGE.version);
+  if (savedVersion !== APP_VERSION) {
+    // Clear all stale data from previous versions
+    localStorage.removeItem('hv_issues');
+    localStorage.setItem(STORAGE.version, APP_VERSION);
+    state.issues = [];
+    saveIssues();
+  }
+}
+
+function loadIssues() {
+  const stored = localStorage.getItem(STORAGE.issues);
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      // Double-check: if data exists and has the old demo IDs, wipe it
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const hasOldDemo = parsed.some(i =>
+          ['HV-8392', 'HV-1043', 'HV-7720', 'HV-2156', 'HV-3491', 'HV-5602'].includes(i.id)
+        );
+        if (hasOldDemo) {
+          state.issues = [];
+          saveIssues();
+          return;
+        }
+      }
+      state.issues = parsed;
+      return;
+    } catch(e) {}
+  }
+  state.issues = [];
+  saveIssues();
+}
+
+function saveIssues() {
+  localStorage.setItem(STORAGE.issues, JSON.stringify(state.issues));
+}
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE.theme);
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem(STORAGE.theme, isDark ? 'dark' : 'light');
+  if (state.currentPage === 'admin' && isAdminLoggedIn()) {
+    setTimeout(renderCharts, 50);
+  }
+}
+
+function navigate(page) {
+  state.currentPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(`page-${page}`);
+  if (target) target.classList.add('active');
+  document.getElementById('mobileMenu').classList.add('hidden');
+  document.getElementById('menuIcon').classList.remove('hidden');
+  document.getElementById('closeIcon').classList.add('hidden');
+  document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'admin' && isAdminLoggedIn()) {
+    renderDashboard();
+  }
+}
+
+let toastTimeout;
+function showToast(type, title, message) {
+  const icon = document.getElementById('toastIcon');
+  const colors = {
+    success: { bg: 'bg-green-100 dark:bg-green-900/40', stroke: '#22c55e', svg: '<polyline points="20 6 9 17 4 12"/>' },
+    error:   { bg: 'bg-red-100 dark:bg-red-900/40', stroke: '#ef4444', svg: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>' },
+    info:    { bg: 'bg-blue-100 dark:bg-blue-900/40', stroke: '#3b82f6', svg: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/>' }
+  };
+  const c = colors[type] || colors.info;
+  icon.className = `w-9 h-9 rounded-full ${c.bg} flex items-center justify-center flex-shrink-0`;
+  icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c.stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg>`;
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMessage').textContent = message;
+  document.getElementById('toast').classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(hideToast, 4500);
+}
+function hideToast() { document.getElementById('toast').classList.remove('show'); }
+
+function setStep(step) {
+  state.currentStep = step;
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+  document.querySelectorAll('.step-item').forEach((item, idx) => {
+    const circle = item.querySelector('.step-circle');
+    const stepNum = idx + 1;
+    if (stepNum < step) {
+      circle.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
+      circle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    } else if (stepNum === step) {
+      circle.className = 'step-circle w-9 h-9 rounded-full bg-gradient-to-br from-primary-600 to-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
+      circle.textContent = stepNum;
+    } else {
+      circle.className = 'step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm';
+      circle.textContent = stepNum;
+    }
+  });
+  const fill = ((step - 1) / 2) * 100;
+  document.getElementById('progressFill').style.width = fill + '%';
+  if (step === 3) renderReview();
+}
+
+function validateStep(step) {
+  if (step === 1) {
+    const userType = document.querySelector('input[name="userType"]:checked');
+    if (!userType) { showToast('error', 'Missing Info', 'Please select if you are a Student or Teacher.'); return false; }
+    if (!state.isAnonymous) {
+      const name = document.getElementById('name').value.trim();
+      const cls = document.getElementById('classDept').value.trim();
+      if (!name) { showToast('error', 'Missing Info', 'Please enter your name.'); return false; }
+      if (!cls) { showToast('error', 'Missing Info', 'Please enter your class/department.'); return false; }
+    }
+  }
+  if (step === 2) {
+    const cat = document.getElementById('category').value;
+    const desc = document.getElementById('description').value.trim();
+    const prio = document.querySelector('input[name="priority"]:checked');
+    if (!cat) { showToast('error', 'Missing Info', 'Please select a category.'); return false; }
+    if (desc.length < 10) { showToast('error', 'Missing Info', 'Please provide a description (min 10 characters).'); return false; }
+    if (!prio) { showToast('error', 'Missing Info', 'Please select a priority level.'); return false; }
+  }
+  return true;
+}
+
+function renderReview() {
+  const data = gatherFormData();
+  const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
+  const prioColor = { 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' };
+  const html = `
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
+        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">User Type</div>
+        <div class="font-bold">${data.userType === 'Student' ? '🎒' : '👨‍🏫'} ${data.userType}</div>
+      </div>
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
+        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Identity</div>
+        <div class="font-bold text-sm">${data.anonymous ? '🔒 Anonymous' : '👤 ' + data.name}</div>
+        ${!data.anonymous ? `<div class="text-xs text-ink-500">${data.classDept}</div>` : ''}
+      </div>
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
+        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div>
+        <div class="font-bold">${catEmoji[data.category] || '📝'} ${data.category}</div>
+      </div>
+      <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
+        <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div>
+        <div><span class="badge ${prioColor[data.priority]}">${data.priority}</span></div>
+      </div>
+    </div>
+    <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
+      <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Description</div>
+      <div class="text-sm">${escapeHtml(data.description)}</div>
+    </div>
+  `;
+  document.getElementById('reviewContent').innerHTML = html;
+}
+
+function gatherFormData() {
+  const isAnon = state.isAnonymous;
+  return {
+    anonymous: isAnon,
+    name: isAnon ? 'Anonymous' : document.getElementById('name').value.trim(),
+    classDept: isAnon ? '-' : document.getElementById('classDept').value.trim(),
+    userType: document.querySelector('input[name="userType"]:checked')?.value || '',
+    category: document.getElementById('category').value,
+    description: document.getElementById('description').value.trim(),
+    priority: document.querySelector('input[name="priority"]:checked')?.value || '',
+  };
+}
+
+function generateId() { return 'HV-' + Math.floor(1000 + Math.random() * 9000); }
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function resetForm() {
+  document.getElementById('submitForm').reset();
+  document.getElementById('anonymousToggle').checked = false;
+  state.isAnonymous = false;
+  document.getElementById('identityFields').style.opacity = '1';
+  document.getElementById('identityFields').style.pointerEvents = 'auto';
+  document.getElementById('name').required = true;
+  document.getElementById('classDept').required = true;
+  document.getElementById('anonymousNote').textContent = 'Your identity will remain completely hidden from the administration.';
+  setStep(1);
+  document.querySelectorAll('.form-step, #submitSuccess').forEach(el => {
+    if (el.id === 'submitSuccess') el.classList.add('hidden');
+    else if (el.classList.contains('form-step')) el.classList.remove('active');
+  });
+  document.querySelector('.form-step[data-step="1"]').classList.add('active');
+}
+
+function searchIssue(id) {
+  const input = (id || document.getElementById('trackInput').value.trim()).toUpperCase();
+  if (!input) { showToast('error', 'Empty Field', 'Please enter a Complaint ID.'); return; }
+  const issue = state.issues.find(i => i.id.toUpperCase() === input);
+  if (!issue) {
+    document.getElementById('trackResult').classList.add('hidden');
+    document.getElementById('trackEmpty').innerHTML = `
+      <div class="inline-flex w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/40 items-center justify-center mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
+      </div>
+      <h3 class="font-bold text-lg mb-2">Issue Not Found</h3>
+      <p class="text-ink-500 dark:text-ink-400 text-sm">No issue matches the ID "<strong>${escapeHtml(input)}</strong>". Please check and try again.</p>
+    `;
+    document.getElementById('trackEmpty').classList.remove('hidden');
+    return;
+  }
+  renderTrackResult(issue);
+}
+
+function renderTrackResult(issue) {
+  document.getElementById('trackEmpty').classList.add('hidden');
+  const statusIndex = { 'Pending': 0, 'In Progress': 1, 'Resolved': 2 }[issue.status];
+  const fillPercent = statusIndex === 0 ? 0 : statusIndex === 1 ? 50 : 100;
+  const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
+  const prioColor = { 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' };
+  const date = new Date(issue.date);
+  const dateStr = date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  const privacyBlocked = issue.anonymous;
+  const descriptionHtml = privacyBlocked
+    ? `<div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 flex items-start gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-0.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="text-sm">
+          <div class="font-semibold text-yellow-800 dark:text-yellow-200 mb-1">Privacy Protected</div>
+          <div class="text-yellow-700 dark:text-yellow-300">This issue was submitted anonymously. Description is hidden from public tracking to protect the reporter.</div>
+        </div>
+      </div>`
+    : `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4">
+        <div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div>
+        <p class="text-sm">${escapeHtml(issue.description)}</p>
+      </div>`;
+
+  const html = `
+    <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8 animate-fade-in-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
+        <div>
+          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Complaint ID</div>
+          <div class="text-2xl sm:text-3xl font-extrabold gradient-text">#${issue.id}</div>
+          <div class="text-xs text-ink-500 mt-1">Submitted on ${dateStr} at ${timeStr}</div>
+        </div>
+        <div class="flex flex-col items-end gap-2">
+          <span class="badge ${prioColor[issue.priority]} text-sm">${issue.priority} Priority</span>
+          <div class="text-sm font-semibold">${catEmoji[issue.category]} ${issue.category}</div>
+        </div>
+      </div>
+      <div class="mb-8">
+        <div class="relative px-2 sm:px-4">
+          <div class="stepper-line" style="left: 8%; right: 8%;"></div>
+          <div class="stepper-fill" style="left: 8%; width: ${fillPercent * 0.84}%;"></div>
+          <div class="grid grid-cols-3 gap-2 relative">
+            <div class="text-center">
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 0 ? 'bg-gradient-to-br from-primary-600 to-teal-500' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
+                ${statusIndex > 0 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'}
+              </div>
+              <div class="text-xs font-bold mt-2">Pending</div>
+              <div class="text-[10px] text-ink-500">Received</div>
+            </div>
+            <div class="text-center">
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 1 ? 'bg-gradient-to-br from-primary-600 to-teal-500' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
+                ${statusIndex > 1 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/><path d="M2 12h4"/></svg>'}
+              </div>
+              <div class="text-xs font-bold mt-2">In Progress</div>
+              <div class="text-[10px] text-ink-500">Being worked on</div>
+            </div>
+            <div class="text-center">
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 2 ? 'bg-gradient-to-br from-teal-500 to-green-500' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
+                ${statusIndex >= 2 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'}
+              </div>
+              <div class="text-xs font-bold mt-2">Resolved</div>
+              <div class="text-[10px] text-ink-500">Closed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      ${descriptionHtml}
+      ${issue.status === 'Resolved' && issue.resolutionNote ? `
+        <div class="mt-4 bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-900/20 dark:to-teal-900/20 border border-green-200 dark:border-green-800 rounded-xl p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div class="font-bold text-green-800 dark:text-green-200">Resolution Remark</div>
+          </div>
+          <p class="text-sm text-green-700 dark:text-green-300">${escapeHtml(issue.resolutionNote)}</p>
+          <div class="text-xs text-green-600 dark:text-green-400 mt-2 italic">— Maithreyan, Health Minister</div>
+        </div>` : ''}
+    </div>
+  `;
+  document.getElementById('trackResult').innerHTML = html;
+  document.getElementById('trackResult').classList.remove('hidden');
+}
+
+function isAdminLoggedIn() { return sessionStorage.getItem(STORAGE.admin) === '1'; }
+function loginAdmin(user, pass) {
+  if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+    sessionStorage.setItem(STORAGE.admin, '1');
+    return true;
+  }
+  return false;
+}
+function logoutAdmin() {
+  sessionStorage.removeItem(STORAGE.admin);
+  document.getElementById('adminDashboard').classList.add('hidden');
+  document.getElementById('adminLogin').classList.remove('hidden');
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  showToast('info', 'Logged Out', 'You have been signed out successfully.');
+}
+
+let categoryChart, resolutionChart;
+
+function renderDashboard() {
+  if (!isAdminLoggedIn()) {
+    document.getElementById('adminDashboard').classList.add('hidden');
+    document.getElementById('adminLogin').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('adminLogin').classList.add('hidden');
+  document.getElementById('adminDashboard').classList.remove('hidden');
+
+  const total = state.issues.length;
+  const pending = state.issues.filter(i => i.status === 'Pending').length;
+  const progress = state.issues.filter(i => i.status === 'In Progress').length;
+  const resolved = state.issues.filter(i => i.status === 'Resolved').length;
+  document.getElementById('kpiTotal').textContent = total;
+  document.getElementById('kpiPending').textContent = pending;
+  document.getElementById('kpiProgress').textContent = progress;
+  document.getElementById('kpiResolved').textContent = resolved;
+
+  renderCharts();
+  renderTickets();
+}
+
+function renderCharts() {
+  const cats = ['Cleanliness', 'Washroom Issues', 'Drinking Water', 'Waste Management', 'Classroom Hygiene', 'Health & Safety', 'Other'];
+  const catCounts = cats.map(c => state.issues.filter(i => i.category === c).length);
+  const isDark = document.documentElement.classList.contains('dark');
+
+  if (categoryChart) categoryChart.destroy();
+  const ctx1 = document.getElementById('categoryChart').getContext('2d');
+  categoryChart = new Chart(ctx1, {
+    type: 'doughnut',
+    data: {
+      labels: cats,
+      datasets: [{
+        data: catCounts,
+        backgroundColor: ['#1f93b6', '#1faf7a', '#f59e0b', '#a855f7', '#ec4899', '#ef4444', '#64748b'],
+        borderWidth: 0,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11, family: 'Plus Jakarta Sans' }, padding: 10, boxWidth: 12 } },
+        tooltip: { backgroundColor: isDark ? '#21262f' : '#1f2937', padding: 12, cornerRadius: 8, titleFont: { family: 'Plus Jakarta Sans' }, bodyFont: { family: 'Plus Jakarta Sans' } }
+      },
+      cutout: '65%'
+    }
+  });
+
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const submitted = new Array(12).fill(0);
+  const resolved = new Array(12).fill(0);
+  const now = new Date();
+  state.issues.forEach(i => {
+    const d = new Date(i.date);
+    if (d.getFullYear() === now.getFullYear()) {
+      const m = d.getMonth();
+      submitted[m]++;
+      if (i.status === 'Resolved') resolved[m]++;
+    }
+  });
+
+  if (resolutionChart) resolutionChart.destroy();
+  const ctx2 = document.getElementById('resolutionChart').getContext('2d');
+  resolutionChart = new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [
+        { label: 'Submitted', data: submitted, backgroundColor: '#1f93b6', borderRadius: 6, barPercentage: 0.6 },
+        { label: 'Resolved', data: resolved, backgroundColor: '#1faf7a', borderRadius: 6, barPercentage: 0.6 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11, family: 'Plus Jakarta Sans' }, boxWidth: 12 } },
+        tooltip: { backgroundColor: isDark ? '#21262f' : '#1f2937', padding: 12, cornerRadius: 8 }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: isDark ? '#8c9bab' : '#657589', font: { family: 'Plus Jakarta Sans' } } },
+        y: { beginAtZero: true, grid: { color: isDark ? '#313a47' : '#eef2f5' }, ticks: { color: isDark ? '#8c9bab' : '#657589', font: { family: 'Plus Jakarta Sans' } } }
+      }
+    }
+  });
+}
+
+function getFilteredIssues() {
+  let filtered = [...state.issues];
+  const { category, status, priority, search } = state.filters;
+  if (category) filtered = filtered.filter(i => i.category === category);
+  if (status) filtered = filtered.filter(i => i.status === status);
+  if (priority) filtered = filtered.filter(i => i.priority === priority);
+  if (search) {
+    const s = search.toLowerCase();
+    filtered = filtered.filter(i =>
+      i.id.toLowerCase().includes(s) ||
+      (i.description || '').toLowerCase().includes(s) ||
+      (i.name || '').toLowerCase().includes(s)
+    );
+  }
+  if (state.sortBy === 'date') {
+    filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+  } else if (state.sortBy === 'priority') {
+    const order = { 'High': 0, 'Medium': 1, 'Low': 2 };
+    filtered.sort((a, b) => order[a.priority] - order[b.priority]);
+  }
+  return filtered;
+}
+
+function renderTickets() {
+  const totalIssues = state.issues.length;
+  const filtered = getFilteredIssues();
+  document.getElementById('ticketCount').textContent = totalIssues > 0 ? `${filtered.length}/${totalIssues}` : '0';
+
+  const ticketContent = document.getElementById('ticketContent');
+  const ticketEmpty = document.getElementById('ticketEmpty');
+  const ticketNoMatch = document.getElementById('ticketNoMatch');
+
+  if (totalIssues === 0) {
+    ticketContent.classList.add('hidden');
+    ticketEmpty.classList.remove('hidden');
+    ticketNoMatch.classList.add('hidden');
+    return;
+  }
+
+  if (filtered.length === 0) {
+    ticketContent.classList.add('hidden');
+    ticketEmpty.classList.add('hidden');
+    ticketNoMatch.classList.remove('hidden');
+    return;
+  }
+
+  ticketContent.classList.remove('hidden');
+  ticketEmpty.classList.add('hidden');
+  ticketNoMatch.classList.add('hidden');
+
+  const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
+  const statusBadge = {
+    'Pending': 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
+    'In Progress': 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+    'Resolved': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300'
+  };
+  const prioBadge = {
+    'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
+    'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300',
+    'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300'
+  };
+
+  const tbody = document.getElementById('ticketTableBody');
+  tbody.innerHTML = filtered.map(i => {
+    const d = new Date(i.date);
+    const ds = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    return `
+      <tr class="hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors" data-id="${i.id}">
+        <td class="px-5 py-3 font-mono font-bold text-primary-600 dark:text-primary-400">#${i.id}</td>
+        <td class="px-5 py-3 text-ink-600 dark:text-ink-400">${ds}</td>
+        <td class="px-5 py-3">
+          <div class="font-medium text-sm">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div>
+          <div class="text-xs text-ink-500">${escapeHtml(i.classDept || '')}</div>
+        </td>
+        <td class="px-5 py-3 text-sm">${catEmoji[i.category]} ${i.category}</td>
+        <td class="px-5 py-3"><span class="badge ${prioBadge[i.priority]}">${i.priority}</span></td>
+        <td class="px-5 py-3"><span class="badge ${statusBadge[i.status]}">${i.status}</span></td>
+        <td class="px-5 py-3">
+          <button class="manage-btn text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/30 px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1" data-id="${i.id}">
+            Manage
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const cards = document.getElementById('ticketCardsContainer');
+  cards.innerHTML = filtered.map(i => {
+    const d = new Date(i.date);
+    const ds = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    return `
+      <div class="p-4 hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors manage-card" data-id="${i.id}">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div>
+            <div class="font-mono font-bold text-primary-600 dark:text-primary-400">#${i.id}</div>
+            <div class="text-xs text-ink-500">${ds}</div>
+          </div>
+          <span class="badge ${prioBadge[i.priority]}">${i.priority}</span>
+        </div>
+        <div class="flex items-center gap-2 mb-2 text-sm">
+          ${catEmoji[i.category]} <span class="font-medium">${i.category}</span>
+        </div>
+        <div class="text-xs text-ink-600 dark:text-ink-400 mb-2 line-clamp-2">${escapeHtml(i.description)}</div>
+        <div class="flex items-center justify-between">
+          <div class="text-xs">
+            <div class="font-medium">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div>
+          </div>
+          <span class="badge ${statusBadge[i.status]}">${i.status}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.manage-btn, .manage-card').forEach(el => {
+    el.addEventListener('click', e => { e.stopPropagation(); openTicketModal(el.dataset.id); });
+  });
+  document.querySelectorAll('#ticketTableBody tr').forEach(tr => {
+    tr.addEventListener('click', () => openTicketModal(tr.dataset.id));
+  });
+}
+
+function openTicketModal(id) {
+  const issue = state.issues.find(i => i.id === id);
+  if (!issue) return;
+  const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
+  const prioBadge = { 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' };
+  const d = new Date(issue.date);
+  const ds = d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+  const html = `
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-3 mb-5 pb-5 border-b border-ink-200 dark:border-ink-700">
+        <div>
+          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Complaint ID</div>
+          <div class="text-2xl font-extrabold gradient-text">#${issue.id}</div>
+          <div class="text-xs text-ink-500 mt-1">${ds}</div>
+        </div>
+        <button onclick="closeModal()" aria-label="Close" class="w-9 h-9 rounded-lg bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 flex items-center justify-center transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 mb-5">
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
+          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div>
+          <div class="font-bold">${catEmoji[issue.category]} ${issue.category}</div>
+        </div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
+          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div>
+          <div><span class="badge ${prioBadge[issue.priority]}">${issue.priority}</span></div>
+        </div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
+          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Reporter</div>
+          <div class="font-bold text-sm">${issue.anonymous ? '🔒 Anonymous' : escapeHtml(issue.name)}</div>
+          <div class="text-xs text-ink-500">${escapeHtml(issue.classDept || '')} • ${issue.userType}</div>
+        </div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
+          <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Current Status</div>
+          <div class="font-bold text-sm">${issue.status}</div>
+        </div>
+      </div>
+      <div class="mb-5">
+        <div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4 text-sm">${escapeHtml(issue.description)}</div>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Update Status</label>
+          <select id="statusSelect" class="custom-select w-full px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
+            <option ${issue.status === 'Pending' ? 'selected' : ''}>Pending</option>
+            <option ${issue.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+            <option ${issue.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Internal Admin Note <span class="text-xs font-normal text-ink-500">(not visible to reporter)</span></label>
+          <textarea id="adminNoteInput" rows="2" class="w-full px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm resize-none" placeholder="Add private notes for the team...">${escapeHtml(issue.adminNote || '')}</textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Public Resolution Remark <span class="text-xs font-normal text-ink-500">(visible to reporter when resolved)</span></label>
+          <textarea id="resolutionInput" rows="3" class="w-full px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm resize-none" placeholder="Write a closing note for the reporter...">${escapeHtml(issue.resolutionNote || '')}</textarea>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 mt-6 pt-5 border-t border-ink-200 dark:border-ink-700">
+        <button onclick="saveTicket('${issue.id}')" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save Changes
+        </button>
+        <button onclick="closeModal()" class="px-5 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">Cancel</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function saveTicket(id) {
+  const issue = state.issues.find(i => i.id === id);
+  if (!issue) return;
+  const newStatus = document.getElementById('statusSelect').value;
+  const adminNote = document.getElementById('adminNoteInput').value.trim();
+  const resolutionNote = document.getElementById('resolutionInput').value.trim();
+  issue.status = newStatus;
+  issue.adminNote = adminNote;
+  issue.resolutionNote = resolutionNote;
+  saveIssues();
+  closeModal();
+  renderDashboard();
+  showToast('success', 'Issue Updated', `#${id} has been updated successfully.`);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Run version check FIRST to clear any stale data from previous versions
+  checkVersion();
+  initTheme();
+  loadIssues();
+
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+  const mb = document.getElementById('mobileMenuBtn');
+  mb.addEventListener('click', () => {
+    const isOpen = !document.getElementById('mobileMenu').classList.contains('hidden');
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+    document.getElementById('menuIcon').classList.toggle('hidden');
+    document.getElementById('closeIcon').classList.toggle('hidden');
+    mb.setAttribute('aria-expanded', !isOpen);
+  });
+
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    el.addEventListener('click', e => { e.preventDefault(); navigate(el.dataset.nav); });
+  });
+
+  document.getElementById('anonymousToggle').addEventListener('change', e => {
+    state.isAnonymous = e.target.checked;
+    const fields = document.getElementById('identityFields');
+    if (state.isAnonymous) {
+      fields.style.opacity = '0.4';
+      fields.style.pointerEvents = 'none';
+      document.getElementById('name').required = false;
+      document.getElementById('classDept').required = false;
+      document.getElementById('anonymousNote').innerHTML = '<strong class="text-primary-700 dark:text-primary-300">✓ Anonymous mode active.</strong> Your identity will not be recorded or stored.';
+    } else {
+      fields.style.opacity = '1';
+      fields.style.pointerEvents = 'auto';
+      document.getElementById('name').required = true;
+      document.getElementById('classDept').required = true;
+      document.getElementById('anonymousNote').textContent = 'Your identity will remain completely hidden from the administration.';
+    }
+  });
+
+  document.getElementById('description').addEventListener('input', e => {
+    document.getElementById('charCount').textContent = e.target.value.length;
+  });
+
+  document.querySelectorAll('.btn-next').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (validateStep(state.currentStep)) {
+        setStep(state.currentStep + 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+  document.querySelectorAll('.btn-prev').forEach(btn => {
+    btn.addEventListener('click', () => { setStep(state.currentStep - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  });
+
+  document.getElementById('submitForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const data = gatherFormData();
+    const newId = generateId();
+    const issue = {
+      id: newId,
+      ...data,
+      status: 'Pending',
+      date: new Date().toISOString(),
+      adminNote: '',
+      resolutionNote: ''
+    };
+    state.issues.unshift(issue);
+    saveIssues();
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('submitSuccess').classList.remove('hidden');
+    document.getElementById('generatedId').textContent = '#' + newId;
+    document.getElementById('progressFill').style.width = '100%';
+    document.querySelectorAll('.step-circle').forEach(c => {
+      c.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
+      c.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    });
+    showToast('success', 'Issue Submitted!', `Your Complaint ID is ${newId}`);
+  });
+
+  document.getElementById('copyIdBtn').addEventListener('click', () => {
+    const id = document.getElementById('generatedId').textContent;
+    navigator.clipboard.writeText(id).then(() => {
+      showToast('success', 'Copied!', 'Complaint ID copied to clipboard.');
+    }).catch(() => { showToast('info', 'Copy', id); });
+  });
+
+  document.getElementById('trackNowBtn').addEventListener('click', () => {
+    const id = document.getElementById('generatedId').textContent.replace('#', '');
+    navigate('track');
+    setTimeout(() => { document.getElementById('trackInput').value = id; searchIssue(id); }, 100);
+  });
+  document.getElementById('newSubmitBtn').addEventListener('click', resetForm);
+
+  document.getElementById('trackBtn').addEventListener('click', () => searchIssue());
+  document.getElementById('trackInput').addEventListener('keypress', e => { if (e.key === 'Enter') searchIssue(); });
+
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value;
+    if (loginAdmin(u, p)) {
+      showToast('success', 'Welcome Back', 'Signed in successfully.');
+      renderDashboard();
+    } else {
+      showToast('error', 'Login Failed', 'Invalid credentials. Please try again.');
+    }
+  });
+  document.getElementById('logoutBtn').addEventListener('click', logoutAdmin);
+
+  document.getElementById('adminSearch').addEventListener('input', e => { state.filters.search = e.target.value; renderTickets(); });
+  document.getElementById('filterCategory').addEventListener('change', e => { state.filters.category = e.target.value; renderTickets(); });
+  document.getElementById('filterStatus').addEventListener('change', e => { state.filters.status = e.target.value; renderTickets(); });
+  document.getElementById('filterPriority').addEventListener('change', e => { state.filters.priority = e.target.value; renderTickets(); });
+
+  document.querySelectorAll('.sortable').forEach(th => {
+    th.addEventListener('click', () => { state.sortBy = th.dataset.sort; renderTickets(); });
+  });
+
+  document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  if (isAdminLoggedIn()) renderDashboard();
+});
+</script>
+</body>
+</html>
