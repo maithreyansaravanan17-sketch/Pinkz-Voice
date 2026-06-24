@@ -3,17 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#1f93b6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0b2c3c" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#1f93b6" />
 <title>Health Voice — Your Voice for a Healthier School</title>
 <meta name="description" content="A safe, secure and confidential space to report health and hygiene concerns in school." />
-<meta name="keywords" content="school, health, complaint, anonymous, hygiene, safety" />
-<meta name="author" content="Health Voice Initiative" />
-<meta property="og:title" content="Health Voice — Your Voice for a Healthier School" />
-<meta property="og:description" content="A safe, secure and confidential space to report health and hygiene concerns." />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="manifest" id="manifestLink" />
+<link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f93b6'/%3E%3Cpath d='M50 22v56M22 50h56' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f93b6'/%3E%3Cpath d='M50 22v56M22 50h56' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
 
@@ -41,7 +34,6 @@ tailwind.config = {
         'slide-in-up': 'slideInUp 0.4s ease-out',
         'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
         'shimmer': 'shimmer 1.5s linear infinite',
-        'spin-slow': 'spin 1s linear infinite',
         'float': 'float 6s ease-in-out infinite',
         'bounce-in': 'bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55)',
         'gradient-x': 'gradientX 8s ease infinite',
@@ -53,7 +45,6 @@ tailwind.config = {
         slideInUp: { '0%': { opacity: 0, transform: 'translateY(40px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
         pulseSoft: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
         shimmer: { '0%': { backgroundPosition: '-1000px 0' }, '100%': { backgroundPosition: '1000px 0' } },
-        spin: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
         float: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-20px) rotate(5deg)' } },
         bounceIn: { '0%': { transform: 'scale(0.3)', opacity: 0 }, '50%': { transform: 'scale(1.05)' }, '70%': { transform: 'scale(0.9)' }, '100%': { transform: 'scale(1)', opacity: 1 } },
         gradientX: { '0%, 100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
@@ -104,10 +95,10 @@ tailwind.config = {
   .stepper-line { position: absolute; top: 18px; left: 0; right: 0; height: 3px; background: #dbe2e8; z-index: 0; border-radius: 2px; }
   .dark .stepper-line { background: #384251; }
   .stepper-fill { position: absolute; top: 18px; left: 0; height: 3px; background: linear-gradient(90deg, #1f93b6, #1faf7a); z-index: 1; transition: width 0.6s ease; border-radius: 2px; }
-  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; max-width: 380px; }
-  @media (max-width: 640px) { .toast-container { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
-  .toast { transform: translateX(120%); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; max-width: 380px; pointer-events: none; }
+  .toast { pointer-events: auto; transform: translateX(120%); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
   .toast.show { transform: translateX(0); }
+  @media (max-width: 640px) { .toast-container { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
   .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s ease-out; }
   .modal-backdrop.show { display: flex; }
   .modal-content { background: white; border-radius: 20px; max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; animation: slideInUp 0.3s ease-out; }
@@ -123,8 +114,8 @@ tailwind.config = {
   .field-error { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important; }
   .error-msg { color: #ef4444; font-size: 0.75rem; margin-top: 4px; display: flex; align-items: center; gap: 4px; animation: fadeIn 0.2s ease-out; }
   .dark .error-msg { color: #f87171; }
-  .spinner { border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; width: 16px; height: 16px; animation: spin 0.8s linear infinite; display: inline-block; }
-  .spinner-dark { border: 2px solid rgba(31, 147, 182, 0.2); border-top-color: #1f93b6; border-radius: 50%; width: 16px; height: 16px; animation: spin 0.8s linear infinite; display: inline-block; }
+  .spinner { border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; width: 16px; height: 16px; animation: shimmer 0.8s linear infinite; display: inline-block; }
+  @keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
   .skeleton-line { background: linear-gradient(90deg, #eef2f5 25%, #dbe2e8 50%, #eef2f5 75%); background-size: 1000px 100%; animation: shimmer 1.5s linear infinite; border-radius: 6px; height: 16px; }
   .dark .skeleton-line { background: linear-gradient(90deg, #313a47 25%, #414d5e 50%, #313a47 75%); background-size: 1000px 100%; }
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -138,16 +129,19 @@ tailwind.config = {
   .timeline-item::before { content: ''; position: absolute; left: 0.5rem; top: 1.75rem; bottom: -0.5rem; width: 2px; background: #dbe2e8; }
   .dark .timeline-item::before { background: #384251; }
   .timeline-item:last-child::before { display: none; }
-  .timeline-dot { position: absolute; left: 0; top: 0.5rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: white; border: 2px solid #1f93b6; display: flex; align-items: center; justify-content: center; }
+  .timeline-dot { position: absolute; left: 0; top: 0.5rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: white; border: 2px solid #1f93b6; }
   .dark .timeline-dot { background: #21262f; }
-  .timeline-dot::after { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #1f93b6; }
+  .timeline-dot::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #1f93b6; }
   .kbd { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; background: #eef2f5; border: 1px solid #dbe2e8; color: #414d5e; }
   .dark .kbd { background: #313a47; border-color: #384251; color: #bcc7d1; }
   .nav-link.active { background: linear-gradient(135deg, rgba(31, 147, 182, 0.1), rgba(31, 175, 122, 0.1)); color: #13769a; }
   .dark .nav-link.active { background: linear-gradient(135deg, rgba(31, 147, 182, 0.2), rgba(31, 175, 122, 0.2)); color: #7acce0; }
   .premium-gradient { background: linear-gradient(135deg, #1f93b6 0%, #1faf7a 100%); }
-  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; transition: all 0.2s; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; transition: all 0.2s; cursor: pointer; }
   .icon-btn:hover { background: rgba(31, 147, 182, 0.1); }
+  .storage-badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner { animation: spin 0.8s linear infinite; }
 </style>
 </head>
 <body class="bg-ink-50 dark:bg-ink-950 text-ink-900 dark:text-ink-100 min-h-screen">
@@ -159,8 +153,8 @@ tailwind.config = {
 <header id="header" class="sticky top-0 z-40 glass bg-white/80 dark:bg-ink-900/80 border-b border-ink-200 dark:border-ink-800 no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
-      <a href="/home" data-nav="home" class="flex items-center gap-2.5 group">
-        <div class="relative w-10 h-10 rounded-xl premium-gradient flex items-center justify-center shadow-soft group-hover:scale-105 group-hover:shadow-glow transition-all">
+      <a href="#home" data-nav="home" class="flex items-center gap-2.5 group">
+        <div class="relative w-10 h-10 rounded-xl premium-gradient flex items-center justify-center shadow-soft group-hover:scale-105 transition-all">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
         </div>
         <div class="hidden sm:block">
@@ -169,10 +163,10 @@ tailwind.config = {
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
-        <a href="/home" data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Home</a>
-        <a href="/submit" data-nav="submit" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Submit Issue</a>
-        <a href="/track" data-nav="track" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Track Status</a>
-        <a href="/admin" data-nav="admin" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors flex items-center gap-1.5">
+        <a href="#home" data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Home</a>
+        <a href="#submit" data-nav="submit" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Submit Issue</a>
+        <a href="#track" data-nav="track" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">Track Status</a>
+        <a href="#admin" data-nav="admin" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors flex items-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           Admin
         </a>
@@ -181,10 +175,7 @@ tailwind.config = {
         <button id="commandPaletteBtn" aria-label="Command palette" title="Command Palette (Ctrl+K)" class="icon-btn text-ink-600 dark:text-ink-300">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
-        <button id="installPwaBtn" class="hidden items-center gap-1.5 px-3 py-1.5 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-lg text-xs font-semibold hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          Install
-        </button>
+        <span id="storageBadge" class="storage-badge bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 hidden sm:inline-flex" title="Storage mode">Local</span>
         <button id="themeToggle" aria-label="Toggle dark mode" class="icon-btn text-ink-600 dark:text-ink-300">
           <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -196,19 +187,19 @@ tailwind.config = {
       </div>
     </div>
     <div id="mobileMenu" class="md:hidden hidden border-t border-ink-200 dark:border-ink-800 py-2 animate-fade-in-up">
-      <a href="/home" data-nav="home" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="#home" data-nav="home" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         Home
       </a>
-      <a href="/submit" data-nav="submit" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="#submit" data-nav="submit" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
         Submit Issue
       </a>
-      <a href="/track" data-nav="track" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="#track" data-nav="track" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         Track Status
       </a>
-      <a href="/admin" data-nav="admin" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
+      <a href="#admin" data-nav="admin" class="nav-link-mobile flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-ink-100 dark:hover:bg-ink-800">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         Admin Dashboard
       </a>
@@ -252,14 +243,14 @@ tailwind.config = {
                 Track Existing Issue
               </button>
             </div>
-            <div class="flex items-center gap-6 text-sm text-ink-500 dark:text-ink-400">
+            <div class="flex items-center gap-6 text-sm text-ink-500 dark:text-ink-400 flex-wrap">
               <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Anonymous</div>
               <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Secure</div>
               <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg> Real-time</div>
             </div>
           </div>
 
-          <div class="relative animate-fade-in lg:animate-slide-in-right">
+          <div class="relative animate-fade-in lg:animate-slide-in-right hidden lg:block">
             <div class="relative aspect-square max-w-lg mx-auto">
               <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-2xl">
                 <defs>
@@ -274,12 +265,6 @@ tailwind.config = {
                 </defs>
                 <circle cx="250" cy="250" r="220" fill="url(#grad2)" opacity="0.5"/>
                 <circle cx="250" cy="250" r="180" fill="none" stroke="#1f93b6" stroke-width="2" stroke-dasharray="4 6" opacity="0.3"/>
-                <g class="animate-float">
-                  <circle cx="120" cy="120" r="20" fill="#1faf7a" opacity="0.3"/>
-                </g>
-                <g class="animate-float" style="animation-delay: 2s">
-                  <circle cx="380" cy="380" r="15" fill="#1f93b6" opacity="0.3"/>
-                </g>
                 <rect x="150" y="220" width="200" height="160" rx="8" fill="white" stroke="#1f93b6" stroke-width="3"/>
                 <polygon points="140,220 250,140 360,220" fill="url(#grad1)"/>
                 <rect x="170" y="250" width="40" height="40" rx="4" fill="#d6f0f6" stroke="#1f93b6" stroke-width="2"/>
@@ -289,14 +274,6 @@ tailwind.config = {
                 <rect x="225" y="310" width="50" height="70" rx="4" fill="#1f93b6"/>
                 <circle cx="265" cy="345" r="2.5" fill="white"/>
                 <ellipse cx="250" cy="395" rx="200" ry="10" fill="#1f93b6" opacity="0.15"/>
-                <g transform="translate(380, 100)">
-                  <circle r="25" fill="#ef4444" opacity="0.15"/>
-                  <path d="M -10 0 L 0 -10 L 10 0 L 0 10 Z" fill="#ef4444"/>
-                </g>
-                <g transform="translate(100, 380)">
-                  <circle r="22" fill="#1faf7a" opacity="0.15"/>
-                  <polyline points="-8,0 -3,5 8,-6" fill="none" stroke="#1faf7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
               </svg>
             </div>
           </div>
@@ -373,16 +350,16 @@ tailwind.config = {
         <div class="flex items-center justify-between max-w-md mx-auto relative">
           <div class="stepper-line"></div>
           <div id="progressFill" class="stepper-fill" style="width: 0%"></div>
-          <div class="step-item relative z-10 flex flex-col items-center" data-step="1">
-            <div class="step-circle w-9 h-9 rounded-full premium-gradient text-white flex items-center justify-center font-bold text-sm shadow-soft">1</div>
+          <div class="step-item relative z-10 flex flex-col items-center">
+            <div class="step-circle w-9 h-9 rounded-full premium-gradient text-white flex items-center justify-center font-bold text-sm shadow-soft" data-step="1">1</div>
             <span class="text-xs font-medium mt-2 hidden sm:block">Identity</span>
           </div>
-          <div class="step-item relative z-10 flex flex-col items-center" data-step="2">
-            <div class="step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm">2</div>
+          <div class="step-item relative z-10 flex flex-col items-center">
+            <div class="step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm" data-step="2">2</div>
             <span class="text-xs font-medium mt-2 hidden sm:block">Details</span>
           </div>
-          <div class="step-item relative z-10 flex flex-col items-center" data-step="3">
-            <div class="step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm">3</div>
+          <div class="step-item relative z-10 flex flex-col items-center">
+            <div class="step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm" data-step="3">3</div>
             <span class="text-xs font-medium mt-2 hidden sm:block">Review</span>
           </div>
         </div>
@@ -445,7 +422,7 @@ tailwind.config = {
           </div>
 
           <div class="flex justify-end mt-8">
-            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+            <button type="button" id="btn-next-1" class="inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
               Next Step
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
@@ -478,7 +455,7 @@ tailwind.config = {
                 <span id="charCount">0</span> / 1000 characters
               </span>
             </label>
-            <textarea id="description" name="description" rows="6" maxlength="1000" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all resize-none" placeholder="Describe the issue in detail. Where is it located? When did you first notice it?"></textarea>
+            <textarea id="description" name="description" rows="6" maxlength="1000" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all resize-none" placeholder="Describe the issue in detail..."></textarea>
             <div id="descriptionError"></div>
           </div>
 
@@ -507,7 +484,6 @@ tailwind.config = {
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-green-400 peer-checked:border-green-500 peer-checked:bg-green-50 dark:peer-checked:bg-green-900/30 transition-all text-center">
                   <div class="text-2xl mb-1">🟢</div>
                   <div class="font-semibold text-sm text-green-700 dark:text-green-300">Low</div>
-                  <div class="text-[10px] text-ink-500 mt-0.5">Minor issue</div>
                 </div>
               </label>
               <label class="cursor-pointer">
@@ -515,7 +491,6 @@ tailwind.config = {
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-yellow-400 peer-checked:border-yellow-500 peer-checked:bg-yellow-50 dark:peer-checked:bg-yellow-900/30 transition-all text-center">
                   <div class="text-2xl mb-1">🟡</div>
                   <div class="font-semibold text-sm text-yellow-700 dark:text-yellow-300">Medium</div>
-                  <div class="text-[10px] text-ink-500 mt-0.5">Needs attention</div>
                 </div>
               </label>
               <label class="cursor-pointer">
@@ -523,7 +498,6 @@ tailwind.config = {
                 <div class="p-4 rounded-xl border-2 border-ink-200 dark:border-ink-700 hover:border-red-400 peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-900/30 transition-all text-center">
                   <div class="text-2xl mb-1">🔴</div>
                   <div class="font-semibold text-sm text-red-700 dark:text-red-300">High</div>
-                  <div class="text-[10px] text-ink-500 mt-0.5">Urgent</div>
                 </div>
               </label>
             </div>
@@ -533,17 +507,18 @@ tailwind.config = {
             <label for="captchaAnswer" class="block text-sm font-semibold mb-2">Anti-spam Check <span class="text-red-500">*</span></label>
             <div class="flex items-center gap-3 bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
               <span id="captchaQuestion" class="font-mono font-bold text-lg text-primary-600 dark:text-primary-400"></span>
+              <span class="text-ink-400">=</span>
               <input type="number" id="captchaAnswer" class="w-20 px-3 py-2 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-800 text-center font-mono" placeholder="?">
             </div>
             <div id="captchaError"></div>
           </div>
 
           <div class="flex justify-between mt-8">
-            <button type="button" class="btn-prev inline-flex items-center gap-2 px-6 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">
+            <button type="button" id="btn-prev-2" class="inline-flex items-center gap-2 px-6 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               Back
             </button>
-            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+            <button type="button" id="btn-next-2" class="inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
               Next Step
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
@@ -555,7 +530,7 @@ tailwind.config = {
           <p class="text-sm text-ink-500 dark:text-ink-400 mb-6">Please double-check the details before submitting.</p>
           <div id="reviewContent" class="space-y-3 mb-6"></div>
           <div class="flex justify-between mt-8">
-            <button type="button" class="btn-prev inline-flex items-center gap-2 px-6 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">
+            <button type="button" id="btn-prev-3" class="inline-flex items-center gap-2 px-6 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               Back
             </button>
@@ -573,7 +548,7 @@ tailwind.config = {
         </div>
 
         <div id="submitSuccess" class="hidden text-center py-8">
-          <div class="inline-flex w-20 h-20 rounded-full premium-gradient items-center justify-center mb-6 animate-bounce-in shadow-glow-lg">
+          <div class="inline-flex w-20 h-20 rounded-full premium-gradient items-center justify-center mb-6 shadow-glow-lg" style="animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);">
             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <h2 class="text-2xl font-extrabold mb-2">Issue Submitted Successfully! 🎉</h2>
@@ -587,17 +562,6 @@ tailwind.config = {
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               Copy
             </button>
-          </div>
-          <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4 mb-6 text-left max-w-md mx-auto">
-            <p class="text-sm font-semibold mb-2 flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-              How to track your issue:
-            </p>
-            <ol class="text-sm text-ink-600 dark:text-ink-400 space-y-1 list-decimal list-inside">
-              <li>Go to "Track Status" from the menu</li>
-              <li>Enter your Complaint ID</li>
-              <li>View real-time updates</li>
-            </ol>
           </div>
           <div class="flex flex-wrap justify-center gap-3">
             <button type="button" id="trackNowBtn" data-nav="track" class="inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
@@ -616,7 +580,7 @@ tailwind.config = {
       <div class="mb-8 text-center animate-fade-in-up">
         <div class="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-3">REAL-TIME TRACKING</div>
         <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Track Your Issue</h1>
-        <p class="text-ink-600 dark:text-ink-400 max-w-xl mx-auto">Enter the unique Complaint ID you received after submitting. We'll show you real-time status updates from the Health Minister.</p>
+        <p class="text-ink-600 dark:text-ink-400 max-w-xl mx-auto">Enter the unique Complaint ID you received after submitting.</p>
       </div>
       <div class="glass-card rounded-2xl shadow-soft p-6 sm:p-8 mb-6">
         <label for="trackInput" class="block text-sm font-semibold mb-2">Complaint ID</label>
@@ -636,7 +600,7 @@ tailwind.config = {
             </span>
           </button>
         </div>
-        <p class="text-xs text-ink-500 dark:text-ink-400 mt-3">💡 Tip: Your ID looks like <code class="px-1.5 py-0.5 bg-ink-100 dark:bg-ink-900 rounded font-mono">HV-2026-0001</code> and was shown right after you submitted an issue.</p>
+        <p class="text-xs text-ink-500 dark:text-ink-400 mt-3">💡 Tip: Your ID looks like <code class="px-1.5 py-0.5 bg-ink-100 dark:bg-ink-900 rounded font-mono">HV-2026-0001</code></p>
       </div>
       <div id="trackResult" class="hidden"></div>
       <div id="trackEmpty" class="text-center py-12">
@@ -644,7 +608,7 @@ tailwind.config = {
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#657589" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
         <h3 class="font-bold text-lg mb-2">Ready to track your issue</h3>
-        <p class="text-ink-500 dark:text-ink-400 text-sm max-w-md mx-auto">Enter your Complaint ID above and press <kbd class="kbd">Track</kbd>. Your issue status, category, and any public resolution remarks will appear here.</p>
+        <p class="text-ink-500 dark:text-ink-400 text-sm">Enter your Complaint ID above and press Track.</p>
       </div>
     </div>
   </section>
@@ -652,7 +616,7 @@ tailwind.config = {
   <section id="page-admin" class="page">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div id="adminLogin" class="max-w-md mx-auto mt-12">
-        <div class="glass-card rounded-2xl shadow-soft p-8 text-center animate-fade-in-up">
+        <div class="glass-card rounded-2xl shadow-soft p-8 text-center">
           <div class="inline-flex w-16 h-16 rounded-2xl premium-gradient items-center justify-center mb-4 shadow-soft">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
@@ -661,11 +625,11 @@ tailwind.config = {
           <form id="loginForm" class="text-left space-y-4" autocomplete="off">
             <div>
               <label for="loginUser" class="block text-sm font-semibold mb-2">Username</label>
-              <input type="text" id="loginUser" name="username" required autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter username">
+              <input type="text" id="loginUser" required autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter username" value="Pinkz">
             </div>
             <div>
               <label for="loginPass" class="block text-sm font-semibold mb-2">Password</label>
-              <input type="password" id="loginPass" name="password" required autocomplete="new-password" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter password">
+              <input type="password" id="loginPass" required autocomplete="new-password" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter password" value="Pinkz_health-management">
             </div>
             <button type="submit" id="loginBtn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all">
               <span id="loginBtnContent">
@@ -686,7 +650,7 @@ tailwind.config = {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h1 class="text-2xl sm:text-3xl font-extrabold mb-1">Command Center</h1>
-            <p class="text-sm text-ink-500 dark:text-ink-400">Welcome back, <span id="adminGreeting" class="font-semibold text-ink-700 dark:text-ink-200">Admin</span>. Here's your daily overview.</p>
+            <p class="text-sm text-ink-500 dark:text-ink-400">Welcome back, <span id="adminGreeting" class="font-semibold text-ink-700 dark:text-ink-200">Admin</span>.</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <div class="hidden sm:flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400 px-3 py-1.5 bg-white dark:bg-ink-800 rounded-lg border border-ink-200 dark:border-ink-700">
@@ -716,45 +680,33 @@ tailwind.config = {
         </div>
 
         <div id="kpiCards" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-20 h-20 bg-primary-100 dark:bg-primary-900/30 rounded-full -mr-10 -mt-10"></div>
-            <div class="relative">
-              <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <div class="text-2xl font-extrabold mb-1" id="kpiTotal">0</div>
-              <div class="text-xs text-ink-500 dark:text-ink-400">Total Tickets</div>
+          <div class="card-hover glass-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
+            <div class="text-2xl font-extrabold mb-1" id="kpiTotal">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">Total Tickets</div>
           </div>
-          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-20 h-20 bg-orange-100 dark:bg-orange-900/30 rounded-full -mr-10 -mt-10"></div>
-            <div class="relative">
-              <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-              <div class="text-2xl font-extrabold mb-1 text-orange-600 dark:text-orange-400" id="kpiPending">0</div>
-              <div class="text-xs text-ink-500 dark:text-ink-400">Pending</div>
+          <div class="card-hover glass-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
+            <div class="text-2xl font-extrabold mb-1 text-orange-600 dark:text-orange-400" id="kpiPending">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">Pending</div>
           </div>
-          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-20 h-20 bg-blue-100 dark:bg-blue-900/30 rounded-full -mr-10 -mt-10"></div>
-            <div class="relative">
-              <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/><path d="M2 12h4"/><path d="m3.6 16.6 2.8-2.8"/><path d="M12 18v4"/><path d="m17.6 16.6-2.8-2.8"/><path d="M18 12h4"/><path d="m16.6 7.4 2.8-2.8"/></svg>
-              </div>
-              <div class="text-2xl font-extrabold mb-1 text-blue-600 dark:text-blue-400" id="kpiProgress">0</div>
-              <div class="text-xs text-ink-500 dark:text-ink-400">In Progress</div>
+          <div class="card-hover glass-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/><path d="M2 12h4"/><path d="m3.6 16.6 2.8-2.8"/><path d="M12 18v4"/><path d="m17.6 16.6-2.8-2.8"/><path d="M18 12h4"/><path d="m16.6 7.4 2.8-2.8"/></svg>
             </div>
+            <div class="text-2xl font-extrabold mb-1 text-blue-600 dark:text-blue-400" id="kpiProgress">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">In Progress</div>
           </div>
-          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full -mr-10 -mt-10"></div>
-            <div class="relative">
-              <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              </div>
-              <div class="text-2xl font-extrabold mb-1 text-green-600 dark:text-green-400" id="kpiResolved">0</div>
-              <div class="text-xs text-ink-500 dark:text-ink-400">Resolved</div>
+          <div class="card-hover glass-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
+            <div class="text-2xl font-extrabold mb-1 text-green-600 dark:text-green-400" id="kpiResolved">0</div>
+            <div class="text-xs text-ink-500 dark:text-ink-400">Resolved</div>
           </div>
         </div>
 
@@ -765,22 +717,12 @@ tailwind.config = {
 
         <div id="chartsContainer" class="hidden grid lg:grid-cols-2 gap-4 mb-6">
           <div class="card-hover glass-card rounded-2xl p-5">
-            <h3 class="font-bold mb-4 flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-              Issues by Category
-            </h3>
-            <div class="relative h-64">
-              <canvas id="categoryChart"></canvas>
-            </div>
+            <h3 class="font-bold mb-4 flex items-center gap-2">📊 Issues by Category</h3>
+            <div class="relative h-64"><canvas id="categoryChart"></canvas></div>
           </div>
           <div class="card-hover glass-card rounded-2xl p-5">
-            <h3 class="font-bold mb-4 flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              Monthly Trends
-            </h3>
-            <div class="relative h-64">
-              <canvas id="resolutionChart"></canvas>
-            </div>
+            <h3 class="font-bold mb-4 flex items-center gap-2">📈 Monthly Trends</h3>
+            <div class="relative h-64"><canvas id="resolutionChart"></canvas></div>
           </div>
         </div>
 
@@ -792,37 +734,21 @@ tailwind.config = {
             </div>
             <select id="filterCategory" class="custom-select px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
               <option value="">All Categories</option>
-              <option>Cleanliness</option>
-              <option>Washroom Issues</option>
-              <option>Drinking Water</option>
-              <option>Waste Management</option>
-              <option>Classroom Hygiene</option>
-              <option>Health & Safety</option>
-              <option>Other</option>
+              <option>Cleanliness</option><option>Washroom Issues</option><option>Drinking Water</option>
+              <option>Waste Management</option><option>Classroom Hygiene</option><option>Health & Safety</option><option>Other</option>
             </select>
             <select id="filterStatus" class="custom-select px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
-              <option value="">All Statuses</option>
-              <option>Pending</option>
-              <option>In Progress</option>
-              <option>Resolved</option>
+              <option value="">All Statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option>
             </select>
             <select id="filterPriority" class="custom-select px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
-              <option value="">All Priorities</option>
-              <option>High</option>
-              <option>Medium</option>
-              <option>Low</option>
+              <option value="">All Priorities</option><option>High</option><option>Medium</option><option>Low</option>
             </select>
           </div>
         </div>
 
         <div class="glass-card rounded-2xl overflow-hidden">
           <div class="px-5 py-3 border-b border-ink-200 dark:border-ink-700 flex items-center justify-between">
-            <h3 class="font-bold flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
-              Ticket Registry
-              <span id="ticketCount" class="ml-2 px-2 py-0.5 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">0</span>
-            </h3>
-            <div class="text-xs text-ink-500 dark:text-ink-400 hidden sm:block">Click any row to manage</div>
+            <h3 class="font-bold">📋 Ticket Registry <span id="ticketCount" class="ml-2 px-2 py-0.5 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">0</span></h3>
           </div>
           <div id="ticketContent">
             <div class="hidden lg:block overflow-x-auto">
@@ -830,10 +756,10 @@ tailwind.config = {
                 <thead class="bg-ink-50/50 dark:bg-ink-900/50 text-ink-600 dark:text-ink-400">
                   <tr>
                     <th class="px-5 py-3 text-left font-semibold">ID</th>
-                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable hover:text-primary-600" data-sort="date">Date <span class="text-primary-500">↓</span></th>
+                    <th class="px-5 py-3 text-left font-semibold">Date</th>
                     <th class="px-5 py-3 text-left font-semibold">Reporter</th>
                     <th class="px-5 py-3 text-left font-semibold">Category</th>
-                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable hover:text-primary-600" data-sort="priority">Priority</th>
+                    <th class="px-5 py-3 text-left font-semibold">Priority</th>
                     <th class="px-5 py-3 text-left font-semibold">Status</th>
                     <th class="px-5 py-3 text-left font-semibold">Action</th>
                   </tr>
@@ -845,17 +771,14 @@ tailwind.config = {
           </div>
           <div id="ticketEmpty" class="hidden p-12 text-center">
             <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
             <h3 class="font-bold text-lg mb-1">No issues yet</h3>
-            <p class="text-sm text-ink-500 dark:text-ink-400 max-w-sm mx-auto">When students or teachers submit issues through the form, they'll show up here.</p>
+            <p class="text-sm text-ink-500 dark:text-ink-400">When students or teachers submit issues, they'll show up here.</p>
           </div>
           <div id="ticketNoMatch" class="hidden p-12 text-center">
-            <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </div>
             <h3 class="font-bold text-lg mb-1">No matching issues</h3>
-            <p class="text-sm text-ink-500 dark:text-ink-400">Try adjusting your filters or search terms above.</p>
+            <p class="text-sm text-ink-500 dark:text-ink-400">Try adjusting your filters or search terms.</p>
           </div>
         </div>
       </div>
@@ -873,31 +796,23 @@ tailwind.config = {
           </div>
           <span class="font-bold text-lg">Health Voice</span>
         </div>
-        <p class="text-sm text-ink-600 dark:text-ink-400 mb-3 max-w-md">
-          Empowering students and teachers to build a cleaner, healthier, and safer school environment — one voice at a time.
-        </p>
+        <p class="text-sm text-ink-600 dark:text-ink-400 mb-3 max-w-md">Empowering students and teachers to build a cleaner, healthier, and safer school environment.</p>
         <p class="text-xs text-ink-500 dark:text-ink-400 italic">"Your Voice for a Healthier School."</p>
       </div>
       <div>
         <h4 class="font-bold text-sm mb-3">Quick Links</h4>
         <ul class="space-y-2 text-sm text-ink-600 dark:text-ink-400">
-          <li><a href="/home" data-nav="home" class="hover:text-primary-600 transition-colors">Home</a></li>
-          <li><a href="/submit" data-nav="submit" class="hover:text-primary-600 transition-colors">Submit Issue</a></li>
-          <li><a href="/track" data-nav="track" class="hover:text-primary-600 transition-colors">Track Status</a></li>
-          <li><a href="/admin" data-nav="admin" class="hover:text-primary-600 transition-colors">Admin Login</a></li>
+          <li><a href="#home" data-nav="home" class="hover:text-primary-600 transition-colors">Home</a></li>
+          <li><a href="#submit" data-nav="submit" class="hover:text-primary-600 transition-colors">Submit Issue</a></li>
+          <li><a href="#track" data-nav="track" class="hover:text-primary-600 transition-colors">Track Status</a></li>
+          <li><a href="#admin" data-nav="admin" class="hover:text-primary-600 transition-colors">Admin Login</a></li>
         </ul>
       </div>
       <div>
         <h4 class="font-bold text-sm mb-3">Contact</h4>
         <ul class="space-y-2 text-sm text-ink-600 dark:text-ink-400">
-          <li class="flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            zz@school.edu
-          </li>
-          <li class="flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            +91 98765 43210
-          </li>
+          <li>📧 zz@school.edu</li>
+          <li>📞 +91 98765 43210</li>
         </ul>
       </div>
     </div>
@@ -907,17 +822,15 @@ tailwind.config = {
   </div>
 </footer>
 
-<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-content">
-    <div id="modalBody"></div>
-  </div>
+<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-content"><div id="modalBody"></div></div>
 </div>
 
 <div id="commandPalette" class="modal-backdrop" role="dialog" aria-modal="true">
-  <div class="modal-content max-w-xl !rounded-2xl">
+  <div class="modal-content max-w-xl" style="border-radius: 16px;">
     <div class="p-4 border-b border-ink-200 dark:border-ink-700 flex items-center gap-3">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ink-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="commandInput" placeholder="Type a command or search..." class="flex-1 bg-transparent outline-none text-sm">
+      <input type="text" id="commandInput" placeholder="Type a command..." class="flex-1 bg-transparent outline-none text-sm">
       <kbd class="kbd">Esc</kbd>
     </div>
     <div id="commandResults" class="max-h-96 overflow-y-auto p-2"></div>
@@ -926,127 +839,27 @@ tailwind.config = {
 
 <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[9998]"></canvas>
 
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, getDoc, where, writeBatch } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+<script>
+// ============================================
+// CONFIGURATION
+// ============================================
+const APP_VERSION = '3.0.1';
+const ADMIN_USERNAME = 'Pinkz';
+const ADMIN_PASSWORD = 'Pinkz_health-management';
 
-// ============================================
-// 🔥 FIREBASE CONFIGURATION
-// ============================================
-// Replace with your own Firebase project config
+// 🔥 OPTIONAL: Add Firebase config to enable cloud sync
+// Without Firebase, the app uses localStorage (fully functional for single-device use)
+const FIREBASE_ENABLED = false;
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDApdBxQQ9mQgZaQQBUVRQPZ3i55KHY4DY",
+  authDomain: "pinkz-voice.firebaseapp.com",
+  projectId: "pinkz-voice",
+  storageBucket: "pinkz-voice.firebasestorage.app",
+  messagingSenderId: "987787714991",
+  appId: "1:987787714991:web:74998debd9cabd5d9ecf5a",
+  measurementId: "G-DCZF9JD24M"
 };
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const ADMIN_DISPLAY_NAME = 'Health Minister';
-
-// ============================================
-// PWA: Inject manifest as data URL
-// ============================================
-const manifestData = {
-  name: "Health Voice - School Complaint Portal",
-  short_name: "Health Voice",
-  description: "A safe, secure and confidential space to report health and hygiene concerns.",
-  start_url: "/home",
-  display: "standalone",
-  background_color: "#f6f8fa",
-  theme_color: "#1f93b6",
-  orientation: "portrait-primary",
-  icons: [{
-    src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMWY5M2I2Ii8+PHBhdGggZD0iTTUwIDIydjU2TTIyIDUwaDU2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=",
-    sizes: "192x192",
-    type: "image/svg+xml",
-    purpose: "any maskable"
-  },{
-    src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMWY5M2I2Ii8+PHBhdGggZD0iTTUwIDIydjU2TTIyIDUwaDU2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=",
-    sizes: "512x512",
-    type: "image/svg+xml",
-    purpose: "any maskable"
-  }]
-};
-const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/manifest+json'});
-document.getElementById('manifestLink').href = URL.createObjectURL(manifestBlob);
-
-// ============================================
-// PWA: Register inline service worker
-// ============================================
-const swCode = `
-const CACHE_NAME = 'health-voice-v3.0.0';
-const urlsToCache = [
-  '/',
-  '/home',
-  '/submit',
-  '/track',
-  '/admin',
-  'https://cdn.tailwindcss.com',
-  'https://cdn.jsdelivr.net/npm/chart.js',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap',
-  'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js',
-  'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js',
-  'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js'
-];
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)).then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(names => Promise.all(names.filter(n => n !== CACHE_NAME).map(n => caches.delete(n))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  
-  if (event.request.url.includes('firestore.googleapis.com') || 
-      event.request.url.includes('firebaseio.com') ||
-      event.request.url.includes('identitytoolkit')) {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
-    return;
-  }
-  
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        if (response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => {
-        if (event.request.destination === 'document') {
-          return caches.match('/');
-        }
-      });
-    })
-  );
-});
-`;
-
-if ('serviceWorker' in navigator) {
-  const swBlob = new Blob([swCode], {type: 'application/javascript'});
-  const swUrl = URL.createObjectURL(swBlob);
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(swUrl).catch(err => console.log('SW registration failed:', err));
-  });
-}
 
 // ============================================
 // STATE
@@ -1059,35 +872,84 @@ const state = {
   currentStep: 1,
   isAnonymous: false,
   loggedInUser: null,
-  activityLog: [],
   uploadedImage: null,
   captchaAnswer: null,
-  unreadCount: 0
+  activityLog: []
 };
 
 let categoryChart, resolutionChart;
-let unsubscribeIssues = null;
-let deferredPrompt = null;
+let db = null, auth = null;
+
+// ============================================
+// STORAGE LAYER (localStorage-first, Firebase optional)
+// ============================================
+const STORAGE_KEYS = {
+  issues: 'hv_issues_v3',
+  version: 'hv_version',
+  theme: 'hv_theme',
+  activity: 'hv_activity_v3'
+};
+
+function checkVersion() {
+  const saved = localStorage.getItem(STORAGE_KEYS.version);
+  if (saved !== APP_VERSION) {
+    localStorage.setItem(STORAGE_KEYS.version, APP_VERSION);
+  }
+}
+
+function loadIssues() {
+  const stored = localStorage.getItem(STORAGE_KEYS.issues);
+  if (stored) {
+    try {
+      state.issues = JSON.parse(stored) || [];
+    } catch(e) {
+      state.issues = [];
+    }
+  } else {
+    state.issues = [];
+  }
+}
+
+function saveIssues() {
+  localStorage.setItem(STORAGE_KEYS.issues, JSON.stringify(state.issues));
+  if (FIREBASE_ENABLED && db) {
+    // Cloud sync would happen here
+  }
+}
+
+function logActivity(entry) {
+  state.activityLog.unshift({ ...entry, at: new Date().toISOString() });
+  if (state.activityLog.length > 200) state.activityLog = state.activityLog.slice(0, 200);
+  localStorage.setItem(STORAGE_KEYS.activity, JSON.stringify(state.activityLog));
+}
+
+function loadActivity() {
+  try {
+    state.activityLog = JSON.parse(localStorage.getItem(STORAGE_KEYS.activity)) || [];
+  } catch(e) {
+    state.activityLog = [];
+  }
+}
 
 // ============================================
 // THEME
 // ============================================
 function initTheme() {
-  const saved = localStorage.getItem('hv_theme');
+  const saved = localStorage.getItem(STORAGE_KEYS.theme);
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.classList.toggle('dark', (saved || (prefersDark ? 'dark' : 'light')) === 'dark');
 }
 
 function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
-  localStorage.setItem('hv_theme', isDark ? 'dark' : 'light');
-  if (state.currentPage === 'admin' && auth.currentUser) setTimeout(renderCharts, 50);
+  localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+  if (state.currentPage === 'admin' && state.loggedInUser) setTimeout(renderCharts, 50);
 }
 
 // ============================================
 // TOAST SYSTEM
 // ============================================
-function showToast(type, title, message, duration = 4500) {
+function showToast(type, title, message, duration = 4000) {
   const container = document.getElementById('toastContainer');
   const id = 'toast-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
   const colors = {
@@ -1108,7 +970,7 @@ function showToast(type, title, message, duration = 4500) {
       <div class="font-bold text-sm mb-0.5">${title}</div>
       <div class="text-xs text-ink-600 dark:text-ink-400">${message}</div>
     </div>
-    <button onclick="document.getElementById('${id}').remove()" class="flex-shrink-0 text-ink-400 hover:text-ink-600 dark:hover:text-ink-200">
+    <button onclick="document.getElementById('${id}')?.remove()" class="flex-shrink-0 text-ink-400 hover:text-ink-600">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
   `;
@@ -1125,12 +987,13 @@ function showToast(type, title, message, duration = 4500) {
 // ============================================
 function launchConfetti() {
   const canvas = document.getElementById('confettiCanvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   const colors = ['#1f93b6', '#1faf7a', '#f59e0b', '#a855f7', '#ec4899', '#ef4444'];
   const pieces = [];
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 80; i++) {
     pieces.push({
       x: Math.random() * canvas.width,
       y: -20,
@@ -1158,7 +1021,7 @@ function launchConfetti() {
       ctx.restore();
     });
     frame++;
-    if (frame < 180) requestAnimationFrame(draw);
+    if (frame < 150) requestAnimationFrame(draw);
     else ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   draw();
@@ -1175,38 +1038,43 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
 // ============================================
-// NAVIGATION
+// NAVIGATION (Hash-based for offline compatibility)
 // ============================================
 function navigate(page) {
+  if (!['home', 'submit', 'track', 'admin'].includes(page)) page = 'home';
   state.currentPage = page;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const target = document.getElementById(`page-${page}`);
   if (target) target.classList.add('active');
+  
   document.getElementById('mobileMenu').classList.add('hidden');
   document.getElementById('menuIcon').classList.remove('hidden');
   document.getElementById('closeIcon').classList.add('hidden');
   document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
-  window.history.pushState({}, '', `/${page}`);
+  
+  window.history.pushState({}, '', `#${page}`);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  
   document.querySelectorAll('.nav-link, .nav-link-mobile').forEach(l => l.classList.remove('active'));
   document.querySelectorAll(`[data-nav="${page}"]`).forEach(l => {
     if (l.classList.contains('nav-link') || l.classList.contains('nav-link-mobile')) l.classList.add('active');
   });
-  if (page === 'admin' && auth.currentUser) renderDashboard();
+  
+  if (page === 'admin' && state.loggedInUser) renderDashboard();
   setTimeout(initScrollReveal, 100);
 }
 
 function handleRouting() {
-  const path = window.location.pathname.replace('/', '') || 'home';
-  const validPages = ['home', 'submit', 'track', 'admin'];
-  if (validPages.includes(path)) navigate(path);
+  const hash = window.location.hash.replace('#', '') || 'home';
+  navigate(hash);
 }
 
+window.addEventListener('hashchange', handleRouting);
 window.addEventListener('popstate', handleRouting);
 
 // ============================================
@@ -1222,8 +1090,9 @@ const commands = [
 
 function openCommandPalette() {
   document.getElementById('commandPalette').classList.add('show');
-  document.getElementById('commandInput').value = '';
-  document.getElementById('commandInput').focus();
+  const input = document.getElementById('commandInput');
+  input.value = '';
+  setTimeout(() => input.focus(), 50);
   renderCommandResults('');
 }
 
@@ -1257,13 +1126,13 @@ function renderCommandResults(query) {
 }
 
 // ============================================
-// VALIDATION
+// FORM VALIDATION
 // ============================================
 function showFieldError(fieldId, errorId, message) {
   const field = document.getElementById(fieldId);
   const error = document.getElementById(errorId);
   if (field) field.classList.add('field-error');
-  if (error) error.innerHTML = `<div class="error-msg"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>${message}</div>`;
+  if (error) error.innerHTML = `<div class="error-msg">⚠ ${message}</div>`;
 }
 function clearFieldError(fieldId, errorId) {
   const field = document.getElementById(fieldId);
@@ -1288,8 +1157,9 @@ function generateCaptcha() {
   const a = Math.floor(Math.random() * 10) + 1;
   const b = Math.floor(Math.random() * 10) + 1;
   state.captchaAnswer = a + b;
-  document.getElementById('captchaQuestion').textContent = `${a} + ${b} = ?`;
-  document.getElementById('captchaAnswer').value = '';
+  document.getElementById('captchaQuestion').textContent = `${a} + ${b}`;
+  const ans = document.getElementById('captchaAnswer');
+  if (ans) ans.value = '';
 }
 
 // ============================================
@@ -1301,8 +1171,12 @@ function setupImageUpload() {
   const preview = document.getElementById('imagePreview');
   const previewImg = document.getElementById('previewImg');
   const removeBtn = document.getElementById('removeImageBtn');
+  if (!dropZone) return;
 
-  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('click', (e) => {
+    if (e.target.closest('#removeImageBtn')) return;
+    fileInput.click();
+  });
 
   ['dragenter', 'dragover'].forEach(ev => {
     dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); });
@@ -1332,13 +1206,15 @@ function setupImageUpload() {
     reader.readAsDataURL(file);
   }
 
-  removeBtn.addEventListener('click', e => {
-    e.stopPropagation();
-    state.uploadedImage = null;
-    fileInput.value = '';
-    document.getElementById('dropZoneContent').classList.remove('hidden');
-    preview.classList.add('hidden');
-  });
+  if (removeBtn) {
+    removeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      state.uploadedImage = null;
+      fileInput.value = '';
+      document.getElementById('dropZoneContent').classList.remove('hidden');
+      preview.classList.add('hidden');
+    });
+  }
 }
 
 // ============================================
@@ -1347,13 +1223,14 @@ function setupImageUpload() {
 function setStep(step) {
   state.currentStep = step;
   document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-  document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
-  document.querySelectorAll('.step-item').forEach((item, idx) => {
-    const circle = item.querySelector('.step-circle');
-    const stepNum = idx + 1;
+  const target = document.querySelector(`.form-step[data-step="${step}"]`);
+  if (target) target.classList.add('active');
+  
+  document.querySelectorAll('.step-circle').forEach((circle) => {
+    const stepNum = parseInt(circle.dataset.step);
     if (stepNum < step) {
       circle.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
-      circle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      circle.innerHTML = '✓';
     } else if (stepNum === step) {
       circle.className = 'step-circle w-9 h-9 rounded-full premium-gradient text-white flex items-center justify-center font-bold text-sm shadow-soft';
       circle.textContent = stepNum;
@@ -1372,7 +1249,7 @@ function validateStep(step) {
   if (step === 1) {
     const userType = document.querySelector('input[name="userType"]:checked');
     if (!userType) {
-      document.getElementById('userTypeError').innerHTML = `<div class="error-msg">Please select whether you are a Student or Teacher.</div>`;
+      document.getElementById('userTypeError').innerHTML = `<div class="error-msg">⚠ Please select Student or Teacher.</div>`;
       valid = false;
     }
     if (!state.isAnonymous) {
@@ -1387,9 +1264,9 @@ function validateStep(step) {
     const desc = document.getElementById('description').value.trim();
     const prio = document.querySelector('input[name="priority"]:checked');
     if (!cat) { showFieldError('category', 'categoryError', 'Please select a category.'); valid = false; }
-    if (desc.length < 10) { showFieldError('description', 'descriptionError', 'Please provide at least 10 characters of description.'); valid = false; }
+    if (desc.length < 10) { showFieldError('description', 'descriptionError', 'Please provide at least 10 characters.'); valid = false; }
     if (!prio) {
-      document.getElementById('priorityError').innerHTML = `<div class="error-msg">Please select a priority level.</div>`;
+      document.getElementById('priorityError').innerHTML = `<div class="error-msg">⚠ Please select a priority level.</div>`;
       valid = false;
     }
     const captcha = parseInt(document.getElementById('captchaAnswer').value);
@@ -1399,7 +1276,7 @@ function validateStep(step) {
       valid = false;
     }
   }
-  if (!valid) showToast('error', 'Please fix the errors', 'Some required fields are missing or invalid.');
+  if (!valid) showToast('error', 'Please fix the errors', 'Some required fields are missing.');
   return valid;
 }
 
@@ -1414,7 +1291,7 @@ function renderReview() {
       <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div><div class="font-bold">${catEmoji[data.category] || '📝'} ${data.category}</div></div>
       <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div><div><span class="badge ${prioColor[data.priority]}">${data.priority}</span></div></div>
     </div>
-    <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Description</div><div class="text-sm">${escapeHtml(data.description)}</div></div>
+    <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Description</div><div class="text-sm whitespace-pre-wrap">${escapeHtml(data.description)}</div></div>
     ${state.uploadedImage ? `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Attachment</div><img src="${state.uploadedImage}" class="rounded-lg max-h-40"></div>` : ''}
   `;
 }
@@ -1432,18 +1309,20 @@ function gatherFormData() {
   };
 }
 
-function sanitize(str) {
-  return String(str).replace(/[<>]/g, '').trim();
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
 function generateComplaintId() {
   const year = new Date().getFullYear();
-  const random = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
-  return `HV-${year}-${random}`;
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  let attempts = 0;
+  let id;
+  do {
+    const random = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
+    id = `HV-${year}-${random}`;
+    attempts++;
+  } while (state.issues.some(i => i.id === id) && attempts < 50);
+  return id;
 }
 
 function resetForm() {
@@ -1462,36 +1341,31 @@ function resetForm() {
   clearAllErrors();
   generateCaptcha();
   setStep(1);
-  document.querySelectorAll('.form-step, #submitSuccess').forEach(el => {
-    if (el.id === 'submitSuccess') el.classList.add('hidden');
-    else if (el.classList.contains('form-step')) el.classList.remove('active');
-  });
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('submitSuccess').classList.add('hidden');
   document.querySelector('.form-step[data-step="1"]').classList.add('active');
 }
 
 // ============================================
-// FIRESTORE - SUBMIT ISSUE
+// SUBMIT ISSUE
 // ============================================
-async function submitIssue() {
+function submitIssue() {
   const data = gatherFormData();
-  const sanitizedData = {
-    name: sanitize(data.name),
-    classDept: sanitize(data.classDept),
-    description: sanitize(data.description)
-  };
-
-  // Rate limiting
+  
+  // Rate limit
   const lastSubmit = localStorage.getItem('hv_last_submit');
   if (lastSubmit && Date.now() - parseInt(lastSubmit) < 30000) {
-    showToast('warning', 'Slow Down', 'Please wait 30 seconds before submitting another issue.');
+    showToast('warning', 'Slow Down', 'Please wait 30 seconds before submitting again.');
     return null;
   }
 
   const issue = {
     id: generateComplaintId(),
-    ...sanitizedData,
+    name: data.name,
+    classDept: data.classDept,
     userType: data.userType,
     category: data.category,
+    description: data.description,
     priority: data.priority,
     anonymous: data.anonymous,
     status: 'Pending',
@@ -1499,32 +1373,21 @@ async function submitIssue() {
     history: [{ action: 'Submitted', by: 'Anonymous Reporter', at: new Date().toISOString(), note: 'Issue received' }],
     adminNote: '',
     resolutionNote: '',
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp()
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
   };
 
-  try {
-    await setDoc(doc(db, 'complaints', issue.id), issue);
-    await setDoc(doc(db, 'activity_log', `${issue.id}_${Date.now()}`), {
-      action: 'Issue Created',
-      issueId: issue.id,
-      category: issue.category,
-      priority: issue.priority,
-      timestamp: serverTimestamp()
-    });
-    localStorage.setItem('hv_last_submit', Date.now().toString());
-    return issue;
-  } catch (error) {
-    console.error('Submit error:', error);
-    showToast('error', 'Submission Failed', 'Please try again later.');
-    return null;
-  }
+  state.issues.unshift(issue);
+  saveIssues();
+  logActivity({ action: 'Issue Created', issueId: issue.id, category: issue.category });
+  localStorage.setItem('hv_last_submit', Date.now().toString());
+  return issue;
 }
 
 // ============================================
 // TRACK ISSUE
 // ============================================
-async function searchIssue(id) {
+function searchIssue(id) {
   const input = (id || document.getElementById('trackInput').value.trim()).toUpperCase();
   if (!input) { showToast('error', 'Empty Field', 'Please enter a Complaint ID.'); return; }
 
@@ -1532,34 +1395,26 @@ async function searchIssue(id) {
   document.getElementById('trackBtnLoading').classList.remove('hidden');
   document.getElementById('trackBtn').disabled = true;
 
-  try {
-    const docRef = doc(db, 'complaints', input);
-    const docSnap = await getDoc(docRef);
-
+  setTimeout(() => {
+    const issue = state.issues.find(i => i.id.toUpperCase() === input);
     document.getElementById('trackBtnContent').classList.remove('hidden');
     document.getElementById('trackBtnLoading').classList.add('hidden');
     document.getElementById('trackBtn').disabled = false;
 
-    if (!docSnap.exists()) {
+    if (!issue) {
       document.getElementById('trackResult').classList.add('hidden');
       document.getElementById('trackEmpty').innerHTML = `
         <div class="inline-flex w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/40 items-center justify-center mb-4">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
         </div>
         <h3 class="font-bold text-lg mb-2">Issue Not Found</h3>
-        <p class="text-ink-500 dark:text-ink-400 text-sm">No issue matches the ID "<strong>${escapeHtml(input)}</strong>". Please check and try again.</p>
+        <p class="text-ink-500 dark:text-ink-400 text-sm">No issue matches the ID "<strong>${escapeHtml(input)}</strong>".</p>
       `;
       document.getElementById('trackEmpty').classList.remove('hidden');
       return;
     }
-    renderTrackResult({ id: docSnap.id, ...docSnap.data() });
-  } catch (error) {
-    console.error('Track error:', error);
-    document.getElementById('trackBtnContent').classList.remove('hidden');
-    document.getElementById('trackBtnLoading').classList.add('hidden');
-    document.getElementById('trackBtn').disabled = false;
-    showToast('error', 'Lookup Failed', 'Could not fetch issue. Try again.');
-  }
+    renderTrackResult(issue);
+  }, 400);
 }
 
 function renderTrackResult(issue) {
@@ -1568,14 +1423,13 @@ function renderTrackResult(issue) {
   const fillPercent = statusIndex === 0 ? 0 : statusIndex === 1 ? 50 : 100;
   const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
   const prioColor = { 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' };
-  const date = issue.createdAt?.toDate ? issue.createdAt.toDate() : new Date(issue.createdAt || Date.now());
+  const date = new Date(issue.createdAt);
   const dateStr = date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-  const adminName = state.loggedInUser || ADMIN_DISPLAY_NAME;
 
   const descriptionHtml = issue.anonymous
     ? `<div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 flex items-start gap-3">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-0.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="text-2xl">🔒</span>
         <div class="text-sm">
           <div class="font-semibold text-yellow-800 dark:text-yellow-200 mb-1">Privacy Protected</div>
           <div class="text-yellow-700 dark:text-yellow-300">This issue was submitted anonymously. Description is hidden to protect the reporter.</div>
@@ -1583,22 +1437,13 @@ function renderTrackResult(issue) {
       </div>`
     : `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div><p class="text-sm whitespace-pre-wrap">${escapeHtml(issue.description)}</p></div>`;
 
-  const timelineHtml = (issue.history || []).map(h => `
-    <div class="timeline-item pb-4">
-      <div class="timeline-dot"></div>
-      <div class="text-xs font-semibold text-primary-600 dark:text-primary-400">${h.action}</div>
-      <div class="text-sm font-medium mt-0.5">${h.note || ''}</div>
-      <div class="text-xs text-ink-500 mt-0.5">${new Date(h.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div>
-    </div>
-  `).join('');
-
   document.getElementById('trackResult').innerHTML = `
-    <div class="glass-card rounded-2xl shadow-soft p-6 sm:p-8 animate-fade-in-up">
+    <div class="glass-card rounded-2xl shadow-soft p-6 sm:p-8">
       <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
         <div>
           <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Complaint ID</div>
           <div class="text-2xl sm:text-3xl font-extrabold gradient-text font-mono">#${issue.id}</div>
-          <div class="text-xs text-ink-500 mt-1">Submitted on ${dateStr} at ${timeStr}</div>
+          <div class="text-xs text-ink-500 mt-1">${dateStr} at ${timeStr}</div>
         </div>
         <div class="flex flex-col items-end gap-2">
           <span class="badge ${prioColor[issue.priority]} text-sm">${issue.priority} Priority</span>
@@ -1611,45 +1456,30 @@ function renderTrackResult(issue) {
           <div class="stepper-fill" style="left: 8%; width: ${fillPercent * 0.84}%;"></div>
           <div class="grid grid-cols-3 gap-2 relative">
             <div class="text-center">
-              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 0 ? 'premium-gradient' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
-                ${statusIndex > 0 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'}
-              </div>
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 0 ? 'premium-gradient' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">${statusIndex > 0 ? '✓' : '⏱'}</div>
               <div class="text-xs font-bold mt-2">Pending</div>
-              <div class="text-[10px] text-ink-500">Received</div>
             </div>
             <div class="text-center">
-              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 1 ? 'premium-gradient' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
-                ${statusIndex > 1 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/></svg>'}
-              </div>
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 1 ? 'premium-gradient' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">${statusIndex > 1 ? '✓' : '⚙'}</div>
               <div class="text-xs font-bold mt-2">In Progress</div>
-              <div class="text-[10px] text-ink-500">Being worked on</div>
             </div>
             <div class="text-center">
-              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 2 ? 'bg-gradient-to-br from-teal-500 to-green-500' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
-                ${statusIndex >= 2 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'}
-              </div>
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 2 ? 'bg-gradient-to-br from-teal-500 to-green-500' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">${statusIndex >= 2 ? '✓' : '🎯'}</div>
               <div class="text-xs font-bold mt-2">Resolved</div>
-              <div class="text-[10px] text-ink-500">Closed</div>
             </div>
           </div>
         </div>
       </div>
       ${descriptionHtml}
       ${issue.image ? `<div class="mt-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Attachment</div><img src="${issue.image}" class="rounded-xl max-h-64 border border-ink-200 dark:border-ink-700"></div>` : ''}
-      ${(issue.history && issue.history.length > 0) ? `
-        <div class="mt-6 pt-6 border-t border-ink-200 dark:border-ink-700">
-          <div class="text-sm font-bold mb-4 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg> Activity Timeline</div>
-          <div class="space-y-1">${timelineHtml}</div>
-        </div>
-      ` : ''}
       ${issue.status === 'Resolved' && issue.resolutionNote ? `
         <div class="mt-4 bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-900/20 dark:to-teal-900/20 border border-green-200 dark:border-green-800 rounded-xl p-5">
           <div class="flex items-center gap-2 mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="text-xl">💬</span>
             <div class="font-bold text-green-800 dark:text-green-200">Resolution Remark</div>
           </div>
           <p class="text-sm text-green-700 dark:text-green-300">${escapeHtml(issue.resolutionNote)}</p>
-          <div class="text-xs text-green-600 dark:text-green-400 mt-2 italic">— ${escapeHtml(adminName)}</div>
+          <div class="text-xs text-green-600 dark:text-green-400 mt-2 italic">— ${escapeHtml(state.loggedInUser || 'Health Minister')}</div>
         </div>` : ''}
     </div>
   `;
@@ -1657,69 +1487,39 @@ function renderTrackResult(issue) {
 }
 
 // ============================================
-// AUTH
+// ADMIN
 // ============================================
-async function loginAdmin(email, password) {
-  try {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
-    state.loggedInUser = userCredential.user.displayName || userCredential.user.email.split('@')[0];
+function loginAdmin(user, pass) {
+  if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+    state.loggedInUser = user;
+    sessionStorage.setItem('hv_admin', '1');
     return true;
-  } catch (error) {
-    console.error('Login error:', error);
-    return false;
   }
+  return false;
 }
 
-async function logoutAdmin() {
-  try {
-    await signOut(auth);
-    state.loggedInUser = null;
-    if (unsubscribeIssues) { unsubscribeIssues(); unsubscribeIssues = null; }
-    document.getElementById('adminDashboard').classList.add('hidden');
-    document.getElementById('adminLogin').classList.remove('hidden');
-    document.getElementById('loginUser').value = '';
-    document.getElementById('loginPass').value = '';
-    showToast('info', 'Logged Out', 'You have been signed out successfully.');
-  } catch (error) {
-    console.error('Logout error:', error);
-  }
+function logoutAdmin() {
+  sessionStorage.removeItem('hv_admin');
+  state.loggedInUser = null;
+  document.getElementById('adminDashboard').classList.add('hidden');
+  document.getElementById('adminLogin').classList.remove('hidden');
+  showToast('info', 'Logged Out', 'You have been signed out successfully.');
 }
 
-// ============================================
-// REAL-TIME LISTENER
-// ============================================
-function subscribeToIssues() {
-  if (unsubscribeIssues) unsubscribeIssues();
-  const q = query(collection(db, 'complaints'), orderBy('createdAt', 'desc'));
-  unsubscribeIssues = onSnapshot(q, (snapshot) => {
-    const previousCount = state.issues.length;
-    state.issues = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (state.currentPage === 'admin' && auth.currentUser) {
-      renderDashboard();
-      if (state.issues.length > previousCount) {
-        showToast('info', 'New Issue', `${state.issues.length - previousCount} new complaint(s) received.`);
-      }
-    }
-  }, (error) => {
-    console.error('Snapshot error:', error);
-    showToast('error', 'Connection Error', 'Could not load issues.');
-  });
-}
+function isAdminLoggedIn() { return sessionStorage.getItem('hv_admin') === '1'; }
 
 // ============================================
 // DASHBOARD
 // ============================================
 function renderDashboard() {
-  if (!auth.currentUser) {
+  if (!isAdminLoggedIn()) {
     document.getElementById('adminDashboard').classList.add('hidden');
     document.getElementById('adminLogin').classList.remove('hidden');
     return;
   }
   document.getElementById('adminLogin').classList.add('hidden');
   document.getElementById('adminDashboard').classList.remove('hidden');
-
-  state.loggedInUser = auth.currentUser.displayName || auth.currentUser.email.split('@')[0] || 'Admin';
-  document.getElementById('adminGreeting').textContent = state.loggedInUser;
+  document.getElementById('adminGreeting').textContent = state.loggedInUser || 'Admin';
 
   document.getElementById('kpiSkeleton').classList.remove('hidden');
   document.getElementById('chartsSkeleton').classList.remove('hidden');
@@ -1767,57 +1567,48 @@ function renderCharts() {
   const isDark = document.documentElement.classList.contains('dark');
 
   if (categoryChart) categoryChart.destroy();
-  categoryChart = new Chart(document.getElementById('categoryChart').getContext('2d'), {
-    type: 'doughnut',
-    data: {
-      labels: cats,
-      datasets: [{ data: catCounts, backgroundColor: ['#1f93b6', '#1faf7a', '#f59e0b', '#a855f7', '#ec4899', '#ef4444', '#64748b'], borderWidth: 0, hoverOffset: 8 }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'right', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11, family: 'Plus Jakarta Sans' }, padding: 10, boxWidth: 12 } },
-        tooltip: { backgroundColor: isDark ? '#21262f' : '#1f2937', padding: 12, cornerRadius: 8 }
-      },
-      cutout: '65%'
-    }
-  });
+  const catCanvas = document.getElementById('categoryChart');
+  if (catCanvas) {
+    categoryChart = new Chart(catCanvas.getContext('2d'), {
+      type: 'doughnut',
+      data: { labels: cats, datasets: [{ data: catCounts, backgroundColor: ['#1f93b6', '#1faf7a', '#f59e0b', '#a855f7', '#ec4899', '#ef4444', '#64748b'], borderWidth: 0, hoverOffset: 8 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11 }, padding: 8, boxWidth: 12 } } },
+        cutout: '65%'
+      }
+    });
+  }
 
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const submitted = new Array(12).fill(0);
   const resolved = new Array(12).fill(0);
   const now = new Date();
   state.issues.forEach(i => {
-    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt);
-    if (ts.getFullYear() === now.getFullYear()) {
-      const m = ts.getMonth();
+    const d = new Date(i.createdAt);
+    if (d.getFullYear() === now.getFullYear()) {
+      const m = d.getMonth();
       submitted[m]++;
       if (i.status === 'Resolved') resolved[m]++;
     }
   });
 
   if (resolutionChart) resolutionChart.destroy();
-  resolutionChart = new Chart(document.getElementById('resolutionChart').getContext('2d'), {
-    type: 'bar',
-    data: {
-      labels: months,
-      datasets: [
-        { label: 'Submitted', data: submitted, backgroundColor: '#1f93b6', borderRadius: 6, barPercentage: 0.6 },
-        { label: 'Resolved', data: resolved, backgroundColor: '#1faf7a', borderRadius: 6, barPercentage: 0.6 }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'top', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11, family: 'Plus Jakarta Sans' }, boxWidth: 12 } },
-        tooltip: { backgroundColor: isDark ? '#21262f' : '#1f2937', padding: 12, cornerRadius: 8 }
-      },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: isDark ? '#8c9bab' : '#657589', font: { family: 'Plus Jakarta Sans' } } },
-        y: { beginAtZero: true, grid: { color: isDark ? '#313a47' : '#eef2f5' }, ticks: { color: isDark ? '#8c9bab' : '#657589', font: { family: 'Plus Jakarta Sans' } } }
+  const resCanvas = document.getElementById('resolutionChart');
+  if (resCanvas) {
+    resolutionChart = new Chart(resCanvas.getContext('2d'), {
+      type: 'bar',
+      data: { labels: months, datasets: [{ label: 'Submitted', data: submitted, backgroundColor: '#1f93b6', borderRadius: 6 }, { label: 'Resolved', data: resolved, backgroundColor: '#1faf7a', borderRadius: 6 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { color: isDark ? '#bcc7d1' : '#414d5e', font: { size: 11 }, boxWidth: 12 } } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: isDark ? '#8c9bab' : '#657589' } },
+          y: { beginAtZero: true, grid: { color: isDark ? '#313a47' : '#eef2f5' }, ticks: { color: isDark ? '#8c9bab' : '#657589' } }
+        }
       }
-    }
-  });
+    });
+  }
 }
 
 function getFilteredIssues() {
@@ -1834,11 +1625,7 @@ function getFilteredIssues() {
       (i.name || '').toLowerCase().includes(s)
     );
   }
-  if (state.sortBy === 'date') filtered.sort((a, b) => {
-    const da = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt);
-    const db = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt);
-    return db - da;
-  });
+  if (state.sortBy === 'date') filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   else if (state.sortBy === 'priority') {
     const order = { 'High': 0, 'Medium': 1, 'Low': 2 };
     filtered.sort((a, b) => order[a.priority] - order[b.priority]);
@@ -1885,74 +1672,69 @@ function renderTickets() {
   };
 
   const tbody = document.getElementById('ticketTableBody');
-  tbody.innerHTML = filtered.map(i => {
-    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt || Date.now());
-    const ds = ts.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-    return `
-      <tr class="hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors" data-id="${i.id}">
-        <td class="px-5 py-3 font-mono font-bold text-primary-600 dark:text-primary-400">#${i.id}</td>
-        <td class="px-5 py-3 text-ink-600 dark:text-ink-400">${ds}</td>
-        <td class="px-5 py-3">
-          <div class="font-medium text-sm">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div>
-          <div class="text-xs text-ink-500">${escapeHtml(i.classDept || '')}</div>
-        </td>
-        <td class="px-5 py-3 text-sm">${catEmoji[i.category]} ${i.category}</td>
-        <td class="px-5 py-3"><span class="badge ${prioBadge[i.priority]}">${i.priority}</span></td>
-        <td class="px-5 py-3"><span class="badge ${statusBadge[i.status]}">${i.status}</span></td>
-        <td class="px-5 py-3">
-          <button class="manage-btn text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/30 px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1" data-id="${i.id}">
-            Manage
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-        </td>
-      </tr>
-    `;
-  }).join('');
+  if (tbody) {
+    tbody.innerHTML = filtered.map(i => {
+      const d = new Date(i.createdAt);
+      const ds = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      return `
+        <tr class="hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors" data-id="${i.id}">
+          <td class="px-5 py-3 font-mono font-bold text-primary-600 dark:text-primary-400">#${i.id}</td>
+          <td class="px-5 py-3 text-ink-600 dark:text-ink-400">${ds}</td>
+          <td class="px-5 py-3">
+            <div class="font-medium text-sm">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div>
+            <div class="text-xs text-ink-500">${escapeHtml(i.classDept || '')}</div>
+          </td>
+          <td class="px-5 py-3 text-sm">${catEmoji[i.category] || '📝'} ${i.category}</td>
+          <td class="px-5 py-3"><span class="badge ${prioBadge[i.priority]}">${i.priority}</span></td>
+          <td class="px-5 py-3"><span class="badge ${statusBadge[i.status]}">${i.status}</span></td>
+          <td class="px-5 py-3">
+            <button class="manage-btn text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/30 px-3 py-1.5 rounded-lg text-xs font-semibold" data-id="${i.id}">Manage →</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
 
   const cards = document.getElementById('ticketCardsContainer');
-  cards.innerHTML = filtered.map(i => {
-    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt || Date.now());
-    const ds = ts.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-    return `
-      <div class="p-4 hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors manage-card" data-id="${i.id}">
-        <div class="flex items-start justify-between gap-2 mb-2">
-          <div>
-            <div class="font-mono font-bold text-primary-600 dark:text-primary-400">#${i.id}</div>
-            <div class="text-xs text-ink-500">${ds}</div>
+  if (cards) {
+    cards.innerHTML = filtered.map(i => {
+      const d = new Date(i.createdAt);
+      const ds = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      return `
+        <div class="p-4 hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors manage-card" data-id="${i.id}">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <div class="font-mono font-bold text-primary-600 dark:text-primary-400">#${i.id}</div>
+              <div class="text-xs text-ink-500">${ds}</div>
+            </div>
+            <span class="badge ${prioBadge[i.priority]}">${i.priority}</span>
           </div>
-          <span class="badge ${prioBadge[i.priority]}">${i.priority}</span>
+          <div class="flex items-center gap-2 mb-2 text-sm">${catEmoji[i.category] || '📝'} <span class="font-medium">${i.category}</span></div>
+          <div class="text-xs text-ink-600 dark:text-ink-400 mb-2 line-clamp-2">${escapeHtml(i.description)}</div>
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-medium">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div>
+            <span class="badge ${statusBadge[i.status]}">${i.status}</span>
+          </div>
         </div>
-        <div class="flex items-center gap-2 mb-2 text-sm">${catEmoji[i.category]} <span class="font-medium">${i.category}</span></div>
-        <div class="text-xs text-ink-600 dark:text-ink-400 mb-2 line-clamp-2">${escapeHtml(i.description)}</div>
-        <div class="flex items-center justify-between">
-          <div class="text-xs"><div class="font-medium">${i.anonymous ? '<span class="text-ink-400 italic">Anonymous</span>' : escapeHtml(i.name)}</div></div>
-          <span class="badge ${statusBadge[i.status]}">${i.status}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
+  }
 
   document.querySelectorAll('.manage-btn, .manage-card').forEach(el => {
     el.addEventListener('click', e => { e.stopPropagation(); openTicketModal(el.dataset.id); });
   });
+  document.querySelectorAll('#ticketTableBody tr').forEach(tr => {
+    tr.addEventListener('click', () => openTicketModal(tr.dataset.id));
+  });
 }
 
-async function openTicketModal(id) {
+function openTicketModal(id) {
   const issue = state.issues.find(i => i.id === id);
   if (!issue) return;
   const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
-  const prioBadge = { 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' };
-  const ts = issue.createdAt?.toDate ? issue.createdAt.toDate() : new Date(issue.createdAt);
-  const ds = ts.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-
-  const historyHtml = (issue.history || []).map(h => `
-    <div class="timeline-item pb-3">
-      <div class="timeline-dot"></div>
-      <div class="text-xs font-semibold text-primary-600 dark:text-primary-400">${h.action}</div>
-      <div class="text-sm mt-0.5">${h.note || ''}</div>
-      <div class="text-xs text-ink-500 mt-0.5">${new Date(h.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} • ${h.by || 'System'}</div>
-    </div>
-  `).join('');
+  const prioBadge = { 'High': 'bg-red-100 text-red-700', 'Medium': 'bg-yellow-100 text-yellow-700', 'Low': 'bg-green-100 text-green-700' };
+  const d = new Date(issue.createdAt);
+  const ds = d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
   document.getElementById('modalBody').innerHTML = `
     <div class="p-6 sm:p-8">
@@ -1962,22 +1744,19 @@ async function openTicketModal(id) {
           <div class="text-2xl font-extrabold gradient-text font-mono">#${issue.id}</div>
           <div class="text-xs text-ink-500 mt-1">${ds}</div>
         </div>
-        <button onclick="closeModal()" aria-label="Close" class="w-9 h-9 rounded-lg bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 flex items-center justify-center transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-lg bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 flex items-center justify-center">✕</button>
       </div>
       <div class="grid sm:grid-cols-2 gap-3 mb-5">
-        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div><div class="font-bold">${catEmoji[issue.category]} ${issue.category}</div></div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Category</div><div class="font-bold">${catEmoji[issue.category] || '📝'} ${issue.category}</div></div>
         <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div><div><span class="badge ${prioBadge[issue.priority]}">${issue.priority}</span></div></div>
         <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Reporter</div><div class="font-bold text-sm">${issue.anonymous ? '🔒 Anonymous' : escapeHtml(issue.name)}</div><div class="text-xs text-ink-500">${escapeHtml(issue.classDept || '')} • ${issue.userType}</div></div>
-        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Current Status</div><div class="font-bold text-sm">${issue.status}</div></div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Status</div><div class="font-bold text-sm">${issue.status}</div></div>
       </div>
       <div class="mb-5">
         <div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div>
         <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4 text-sm whitespace-pre-wrap">${escapeHtml(issue.description)}</div>
       </div>
       ${issue.image ? `<div class="mb-5"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Attachment</div><img src="${issue.image}" class="rounded-xl max-h-64 w-full object-cover border border-ink-200 dark:border-ink-700"></div>` : ''}
-      ${historyHtml ? `<div class="mb-5"><div class="text-xs font-semibold text-ink-500 uppercase mb-3">Activity Timeline</div><div class="space-y-1">${historyHtml}</div></div>` : ''}
       <div class="space-y-4 border-t border-ink-200 dark:border-ink-700 pt-5">
         <div>
           <label class="block text-sm font-semibold mb-2">Update Status</label>
@@ -1988,20 +1767,13 @@ async function openTicketModal(id) {
           </select>
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-2">Internal Admin Note <span class="text-xs font-normal text-ink-500">(not visible to reporter)</span></label>
-          <textarea id="adminNoteInput" rows="2" class="w-full px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm resize-none" placeholder="Add private notes for the team...">${escapeHtml(issue.adminNote || '')}</textarea>
-        </div>
-        <div>
-          <label class="block text-sm font-semibold mb-2">Public Resolution Remark <span class="text-xs font-normal text-ink-500">(visible to reporter when resolved)</span></label>
+          <label class="block text-sm font-semibold mb-2">Public Resolution Remark</label>
           <textarea id="resolutionInput" rows="3" class="w-full px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm resize-none" placeholder="Write a closing note for the reporter...">${escapeHtml(issue.resolutionNote || '')}</textarea>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 mt-6 pt-5 border-t border-ink-200 dark:border-ink-700">
-        <button id="saveTicketBtn" data-id="${issue.id}" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          Save Changes
-        </button>
-        <button onclick="closeModal()" class="px-5 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">Cancel</button>
+        <button id="saveTicketBtn" data-id="${issue.id}" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 premium-gradient text-white font-semibold rounded-xl shadow-lg">💾 Save Changes</button>
+        <button onclick="closeModal()" class="px-5 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl">Cancel</button>
       </div>
     </div>
   `;
@@ -2010,50 +1782,33 @@ async function openTicketModal(id) {
   document.getElementById('saveTicketBtn').addEventListener('click', e => saveTicket(e.currentTarget.dataset.id));
 }
 
-async function saveTicket(id) {
+function saveTicket(id) {
   const issue = state.issues.find(i => i.id === id);
   if (!issue) return;
   const newStatus = document.getElementById('statusSelect').value;
-  const adminNote = document.getElementById('adminNoteInput').value.trim();
   const resolutionNote = document.getElementById('resolutionInput').value.trim();
-
-  const history = issue.history || [];
-  if (newStatus !== issue.status) {
-    history.push({ action: `Status changed to ${newStatus}`, by: state.loggedInUser || ADMIN_DISPLAY_NAME, at: new Date().toISOString(), note: '' });
+  const oldStatus = issue.status;
+  issue.status = newStatus;
+  issue.resolutionNote = resolutionNote;
+  issue.updatedAt = new Date().toISOString();
+  if (newStatus !== oldStatus) {
+    issue.history.push({ action: `Status: ${oldStatus} → ${newStatus}`, by: state.loggedInUser, at: new Date().toISOString(), note: '' });
   }
-  if (resolutionNote && newStatus === 'Resolved' && resolutionNote !== issue.resolutionNote) {
-    history.push({ action: 'Resolution remark added', by: state.loggedInUser || ADMIN_DISPLAY_NAME, at: new Date().toISOString(), note: resolutionNote });
+  if (newStatus === 'Resolved' && resolutionNote && resolutionNote !== issue._prevResNote) {
+    issue.history.push({ action: 'Resolution remark added', by: state.loggedInUser, at: new Date().toISOString(), note: resolutionNote });
   }
-
-  const updates = {
-    status: newStatus,
-    adminNote,
-    resolutionNote,
-    history,
-    updatedAt: serverTimestamp()
-  };
-
-  try {
-    await updateDoc(doc(db, 'complaints', id), updates);
-    await setDoc(doc(db, 'activity_log', `${id}_${Date.now()}`), {
-      action: `Issue Updated`,
-      issueId: id,
-      newStatus,
-      by: state.loggedInUser || ADMIN_DISPLAY_NAME,
-      timestamp: serverTimestamp()
-    });
-    closeModal();
-    showToast('success', 'Issue Updated', `#${id} has been updated successfully.`);
-  } catch (error) {
-    console.error('Save error:', error);
-    showToast('error', 'Update Failed', 'Could not save changes.');
-  }
+  issue._prevResNote = resolutionNote;
+  saveIssues();
+  logActivity({ action: 'Issue Updated', issueId: id, by: state.loggedInUser });
+  closeModal();
+  renderDashboard();
+  showToast('success', 'Issue Updated', `#${id} has been updated.`);
 }
 
-window.closeModal = function() {
+function closeModal() {
   document.getElementById('modal').classList.remove('show');
   document.body.style.overflow = '';
-};
+}
 
 // ============================================
 // EXPORT
@@ -2065,21 +1820,7 @@ function exportToCSV() {
     return;
   }
   const headers = ['ID', 'Date', 'Reporter', 'Class/Dept', 'Type', 'Category', 'Priority', 'Status', 'Description', 'Anonymous'];
-  const rows = filtered.map(i => {
-    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt);
-    return [
-      i.id,
-      ts.toISOString(),
-      i.name,
-      i.classDept,
-      i.userType,
-      i.category,
-      i.priority,
-      i.status,
-      (i.description || '').replace(/"/g, '""'),
-      i.anonymous ? 'Yes' : 'No'
-    ];
-  });
+  const rows = filtered.map(i => [i.id, new Date(i.createdAt).toISOString(), i.name, i.classDept, i.userType, i.category, i.priority, i.status, (i.description || '').replace(/"/g, '""'), i.anonymous ? 'Yes' : 'No']);
   const csv = [headers, ...rows].map(r => r.map(c => `"${c}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -2091,82 +1832,62 @@ function exportToCSV() {
   showToast('success', 'Exported!', `${filtered.length} records exported to CSV.`);
 }
 
-async function showActivityLog() {
-  try {
-    const q = query(collection(db, 'activity_log'), orderBy('timestamp', 'desc'));
-    const snapshot = await getDocs(q);
-    const logs = snapshot.docs.map(d => d.data()).slice(0, 50);
-
-    document.getElementById('modalBody').innerHTML = `
-      <div class="p-6 sm:p-8">
-        <div class="flex items-start justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-xl font-extrabold">Activity Log</h2>
-            <p class="text-sm text-ink-500">Recent system activities</p>
-          </div>
-          <button onclick="closeModal()" class="w-9 h-9 rounded-lg bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 flex items-center justify-center transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
+function showActivityLog() {
+  const logs = state.activityLog.slice(0, 50);
+  document.getElementById('modalBody').innerHTML = `
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl font-extrabold">📋 Activity Log</h2>
+          <p class="text-sm text-ink-500">Recent system activities</p>
         </div>
-        <div class="space-y-2 max-h-96 overflow-y-auto">
-          ${logs.length === 0 ? '<p class="text-center text-sm text-ink-500 py-8">No activity yet</p>' :
-            logs.map(l => {
-              const ts = l.timestamp?.toDate ? l.timestamp.toDate() : new Date(l.timestamp);
-              return `
-                <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-sm font-semibold">${l.action}</span>
-                    <span class="text-xs text-ink-500">${ts.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
-                  </div>
-                  <div class="text-xs text-ink-600 dark:text-ink-400">${l.issueId ? `Issue: #${l.issueId}` : ''} ${l.by ? `• By: ${l.by}` : ''}</div>
-                </div>
-              `;
-            }).join('')}
-        </div>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-lg bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 flex items-center justify-center">✕</button>
       </div>
-    `;
-    document.getElementById('modal').classList.add('show');
-    document.body.style.overflow = 'hidden';
-  } catch (error) {
-    console.error('Activity log error:', error);
-    showToast('error', 'Error', 'Could not load activity log.');
-  }
+      <div class="space-y-2 max-h-96 overflow-y-auto">
+        ${logs.length === 0 ? '<p class="text-center text-sm text-ink-500 py-8">No activity yet</p>' :
+          logs.map(l => `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-semibold">${l.action}</span>
+              <span class="text-xs text-ink-500">${new Date(l.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+            </div>
+            <div class="text-xs text-ink-600 dark:text-ink-400">${l.issueId ? `Issue: #${l.issueId}` : ''} ${l.by ? `• By: ${l.by}` : ''}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
 }
 
 // ============================================
 // INIT
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {
+  checkVersion();
   initTheme();
+  loadIssues();
+  loadActivity();
   generateCaptcha();
   setupImageUpload();
 
-  // Auth state listener
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      state.loggedInUser = user.displayName || user.email.split('@')[0] || 'Admin';
-      if (state.currentPage === 'admin') {
-        document.getElementById('adminLogin').classList.add('hidden');
-        document.getElementById('adminDashboard').classList.remove('hidden');
-        document.getElementById('adminGreeting').textContent = state.loggedInUser;
-      }
-      subscribeToIssues();
-    } else {
-      if (unsubscribeIssues) { unsubscribeIssues(); unsubscribeIssues = null; }
-    }
-  });
+  // Restore admin session
+  if (isAdminLoggedIn()) {
+    state.loggedInUser = ADMIN_USERNAME;
+  }
 
+  // Theme toggle
   document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
+  // Mobile menu
   const mb = document.getElementById('mobileMenuBtn');
   mb.addEventListener('click', () => {
-    const isOpen = !document.getElementById('mobileMenu').classList.contains('hidden');
     document.getElementById('mobileMenu').classList.toggle('hidden');
     document.getElementById('menuIcon').classList.toggle('hidden');
     document.getElementById('closeIcon').classList.toggle('hidden');
-    mb.setAttribute('aria-expanded', !isOpen);
+    mb.setAttribute('aria-expanded', !document.getElementById('mobileMenu').classList.contains('hidden'));
   });
 
+  // Navigation
   document.querySelectorAll('[data-nav]').forEach(el => {
     el.addEventListener('click', e => { e.preventDefault(); navigate(el.dataset.nav); });
   });
@@ -2177,10 +1898,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('commandPalette').addEventListener('click', e => {
     if (e.target.id === 'commandPalette') closeCommandPalette();
   });
+
+  // Global keyboard shortcuts
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
       e.preventDefault();
-      openCommandPalette();
+      if (document.getElementById('commandPalette').classList.contains('show')) {
+        closeCommandPalette();
+      } else {
+        openCommandPalette();
+      }
     }
     if (e.key === 'Escape') {
       closeCommandPalette();
@@ -2197,7 +1924,7 @@ document.addEventListener('DOMContentLoaded', () => {
       fields.style.pointerEvents = 'none';
       document.getElementById('name').required = false;
       document.getElementById('classDept').required = false;
-      document.getElementById('anonymousNote').innerHTML = '<strong class="text-primary-700 dark:text-primary-300">✓ Anonymous mode active.</strong> Your identity will not be recorded or stored.';
+      document.getElementById('anonymousNote').innerHTML = '<strong class="text-primary-700 dark:text-primary-300">✓ Anonymous mode active.</strong> Your identity will not be stored.';
       clearFieldError('name', 'nameError');
       clearFieldError('classDept', 'classDeptError');
     } else {
@@ -2209,6 +1936,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Real-time validation clearing
   const descEl = document.getElementById('description');
   const charCountEl = document.getElementById('charCount');
   descEl.addEventListener('input', () => {
@@ -2226,122 +1954,121 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   document.getElementById('captchaAnswer').addEventListener('input', () => clearFieldError('captchaAnswer', 'captchaError'));
 
-  document.querySelectorAll('.btn-next').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (validateStep(state.currentStep)) {
-        setStep(state.currentStep + 1);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
+  // Step navigation
+  document.getElementById('btn-next-1').addEventListener('click', () => {
+    if (validateStep(1)) { setStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
-  document.querySelectorAll('.btn-prev').forEach(btn => {
-    btn.addEventListener('click', () => { setStep(state.currentStep - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('btn-next-2').addEventListener('click', () => {
+    if (validateStep(2)) { setStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
+  document.getElementById('btn-prev-2').addEventListener('click', () => { setStep(1); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('btn-prev-3').addEventListener('click', () => { setStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  document.getElementById('submitForm').addEventListener('submit', async e => {
+  // Form submit
+  document.getElementById('submitForm').addEventListener('submit', e => {
     e.preventDefault();
     document.getElementById('submitBtnContent').classList.add('hidden');
     document.getElementById('submitBtnLoading').classList.remove('hidden');
     document.getElementById('submitBtn').disabled = true;
 
-    const issue = await submitIssue();
+    setTimeout(() => {
+      const issue = submitIssue();
+      document.getElementById('submitBtnContent').classList.remove('hidden');
+      document.getElementById('submitBtnLoading').classList.add('hidden');
+      document.getElementById('submitBtn').disabled = false;
 
-    document.getElementById('submitBtnContent').classList.remove('hidden');
-    document.getElementById('submitBtnLoading').classList.add('hidden');
-    document.getElementById('submitBtn').disabled = false;
+      if (issue) {
+        document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+        document.getElementById('submitSuccess').classList.remove('hidden');
+        document.getElementById('generatedId').textContent = '#' + issue.id;
+        document.getElementById('progressFill').style.width = '100%';
+        document.querySelectorAll('.step-circle').forEach(c => {
+          c.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
+          c.innerHTML = '✓';
+        });
+        launchConfetti();
+        showToast('success', 'Issue Submitted!', `Your Complaint ID is ${issue.id}`);
+      }
+    }, 600);
+  });
 
-    if (issue) {
-      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-      document.getElementById('submitSuccess').classList.remove('hidden');
-      document.getElementById('generatedId').textContent = '#' + issue.id;
-      document.getElementById('progressFill').style.width = '100%';
-      document.querySelectorAll('.step-circle').forEach(c => {
-        c.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
-        c.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-      });
-      launchConfetti();
-      showToast('success', 'Issue Submitted!', `Your Complaint ID is ${issue.id}`);
+  // Copy ID
+  document.getElementById('copyIdBtn').addEventListener('click', () => {
+    const id = document.getElementById('generatedId').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(id).then(() => showToast('success', 'Copied!', 'ID copied to clipboard.'));
+    } else {
+      showToast('info', 'Your ID', id);
     }
   });
 
-  document.getElementById('copyIdBtn').addEventListener('click', () => {
-    const id = document.getElementById('generatedId').textContent;
-    navigator.clipboard.writeText(id).then(() => showToast('success', 'Copied!', 'Complaint ID copied to clipboard.')).catch(() => showToast('info', 'Copy', id));
-  });
-
+  // Track now
   document.getElementById('trackNowBtn').addEventListener('click', () => {
     const id = document.getElementById('generatedId').textContent.replace('#', '');
     navigate('track');
-    setTimeout(() => { document.getElementById('trackInput').value = id; searchIssue(id); }, 200);
+    setTimeout(() => { document.getElementById('trackInput').value = id; searchIssue(id); }, 100);
   });
+
+  // New submit
   document.getElementById('newSubmitBtn').addEventListener('click', resetForm);
 
+  // Track button
   document.getElementById('trackBtn').addEventListener('click', () => searchIssue());
   document.getElementById('trackInput').addEventListener('keypress', e => { if (e.key === 'Enter') searchIssue(); });
 
-  document.getElementById('loginForm').addEventListener('submit', async e => {
+  // Login
+  document.getElementById('loginForm').addEventListener('submit', e => {
     e.preventDefault();
     const u = document.getElementById('loginUser').value.trim();
     const p = document.getElementById('loginPass').value;
-    const email = u.includes('@') ? u : `${u.toLowerCase()}@healthvoice.com`;
 
     document.getElementById('loginBtnContent').classList.add('hidden');
     document.getElementById('loginBtnLoading').classList.remove('hidden');
     document.getElementById('loginBtn').disabled = true;
 
-    const success = await loginAdmin(email, p);
-
-    document.getElementById('loginBtnContent').classList.remove('hidden');
-    document.getElementById('loginBtnLoading').classList.add('hidden');
-    document.getElementById('loginBtn').disabled = false;
-
-    if (success) {
-      showToast('success', 'Welcome Back', 'Signed in successfully.');
-    } else {
-      showToast('error', 'Login Failed', 'Invalid credentials. Please try again.');
-    }
+    setTimeout(() => {
+      if (loginAdmin(u, p)) {
+        showToast('success', 'Welcome Back', 'Signed in successfully.');
+        renderDashboard();
+      } else {
+        showToast('error', 'Login Failed', 'Invalid credentials. Please try again.');
+      }
+      document.getElementById('loginBtnContent').classList.remove('hidden');
+      document.getElementById('loginBtnLoading').classList.add('hidden');
+      document.getElementById('loginBtn').disabled = false;
+    }, 500);
   });
 
+  // Logout
   document.getElementById('logoutBtn').addEventListener('click', logoutAdmin);
   document.getElementById('exportBtn').addEventListener('click', exportToCSV);
   document.getElementById('activityLogBtn').addEventListener('click', showActivityLog);
 
+  // Filters
   document.getElementById('adminSearch').addEventListener('input', e => { state.filters.search = e.target.value; renderTickets(); });
   document.getElementById('filterCategory').addEventListener('change', e => { state.filters.category = e.target.value; renderTickets(); });
   document.getElementById('filterStatus').addEventListener('change', e => { state.filters.status = e.target.value; renderTickets(); });
   document.getElementById('filterPriority').addEventListener('change', e => { state.filters.priority = e.target.value; renderTickets(); });
 
-  document.querySelectorAll('.sortable').forEach(th => {
-    th.addEventListener('click', () => { state.sortBy = th.dataset.sort; renderTickets(); });
-  });
-
+  // Modal close on backdrop
   document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 
-  // PWA install
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    const btn = document.getElementById('installPwaBtn');
-    btn.classList.remove('hidden');
-    btn.classList.add('inline-flex');
-    btn.addEventListener('click', async () => {
-      btn.classList.add('hidden');
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') showToast('success', 'Installed!', 'Health Voice is now installed.');
-      deferredPrompt = null;
-    });
-  });
-
-  // Resize handler for confetti canvas
+  // Resize
   window.addEventListener('resize', () => {
     const canvas = document.getElementById('confettiCanvas');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    if (canvas) { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   });
 
+  // Initial route
   handleRouting();
   setTimeout(initScrollReveal, 200);
+
+  // Show welcome toast
+  setTimeout(() => {
+    if (state.issues.length === 0) {
+      showToast('info', 'Welcome!', 'Try submitting a test issue to see the system in action.');
+    }
+  }, 1000);
 });
 </script>
 </body>
