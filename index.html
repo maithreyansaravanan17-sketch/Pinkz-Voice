@@ -2,19 +2,33 @@
 <html lang="en" class="light">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1f93b6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b2c3c" media="(prefers-color-scheme: dark)" />
 <title>Health Voice — Your Voice for a Healthier School</title>
+<meta name="description" content="A safe, secure and confidential space to report health and hygiene concerns in school." />
+<meta name="keywords" content="school, health, complaint, anonymous, hygiene, safety" />
+<meta name="author" content="Health Voice Initiative" />
+<meta property="og:title" content="Health Voice — Your Voice for a Healthier School" />
+<meta property="og:description" content="A safe, secure and confidential space to report health and hygiene concerns." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="manifest" id="manifestLink" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f93b6'/%3E%3Cpath d='M50 22v56M22 50h56' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f93b6'/%3E%3Cpath d='M50 22v56M22 50h56' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
+
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
 <script>
 tailwind.config = {
   darkMode: 'class',
   theme: {
     extend: {
-      fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'] },
+      fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
       colors: {
         primary: { 50:'#eef9fc',100:'#d6f0f6',200:'#b1e2ee',300:'#7acce0',400:'#3fb0cd',500:'#1f93b6',600:'#13769a',700:'#155f7d',800:'#185067',900:'#194458',950:'#0b2c3c' },
         teal: { 50:'#effcf7',100:'#d8f7e7',200:'#b3eed3',300:'#7fdfb6',400:'#43c795',500:'#1faf7a',600:'#138c63',700:'#127051',800:'#135943',900:'#114a38',950:'#062a20' },
@@ -28,6 +42,9 @@ tailwind.config = {
         'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
         'shimmer': 'shimmer 1.5s linear infinite',
         'spin-slow': 'spin 1s linear infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'bounce-in': 'bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55)',
+        'gradient-x': 'gradientX 8s ease infinite',
       },
       keyframes: {
         fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
@@ -37,12 +54,16 @@ tailwind.config = {
         pulseSoft: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
         shimmer: { '0%': { backgroundPosition: '-1000px 0' }, '100%': { backgroundPosition: '1000px 0' } },
         spin: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
+        float: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-20px) rotate(5deg)' } },
+        bounceIn: { '0%': { transform: 'scale(0.3)', opacity: 0 }, '50%': { transform: 'scale(1.05)' }, '70%': { transform: 'scale(0.9)' }, '100%': { transform: 'scale(1)', opacity: 1 } },
+        gradientX: { '0%, 100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
       },
-      boxShadow: { 'soft': '0 4px 20px -4px rgba(0, 0, 0, 0.06)', 'glow': '0 0 0 4px rgba(31, 147, 182, 0.15)' }
+      boxShadow: { 'soft': '0 4px 20px -4px rgba(0, 0, 0, 0.06)', 'glow': '0 0 0 4px rgba(31, 147, 182, 0.15)', 'glow-lg': '0 0 30px rgba(31, 147, 182, 0.25)' }
     }
   }
 }
 </script>
+
 <style>
   :root { color-scheme: light dark; }
   html { scroll-behavior: smooth; }
@@ -58,7 +79,8 @@ tailwind.config = {
   .page { display: none; animation: fadeIn 0.4s ease-out; }
   .page.active { display: block; }
   .gradient-text { background: linear-gradient(135deg, #1f93b6 0%, #1faf7a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .glass { backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%); }
+  .gradient-animated { background: linear-gradient(135deg, #1f93b6, #1faf7a, #1f93b6); background-size: 200% 200%; animation: gradientX 8s ease infinite; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .glass { backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%); }
   .hero-pattern {
     background-image:
       radial-gradient(circle at 20% 30%, rgba(31, 147, 182, 0.08) 0%, transparent 50%),
@@ -69,7 +91,9 @@ tailwind.config = {
       radial-gradient(circle at 20% 30%, rgba(31, 147, 182, 0.15) 0%, transparent 50%),
       radial-gradient(circle at 80% 70%, rgba(31, 175, 122, 0.15) 0%, transparent 50%);
   }
-  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; z-index: 0; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; z-index: 0; animation: float 8s ease-in-out infinite; }
+  .blob-2 { animation: float 10s ease-in-out 3s infinite; }
+  .blob-3 { animation: float 12s ease-in-out 6s infinite; }
   .toggle-switch { position: relative; display: inline-block; width: 56px; height: 30px; }
   .toggle-switch input { opacity: 0; width: 0; height: 0; }
   .toggle-slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; transition: 0.3s; border-radius: 999px; }
@@ -77,47 +101,66 @@ tailwind.config = {
   .toggle-slider::before { content: ""; position: absolute; height: 24px; width: 24px; left: 3px; top: 3px; background: white; transition: 0.3s; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
   input:checked + .toggle-slider { background: linear-gradient(135deg, #1f93b6, #1faf7a); }
   input:checked + .toggle-slider::before { transform: translateX(26px); }
-  .stepper-line { position: absolute; top: 18px; left: 0; right: 0; height: 3px; background: #dbe2e8; z-index: 0; }
+  .stepper-line { position: absolute; top: 18px; left: 0; right: 0; height: 3px; background: #dbe2e8; z-index: 0; border-radius: 2px; }
   .dark .stepper-line { background: #384251; }
-  .stepper-fill { position: absolute; top: 18px; left: 0; height: 3px; background: linear-gradient(90deg, #1f93b6, #1faf7a); z-index: 1; transition: width 0.6s ease; }
-  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 9999; transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+  .stepper-fill { position: absolute; top: 18px; left: 0; height: 3px; background: linear-gradient(90deg, #1f93b6, #1faf7a); z-index: 1; transition: width 0.6s ease; border-radius: 2px; }
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; max-width: 380px; }
+  @media (max-width: 640px) { .toast-container { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
+  .toast { transform: translateX(120%); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
   .toast.show { transform: translateX(0); }
-  @media (max-width: 640px) { .toast { left: 16px; right: 16px; bottom: 16px; } }
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s ease-out; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s ease-out; }
   .modal-backdrop.show { display: flex; }
   .modal-content { background: white; border-radius: 20px; max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; animation: slideInUp 0.3s ease-out; }
   .dark .modal-content { background: #21262f; border: 1px solid #313a47; }
   .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
   .card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -8px rgba(0,0,0,0.12); }
+  .dark .card-hover:hover { box-shadow: 0 10px 30px -8px rgba(0,0,0,0.4); }
   .custom-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23657389'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; padding-right: 40px; }
   .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1; }
   @media print { .no-print { display: none !important; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
   .empty-icon { animation: pulseSoft 3s ease-in-out infinite; }
-
-  /* Form validation styles */
   .field-error { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important; }
   .error-msg { color: #ef4444; font-size: 0.75rem; margin-top: 4px; display: flex; align-items: center; gap: 4px; animation: fadeIn 0.2s ease-out; }
   .dark .error-msg { color: #f87171; }
-
-  /* Spinner */
   .spinner { border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; width: 16px; height: 16px; animation: spin 0.8s linear infinite; display: inline-block; }
   .spinner-dark { border: 2px solid rgba(31, 147, 182, 0.2); border-top-color: #1f93b6; border-radius: 50%; width: 16px; height: 16px; animation: spin 0.8s linear infinite; display: inline-block; }
-
-  /* Skeleton loading */
   .skeleton-line { background: linear-gradient(90deg, #eef2f5 25%, #dbe2e8 50%, #eef2f5 75%); background-size: 1000px 100%; animation: shimmer 1.5s linear infinite; border-radius: 6px; height: 16px; }
   .dark .skeleton-line { background: linear-gradient(90deg, #313a47 25%, #414d5e 50%, #313a47 75%); background-size: 1000px 100%; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.3); }
+  .dark .glass-card { background: rgba(33, 38, 47, 0.7); border: 1px solid rgba(49, 58, 71, 0.5); }
+  .drop-zone { border: 2px dashed #bcc7d1; transition: all 0.3s ease; }
+  .drop-zone.dragover { border-color: #1f93b6; background: rgba(31, 147, 182, 0.05); }
+  .dark .drop-zone { border-color: #414d5e; }
+  .timeline-item { position: relative; padding-left: 2.5rem; }
+  .timeline-item::before { content: ''; position: absolute; left: 0.5rem; top: 1.75rem; bottom: -0.5rem; width: 2px; background: #dbe2e8; }
+  .dark .timeline-item::before { background: #384251; }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-dot { position: absolute; left: 0; top: 0.5rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: white; border: 2px solid #1f93b6; display: flex; align-items: center; justify-content: center; }
+  .dark .timeline-dot { background: #21262f; }
+  .timeline-dot::after { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #1f93b6; }
+  .kbd { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; background: #eef2f5; border: 1px solid #dbe2e8; color: #414d5e; }
+  .dark .kbd { background: #313a47; border-color: #384251; color: #bcc7d1; }
+  .nav-link.active { background: linear-gradient(135deg, rgba(31, 147, 182, 0.1), rgba(31, 175, 122, 0.1)); color: #13769a; }
+  .dark .nav-link.active { background: linear-gradient(135deg, rgba(31, 147, 182, 0.2), rgba(31, 175, 122, 0.2)); color: #7acce0; }
+  .premium-gradient { background: linear-gradient(135deg, #1f93b6 0%, #1faf7a 100%); }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; transition: all 0.2s; }
+  .icon-btn:hover { background: rgba(31, 147, 182, 0.1); }
 </style>
 </head>
 <body class="bg-ink-50 dark:bg-ink-950 text-ink-900 dark:text-ink-100 min-h-screen">
 
 <a href="#main" class="skip-link">Skip to main content</a>
 
+<div id="toastContainer" class="toast-container"></div>
+
 <header id="header" class="sticky top-0 z-40 glass bg-white/80 dark:bg-ink-900/80 border-b border-ink-200 dark:border-ink-800 no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <a href="/home" data-nav="home" class="flex items-center gap-2.5 group">
-        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-teal-500 flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+        <div class="relative w-10 h-10 rounded-xl premium-gradient flex items-center justify-center shadow-soft group-hover:scale-105 group-hover:shadow-glow transition-all">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
         </div>
         <div class="hidden sm:block">
@@ -134,12 +177,19 @@ tailwind.config = {
           Admin
         </a>
       </nav>
-      <div class="flex items-center gap-2">
-        <button id="themeToggle" aria-label="Toggle dark mode" class="p-2.5 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">
+      <div class="flex items-center gap-1">
+        <button id="commandPaletteBtn" aria-label="Command palette" title="Command Palette (Ctrl+K)" class="icon-btn text-ink-600 dark:text-ink-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button id="installPwaBtn" class="hidden items-center gap-1.5 px-3 py-1.5 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-lg text-xs font-semibold hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Install
+        </button>
+        <button id="themeToggle" aria-label="Toggle dark mode" class="icon-btn text-ink-600 dark:text-ink-300">
           <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden p-2.5 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors">
+        <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden icon-btn text-ink-600 dark:text-ink-300">
           <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           <svg id="closeIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
@@ -171,18 +221,20 @@ tailwind.config = {
   <section id="page-home" class="page active">
     <div class="relative overflow-hidden hero-pattern">
       <div class="blob bg-primary-300 dark:bg-primary-600 w-72 h-72 top-10 -left-20"></div>
-      <div class="blob bg-teal-300 dark:bg-teal-600 w-80 h-80 bottom-0 right-0"></div>
+      <div class="blob blob-2 bg-teal-300 dark:bg-teal-600 w-80 h-80 bottom-0 right-0"></div>
+      <div class="blob blob-3 bg-purple-300 dark:bg-purple-600 w-60 h-60 top-1/2 left-1/2"></div>
+
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-32">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="animate-fade-in-up">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-200 text-xs font-semibold mb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-200 text-xs font-semibold mb-6 border border-primary-200 dark:border-primary-800">
               <span class="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
               School Health Minister Initiative
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight mb-6">
-              Your Voice for a <span class="gradient-text">Healthier School.</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight mb-6">
+              Your Voice for a <span class="gradient-animated">Healthier School.</span>
             </h1>
-            <p class="text-lg text-ink-600 dark:text-ink-300 mb-3 max-w-xl">
+            <p class="text-lg text-ink-600 dark:text-ink-300 mb-3 max-w-xl leading-relaxed">
               A safe, secure and confidential space to report health and hygiene concerns. Every voice matters — every action counts.
             </p>
             <p class="text-sm text-ink-500 dark:text-ink-400 mb-8 max-w-xl italic flex items-start gap-2">
@@ -190,20 +242,26 @@ tailwind.config = {
               <span><span class="not-italic">"Together, let's build a campus where every student thrives in safety and wellness."</span> <span class="font-semibold not-italic text-ink-700 dark:text-ink-200">— Maithreyan, Health Minister</span></span>
             </p>
             <div class="flex flex-wrap gap-3 mb-10">
-              <button data-nav="submit" class="inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/40 transition-all hover:-translate-y-0.5">
+              <button data-nav="submit" class="group inline-flex items-center gap-2 px-6 py-3.5 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg shadow-primary-500/30 transition-all hover:-translate-y-0.5">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
                 Report an Issue
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
-              <button data-nav="track" class="inline-flex items-center gap-2 px-6 py-3.5 bg-white dark:bg-ink-800 border-2 border-ink-200 dark:border-ink-700 hover:border-primary-400 dark:hover:border-primary-500 font-semibold rounded-xl transition-all hover:-translate-y-0.5">
+              <button data-nav="track" class="inline-flex items-center gap-2 px-6 py-3.5 bg-white/80 dark:bg-ink-800/80 glass border-2 border-ink-200 dark:border-ink-700 hover:border-primary-400 dark:hover:border-primary-500 font-semibold rounded-xl transition-all hover:-translate-y-0.5">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 Track Existing Issue
               </button>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-ink-500 dark:text-ink-400">
+              <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Anonymous</div>
+              <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Secure</div>
+              <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg> Real-time</div>
             </div>
           </div>
 
           <div class="relative animate-fade-in lg:animate-slide-in-right">
             <div class="relative aspect-square max-w-lg mx-auto">
-              <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-2xl">
                 <defs>
                   <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#1f93b6"/>
@@ -216,6 +274,12 @@ tailwind.config = {
                 </defs>
                 <circle cx="250" cy="250" r="220" fill="url(#grad2)" opacity="0.5"/>
                 <circle cx="250" cy="250" r="180" fill="none" stroke="#1f93b6" stroke-width="2" stroke-dasharray="4 6" opacity="0.3"/>
+                <g class="animate-float">
+                  <circle cx="120" cy="120" r="20" fill="#1faf7a" opacity="0.3"/>
+                </g>
+                <g class="animate-float" style="animation-delay: 2s">
+                  <circle cx="380" cy="380" r="15" fill="#1f93b6" opacity="0.3"/>
+                </g>
                 <rect x="150" y="220" width="200" height="160" rx="8" fill="white" stroke="#1f93b6" stroke-width="3"/>
                 <polygon points="140,220 250,140 360,220" fill="url(#grad1)"/>
                 <rect x="170" y="250" width="40" height="40" rx="4" fill="#d6f0f6" stroke="#1f93b6" stroke-width="2"/>
@@ -225,6 +289,14 @@ tailwind.config = {
                 <rect x="225" y="310" width="50" height="70" rx="4" fill="#1f93b6"/>
                 <circle cx="265" cy="345" r="2.5" fill="white"/>
                 <ellipse cx="250" cy="395" rx="200" ry="10" fill="#1f93b6" opacity="0.15"/>
+                <g transform="translate(380, 100)">
+                  <circle r="25" fill="#ef4444" opacity="0.15"/>
+                  <path d="M -10 0 L 0 -10 L 10 0 L 0 10 Z" fill="#ef4444"/>
+                </g>
+                <g transform="translate(100, 380)">
+                  <circle r="22" fill="#1faf7a" opacity="0.15"/>
+                  <polyline points="-8,0 -3,5 8,-6" fill="none" stroke="#1faf7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
               </svg>
             </div>
           </div>
@@ -233,7 +305,7 @@ tailwind.config = {
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-      <div class="text-center mb-12">
+      <div class="text-center mb-12 reveal">
         <div class="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-3">WHY HEALTH VOICE</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Built for Trust, Speed & Action</h2>
         <p class="text-ink-600 dark:text-ink-400 max-w-2xl mx-auto">
@@ -241,42 +313,42 @@ tailwind.config = {
         </p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+        <div class="card-hover reveal glass-card rounded-2xl p-6">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/50 dark:to-primary-800/50 flex items-center justify-center mb-4">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3 class="text-lg font-bold mb-2">100% Anonymous Option</h3>
           <p class="text-sm text-ink-600 dark:text-ink-400">Your identity is never stored if you choose anonymity. Report freely, without hesitation.</p>
         </div>
-        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+        <div class="card-hover reveal glass-card rounded-2xl p-6">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-100 to-teal-200 dark:from-teal-900/50 dark:to-teal-800/50 flex items-center justify-center mb-4">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </div>
           <h3 class="text-lg font-bold mb-2">Real-Time Tracking</h3>
           <p class="text-sm text-ink-600 dark:text-ink-400">Get a unique ID and track your issue from "Pending" to "Resolved" with live updates.</p>
         </div>
-        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+        <div class="card-hover reveal glass-card rounded-2xl p-6">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900/50 dark:to-orange-800/50 flex items-center justify-center mb-4">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
           </div>
           <h3 class="text-lg font-bold mb-2">Smart Dashboard</h3>
           <p class="text-sm text-ink-600 dark:text-ink-400">A complete command center for the Health Minister with analytics, filters and quick actions.</p>
         </div>
-        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+        <div class="card-hover reveal glass-card rounded-2xl p-6">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900/50 dark:to-purple-800/50 flex items-center justify-center mb-4">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
           <h3 class="text-lg font-bold mb-2">WCAG 2.1 AA Compliant</h3>
           <p class="text-sm text-ink-600 dark:text-ink-400">Built with accessibility at its core — keyboard navigation, screen-reader friendly, high contrast.</p>
         </div>
-        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+        <div class="card-hover reveal glass-card rounded-2xl p-6">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 dark:from-pink-900/50 dark:to-pink-800/50 flex items-center justify-center mb-4">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <h3 class="text-lg font-bold mb-2">Fast Turnaround</h3>
           <p class="text-sm text-ink-600 dark:text-ink-400">Most issues are acknowledged within 24 hours and actively worked on by the Health Minister.</p>
         </div>
-        <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-6 border border-ink-200 dark:border-ink-700">
+        <div class="card-hover reveal glass-card rounded-2xl p-6">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-900/50 dark:to-yellow-800/50 flex items-center justify-center mb-4">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="m4.93 10.93 4.24 4.24"/><path d="M2 18h6"/><path d="M22 18h-6"/><path d="m14.83 15.17 4.24-4.24"/></svg>
           </div>
@@ -302,7 +374,7 @@ tailwind.config = {
           <div class="stepper-line"></div>
           <div id="progressFill" class="stepper-fill" style="width: 0%"></div>
           <div class="step-item relative z-10 flex flex-col items-center" data-step="1">
-            <div class="step-circle w-9 h-9 rounded-full bg-gradient-to-br from-primary-600 to-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft">1</div>
+            <div class="step-circle w-9 h-9 rounded-full premium-gradient text-white flex items-center justify-center font-bold text-sm shadow-soft">1</div>
             <span class="text-xs font-medium mt-2 hidden sm:block">Identity</span>
           </div>
           <div class="step-item relative z-10 flex flex-col items-center" data-step="2">
@@ -316,7 +388,7 @@ tailwind.config = {
         </div>
       </div>
 
-      <form id="submitForm" class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8" novalidate>
+      <form id="submitForm" class="glass-card rounded-2xl shadow-soft p-6 sm:p-8" novalidate>
 
         <div class="form-step active" data-step="1">
           <h2 class="text-xl font-bold mb-1">Tell us who's reporting</h2>
@@ -373,7 +445,7 @@ tailwind.config = {
           </div>
 
           <div class="flex justify-end mt-8">
-            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
               Next Step
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
@@ -411,6 +483,22 @@ tailwind.config = {
           </div>
 
           <div class="mb-5">
+            <label class="block text-sm font-semibold mb-2">Attach Image (Optional)</label>
+            <div id="dropZone" class="drop-zone rounded-xl p-6 text-center cursor-pointer hover:border-primary-500">
+              <input type="file" id="fileInput" accept="image/*" class="hidden">
+              <div id="dropZoneContent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#657589" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <p class="text-sm font-semibold mb-1">Drop image here or click to upload</p>
+                <p class="text-xs text-ink-500">PNG, JPG, WebP up to 2MB</p>
+              </div>
+              <div id="imagePreview" class="hidden">
+                <img id="previewImg" class="max-h-32 mx-auto rounded-lg mb-2">
+                <button type="button" id="removeImageBtn" class="text-xs text-red-600 hover:underline">Remove image</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-5">
             <label class="block text-sm font-semibold mb-3">Priority Level <span class="text-red-500">*</span></label>
             <div id="priorityError"></div>
             <div class="grid grid-cols-3 gap-3">
@@ -441,12 +529,21 @@ tailwind.config = {
             </div>
           </div>
 
+          <div class="mb-5">
+            <label for="captchaAnswer" class="block text-sm font-semibold mb-2">Anti-spam Check <span class="text-red-500">*</span></label>
+            <div class="flex items-center gap-3 bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
+              <span id="captchaQuestion" class="font-mono font-bold text-lg text-primary-600 dark:text-primary-400"></span>
+              <input type="number" id="captchaAnswer" class="w-20 px-3 py-2 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-800 text-center font-mono" placeholder="?">
+            </div>
+            <div id="captchaError"></div>
+          </div>
+
           <div class="flex justify-between mt-8">
             <button type="button" class="btn-prev inline-flex items-center gap-2 px-6 py-3 bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 font-semibold rounded-xl transition-all">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               Back
             </button>
-            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+            <button type="button" class="btn-next inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
               Next Step
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
@@ -462,7 +559,7 @@ tailwind.config = {
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               Back
             </button>
-            <button type="submit" id="submitBtn" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-primary-600 hover:from-teal-600 hover:to-primary-700 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+            <button type="submit" id="submitBtn" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-primary-600 hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
               <span id="submitBtnContent">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 Submit Issue
@@ -476,15 +573,15 @@ tailwind.config = {
         </div>
 
         <div id="submitSuccess" class="hidden text-center py-8">
-          <div class="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-teal-400 to-green-500 items-center justify-center mb-6">
+          <div class="inline-flex w-20 h-20 rounded-full premium-gradient items-center justify-center mb-6 animate-bounce-in shadow-glow-lg">
             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h2 class="text-2xl font-extrabold mb-2">Issue Submitted Successfully!</h2>
+          <h2 class="text-2xl font-extrabold mb-2">Issue Submitted Successfully! 🎉</h2>
           <p class="text-ink-600 dark:text-ink-400 mb-6">Save your unique Complaint ID to track its progress.</p>
           <div class="inline-flex flex-col sm:flex-row items-center gap-3 bg-gradient-to-br from-primary-50 to-teal-50 dark:from-primary-900/30 dark:to-teal-900/30 border-2 border-primary-300 dark:border-primary-700 rounded-2xl p-6 mb-6">
             <div class="text-left">
               <div class="text-xs font-semibold text-primary-700 dark:text-primary-300 uppercase tracking-wider mb-1">Your Complaint ID</div>
-              <div id="generatedId" class="text-3xl sm:text-4xl font-extrabold gradient-text">#HV-0000</div>
+              <div id="generatedId" class="text-3xl sm:text-4xl font-extrabold gradient-text font-mono">#HV-0000</div>
             </div>
             <button type="button" id="copyIdBtn" class="px-4 py-2 bg-white dark:bg-ink-800 border border-ink-300 dark:border-ink-700 rounded-lg font-semibold text-sm hover:bg-ink-50 dark:hover:bg-ink-700 transition-colors inline-flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -503,7 +600,7 @@ tailwind.config = {
             </ol>
           </div>
           <div class="flex flex-wrap justify-center gap-3">
-            <button type="button" id="trackNowBtn" data-nav="track" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+            <button type="button" id="trackNowBtn" data-nav="track" class="inline-flex items-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
               Track Now
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
@@ -521,14 +618,14 @@ tailwind.config = {
         <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Track Your Issue</h1>
         <p class="text-ink-600 dark:text-ink-400 max-w-xl mx-auto">Enter the unique Complaint ID you received after submitting. We'll show you real-time status updates from the Health Minister.</p>
       </div>
-      <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8 mb-6">
+      <div class="glass-card rounded-2xl shadow-soft p-6 sm:p-8 mb-6">
         <label for="trackInput" class="block text-sm font-semibold mb-2">Complaint ID</label>
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-ink-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="trackInput" placeholder="e.g., HV-8392" class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all font-mono">
+            <input type="text" id="trackInput" placeholder="e.g., HV-2026-0001" class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all font-mono">
           </div>
-          <button id="trackBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+          <button id="trackBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
             <span id="trackBtnContent">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               Track
@@ -539,7 +636,7 @@ tailwind.config = {
             </span>
           </button>
         </div>
-        <p class="text-xs text-ink-500 dark:text-ink-400 mt-3">💡 Tip: Your ID looks like <code class="px-1.5 py-0.5 bg-ink-100 dark:bg-ink-900 rounded font-mono">HV-XXXX</code> and was shown right after you submitted an issue.</p>
+        <p class="text-xs text-ink-500 dark:text-ink-400 mt-3">💡 Tip: Your ID looks like <code class="px-1.5 py-0.5 bg-ink-100 dark:bg-ink-900 rounded font-mono">HV-2026-0001</code> and was shown right after you submitted an issue.</p>
       </div>
       <div id="trackResult" class="hidden"></div>
       <div id="trackEmpty" class="text-center py-12">
@@ -547,7 +644,7 @@ tailwind.config = {
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#657589" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
         <h3 class="font-bold text-lg mb-2">Ready to track your issue</h3>
-        <p class="text-ink-500 dark:text-ink-400 text-sm max-w-md mx-auto">Enter your Complaint ID above and press <kbd class="px-2 py-0.5 bg-ink-100 dark:bg-ink-900 rounded text-xs font-mono">Track</kbd>. Your issue status, category, and any public resolution remarks will appear here.</p>
+        <p class="text-ink-500 dark:text-ink-400 text-sm max-w-md mx-auto">Enter your Complaint ID above and press <kbd class="kbd">Track</kbd>. Your issue status, category, and any public resolution remarks will appear here.</p>
       </div>
     </div>
   </section>
@@ -555,8 +652,8 @@ tailwind.config = {
   <section id="page-admin" class="page">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div id="adminLogin" class="max-w-md mx-auto mt-12">
-        <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-8 text-center animate-fade-in-up">
-          <div class="inline-flex w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-teal-500 items-center justify-center mb-4 shadow-soft">
+        <div class="glass-card rounded-2xl shadow-soft p-8 text-center animate-fade-in-up">
+          <div class="inline-flex w-16 h-16 rounded-2xl premium-gradient items-center justify-center mb-4 shadow-soft">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
           <h2 class="text-2xl font-extrabold mb-1">Admin Access</h2>
@@ -570,7 +667,7 @@ tailwind.config = {
               <label for="loginPass" class="block text-sm font-semibold mb-2">Password</label>
               <input type="password" id="loginPass" name="password" required autocomplete="new-password" class="w-full px-4 py-3 rounded-xl border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 focus:border-primary-500 focus:shadow-glow outline-none transition-all" placeholder="Enter password">
             </div>
-            <button type="submit" id="loginBtn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all">
+            <button type="submit" id="loginBtn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all">
               <span id="loginBtnContent">
                 Sign In
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="inline ml-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -581,6 +678,7 @@ tailwind.config = {
               </span>
             </button>
           </form>
+          <p class="text-xs text-ink-400 mt-4">Press <kbd class="kbd">Ctrl+K</kbd> to open command palette</p>
         </div>
       </div>
 
@@ -590,63 +688,83 @@ tailwind.config = {
             <h1 class="text-2xl sm:text-3xl font-extrabold mb-1">Command Center</h1>
             <p class="text-sm text-ink-500 dark:text-ink-400">Welcome back, <span id="adminGreeting" class="font-semibold text-ink-700 dark:text-ink-200">Admin</span>. Here's your daily overview.</p>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="hidden sm:flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400">
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="hidden sm:flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400 px-3 py-1.5 bg-white dark:bg-ink-800 rounded-lg border border-ink-200 dark:border-ink-700">
               <div class="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></div>
               Live • <span id="lastUpdate">Just now</span>
             </div>
-            <button id="logoutBtn" class="px-4 py-2 bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-lg font-semibold text-sm hover:bg-ink-50 dark:hover:bg-ink-700 transition-colors inline-flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <button id="exportBtn" class="px-3 py-2 bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-lg font-semibold text-sm hover:bg-ink-50 dark:hover:bg-ink-700 transition-colors inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export
+            </button>
+            <button id="activityLogBtn" class="px-3 py-2 bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-lg font-semibold text-sm hover:bg-ink-50 dark:hover:bg-ink-700 transition-colors inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+              Activity
+            </button>
+            <button id="logoutBtn" class="px-3 py-2 bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-lg font-semibold text-sm hover:bg-ink-50 dark:hover:bg-ink-700 transition-colors inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
               Logout
             </button>
           </div>
         </div>
 
         <div id="kpiSkeleton" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
-          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
-          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
-          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+          <div class="glass-card rounded-2xl p-5 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+          <div class="glass-card rounded-2xl p-5 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+          <div class="glass-card rounded-2xl p-5 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
+          <div class="glass-card rounded-2xl p-5 h-32"><div class="skeleton-line w-1/2 mb-3"></div><div class="skeleton-line w-1/3 mb-2"></div><div class="skeleton-line w-2/3"></div></div>
         </div>
 
         <div id="kpiCards" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
-            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-primary-100 dark:bg-primary-900/30 rounded-full -mr-10 -mt-10"></div>
+            <div class="relative">
+              <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="text-2xl font-extrabold mb-1" id="kpiTotal">0</div>
+              <div class="text-xs text-ink-500 dark:text-ink-400">Total Tickets</div>
             </div>
-            <div class="text-2xl font-extrabold mb-1" id="kpiTotal">0</div>
-            <div class="text-xs text-ink-500 dark:text-ink-400">Total Tickets</div>
           </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
-            <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-orange-100 dark:bg-orange-900/30 rounded-full -mr-10 -mt-10"></div>
+            <div class="relative">
+              <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="text-2xl font-extrabold mb-1 text-orange-600 dark:text-orange-400" id="kpiPending">0</div>
+              <div class="text-xs text-ink-500 dark:text-ink-400">Pending</div>
             </div>
-            <div class="text-2xl font-extrabold mb-1 text-orange-600 dark:text-orange-400" id="kpiPending">0</div>
-            <div class="text-xs text-ink-500 dark:text-ink-400">Pending</div>
           </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
-            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/><path d="M2 12h4"/><path d="m3.6 16.6 2.8-2.8"/><path d="M12 18v4"/><path d="m17.6 16.6-2.8-2.8"/><path d="M18 12h4"/><path d="m16.6 7.4 2.8-2.8"/></svg>
+          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-blue-100 dark:bg-blue-900/30 rounded-full -mr-10 -mt-10"></div>
+            <div class="relative">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/><path d="M2 12h4"/><path d="m3.6 16.6 2.8-2.8"/><path d="M12 18v4"/><path d="m17.6 16.6-2.8-2.8"/><path d="M18 12h4"/><path d="m16.6 7.4 2.8-2.8"/></svg>
+              </div>
+              <div class="text-2xl font-extrabold mb-1 text-blue-600 dark:text-blue-400" id="kpiProgress">0</div>
+              <div class="text-xs text-ink-500 dark:text-ink-400">In Progress</div>
             </div>
-            <div class="text-2xl font-extrabold mb-1 text-blue-600 dark:text-blue-400" id="kpiProgress">0</div>
-            <div class="text-xs text-ink-500 dark:text-ink-400">In Progress</div>
           </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
-            <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <div class="card-hover glass-card rounded-2xl p-5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full -mr-10 -mt-10"></div>
+            <div class="relative">
+              <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="text-2xl font-extrabold mb-1 text-green-600 dark:text-green-400" id="kpiResolved">0</div>
+              <div class="text-xs text-ink-500 dark:text-ink-400">Resolved</div>
             </div>
-            <div class="text-2xl font-extrabold mb-1 text-green-600 dark:text-green-400" id="kpiResolved">0</div>
-            <div class="text-xs text-ink-500 dark:text-ink-400">Resolved</div>
           </div>
         </div>
 
         <div id="chartsSkeleton" class="hidden grid lg:grid-cols-2 gap-4 mb-6">
-          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-80"><div class="skeleton-line w-1/3 mb-4"></div><div class="skeleton-line w-full h-48"></div></div>
-          <div class="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700 h-80"><div class="skeleton-line w-1/3 mb-4"></div><div class="skeleton-line w-full h-48"></div></div>
+          <div class="glass-card rounded-2xl p-5 h-80"><div class="skeleton-line w-1/3 mb-4"></div><div class="skeleton-line w-full h-48"></div></div>
+          <div class="glass-card rounded-2xl p-5 h-80"><div class="skeleton-line w-1/3 mb-4"></div><div class="skeleton-line w-full h-48"></div></div>
         </div>
 
         <div id="chartsContainer" class="hidden grid lg:grid-cols-2 gap-4 mb-6">
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+          <div class="card-hover glass-card rounded-2xl p-5">
             <h3 class="font-bold mb-4 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
               Issues by Category
@@ -655,10 +773,10 @@ tailwind.config = {
               <canvas id="categoryChart"></canvas>
             </div>
           </div>
-          <div class="card-hover bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-200 dark:border-ink-700">
+          <div class="card-hover glass-card rounded-2xl p-5">
             <h3 class="font-bold mb-4 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1faf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              Monthly Resolution Efficiency
+              Monthly Trends
             </h3>
             <div class="relative h-64">
               <canvas id="resolutionChart"></canvas>
@@ -666,7 +784,7 @@ tailwind.config = {
           </div>
         </div>
 
-        <div class="bg-white dark:bg-ink-800 rounded-2xl border border-ink-200 dark:border-ink-700 p-4 mb-4">
+        <div class="glass-card rounded-2xl p-4 mb-4">
           <div class="flex flex-col lg:flex-row gap-3">
             <div class="relative flex-1">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -697,7 +815,7 @@ tailwind.config = {
           </div>
         </div>
 
-        <div class="bg-white dark:bg-ink-800 rounded-2xl border border-ink-200 dark:border-ink-700 overflow-hidden">
+        <div class="glass-card rounded-2xl overflow-hidden">
           <div class="px-5 py-3 border-b border-ink-200 dark:border-ink-700 flex items-center justify-between">
             <h3 class="font-bold flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f93b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
@@ -709,13 +827,13 @@ tailwind.config = {
           <div id="ticketContent">
             <div class="hidden lg:block overflow-x-auto">
               <table class="w-full text-sm">
-                <thead class="bg-ink-50 dark:bg-ink-900 text-ink-600 dark:text-ink-400">
+                <thead class="bg-ink-50/50 dark:bg-ink-900/50 text-ink-600 dark:text-ink-400">
                   <tr>
                     <th class="px-5 py-3 text-left font-semibold">ID</th>
-                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable" data-sort="date">Date <span class="text-primary-500">↓</span></th>
+                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable hover:text-primary-600" data-sort="date">Date <span class="text-primary-500">↓</span></th>
                     <th class="px-5 py-3 text-left font-semibold">Reporter</th>
                     <th class="px-5 py-3 text-left font-semibold">Category</th>
-                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable" data-sort="priority">Priority</th>
+                    <th class="px-5 py-3 text-left font-semibold cursor-pointer sortable hover:text-primary-600" data-sort="priority">Priority</th>
                     <th class="px-5 py-3 text-left font-semibold">Status</th>
                     <th class="px-5 py-3 text-left font-semibold">Action</th>
                   </tr>
@@ -730,7 +848,7 @@ tailwind.config = {
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bcc7d1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
             </div>
             <h3 class="font-bold text-lg mb-1">No issues yet</h3>
-            <p class="text-sm text-ink-500 dark:text-ink-400 max-w-sm mx-auto">When students or teachers submit issues through the form, they'll show up here. You'll be able to update their status, add notes, and respond publicly.</p>
+            <p class="text-sm text-ink-500 dark:text-ink-400 max-w-sm mx-auto">When students or teachers submit issues through the form, they'll show up here.</p>
           </div>
           <div id="ticketNoMatch" class="hidden p-12 text-center">
             <div class="inline-flex w-16 h-16 rounded-full bg-ink-100 dark:bg-ink-800 items-center justify-center mb-4">
@@ -745,12 +863,12 @@ tailwind.config = {
   </section>
 </main>
 
-<footer class="border-t border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 mt-16 no-print">
+<footer class="border-t border-ink-200 dark:border-ink-800 bg-white/50 dark:bg-ink-900/50 glass mt-16 no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
       <div class="lg:col-span-2">
         <div class="flex items-center gap-2.5 mb-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-teal-500 flex items-center justify-center">
+          <div class="w-10 h-10 rounded-xl premium-gradient flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
           </div>
           <span class="font-bold text-lg">Health Voice</span>
@@ -774,7 +892,7 @@ tailwind.config = {
         <ul class="space-y-2 text-sm text-ink-600 dark:text-ink-400">
           <li class="flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            health@school.edu
+            zz@school.edu
           </li>
           <li class="flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -795,88 +913,275 @@ tailwind.config = {
   </div>
 </div>
 
-<div id="toast" class="toast">
-  <div class="flex items-start gap-3 bg-white dark:bg-ink-800 rounded-xl shadow-2xl border border-ink-200 dark:border-ink-700 p-4 max-w-sm">
-    <div id="toastIcon" class="flex-shrink-0"></div>
-    <div class="flex-1 min-w-0">
-      <div id="toastTitle" class="font-bold text-sm mb-0.5"></div>
-      <div id="toastMessage" class="text-xs text-ink-600 dark:text-ink-400"></div>
+<div id="commandPalette" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-content max-w-xl !rounded-2xl">
+    <div class="p-4 border-b border-ink-200 dark:border-ink-700 flex items-center gap-3">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ink-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="commandInput" placeholder="Type a command or search..." class="flex-1 bg-transparent outline-none text-sm">
+      <kbd class="kbd">Esc</kbd>
     </div>
-    <button onclick="hideToast()" class="flex-shrink-0 text-ink-400 hover:text-ink-600 dark:hover:text-ink-200">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
+    <div id="commandResults" class="max-h-96 overflow-y-auto p-2"></div>
   </div>
 </div>
 
-<script>
-const STORAGE = {
-  issues: 'hv_issues',
-  theme: 'hv_theme',
-  admin: 'hv_admin',
-  adminName: 'hv_admin_name',
-  version: 'hv_version'
+<canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[9998]"></canvas>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, getDoc, where, writeBatch } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+// ============================================
+// 🔥 FIREBASE CONFIGURATION
+// ============================================
+// Replace with your own Firebase project config
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
 
-const APP_VERSION = '3.0.0-fixes';
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const ADMIN_CREDENTIALS = {
-  username: 'Pinkz',
-  password: 'Pinkz_health-management'
+const ADMIN_DISPLAY_NAME = 'Health Minister';
+
+// ============================================
+// PWA: Inject manifest as data URL
+// ============================================
+const manifestData = {
+  name: "Health Voice - School Complaint Portal",
+  short_name: "Health Voice",
+  description: "A safe, secure and confidential space to report health and hygiene concerns.",
+  start_url: "/home",
+  display: "standalone",
+  background_color: "#f6f8fa",
+  theme_color: "#1f93b6",
+  orientation: "portrait-primary",
+  icons: [{
+    src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMWY5M2I2Ii8+PHBhdGggZD0iTTUwIDIydjU2TTIyIDUwaDU2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=",
+    sizes: "192x192",
+    type: "image/svg+xml",
+    purpose: "any maskable"
+  },{
+    src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMWY5M2I2Ii8+PHBhdGggZD0iTTUwIDIydjU2TTIyIDUwaDU2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=",
+    sizes: "512x512",
+    type: "image/svg+xml",
+    purpose: "any maskable"
+  }]
 };
+const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/manifest+json'});
+document.getElementById('manifestLink').href = URL.createObjectURL(manifestBlob);
 
-let state = {
+// ============================================
+// PWA: Register inline service worker
+// ============================================
+const swCode = `
+const CACHE_NAME = 'health-voice-v3.0.0';
+const urlsToCache = [
+  '/',
+  '/home',
+  '/submit',
+  '/track',
+  '/admin',
+  'https://cdn.tailwindcss.com',
+  'https://cdn.jsdelivr.net/npm/chart.js',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap',
+  'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js',
+  'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js',
+  'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(names => Promise.all(names.filter(n => n !== CACHE_NAME).map(n => caches.delete(n))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  
+  if (event.request.url.includes('firestore.googleapis.com') || 
+      event.request.url.includes('firebaseio.com') ||
+      event.request.url.includes('identitytoolkit')) {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match(event.request))
+    );
+    return;
+  }
+  
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
+      return fetch(event.request).then(response => {
+        if (response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+        }
+        return response;
+      }).catch(() => {
+        if (event.request.destination === 'document') {
+          return caches.match('/');
+        }
+      });
+    })
+  );
+});
+`;
+
+if ('serviceWorker' in navigator) {
+  const swBlob = new Blob([swCode], {type: 'application/javascript'});
+  const swUrl = URL.createObjectURL(swBlob);
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(swUrl).catch(err => console.log('SW registration failed:', err));
+  });
+}
+
+// ============================================
+// STATE
+// ============================================
+const state = {
   currentPage: 'home',
   issues: [],
   filters: { category: '', status: '', priority: '', search: '' },
   sortBy: 'date',
   currentStep: 1,
   isAnonymous: false,
-  loggedInUser: null
+  loggedInUser: null,
+  activityLog: [],
+  uploadedImage: null,
+  captchaAnswer: null,
+  unreadCount: 0
 };
 
-function checkVersion() {
-  const savedVersion = localStorage.getItem(STORAGE.version);
-  if (savedVersion !== APP_VERSION) {
-    localStorage.removeItem('hv_issues');
-    localStorage.setItem(STORAGE.version, APP_VERSION);
-    state.issues = [];
-    saveIssues();
-  }
-}
+let categoryChart, resolutionChart;
+let unsubscribeIssues = null;
+let deferredPrompt = null;
 
-function loadIssues() {
-  const stored = localStorage.getItem(STORAGE.issues);
-  if (stored) {
-    try {
-      const parsed = JSON.parse(stored);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        const hasOldDemo = parsed.some(i =>
-          ['HV-8392', 'HV-1043', 'HV-7720', 'HV-2156', 'HV-3491', 'HV-5602'].includes(i.id)
-        );
-        if (hasOldDemo) { state.issues = []; saveIssues(); return; }
-      }
-      state.issues = parsed;
-      return;
-    } catch(e) {}
-  }
-  state.issues = [];
-  saveIssues();
-}
-
-function saveIssues() { localStorage.setItem(STORAGE.issues, JSON.stringify(state.issues)); }
-
+// ============================================
+// THEME
+// ============================================
 function initTheme() {
-  const saved = localStorage.getItem(STORAGE.theme);
+  const saved = localStorage.getItem('hv_theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.classList.toggle('dark', (saved || (prefersDark ? 'dark' : 'light')) === 'dark');
 }
 
 function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
-  localStorage.setItem(STORAGE.theme, isDark ? 'dark' : 'light');
-  if (state.currentPage === 'admin' && isAdminLoggedIn()) setTimeout(renderCharts, 50);
+  localStorage.setItem('hv_theme', isDark ? 'dark' : 'light');
+  if (state.currentPage === 'admin' && auth.currentUser) setTimeout(renderCharts, 50);
 }
 
+// ============================================
+// TOAST SYSTEM
+// ============================================
+function showToast(type, title, message, duration = 4500) {
+  const container = document.getElementById('toastContainer');
+  const id = 'toast-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+  const colors = {
+    success: { bg: 'bg-green-100 dark:bg-green-900/40', stroke: '#22c55e', svg: '<polyline points="20 6 9 17 4 12"/>' },
+    error:   { bg: 'bg-red-100 dark:bg-red-900/40', stroke: '#ef4444', svg: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>' },
+    info:    { bg: 'bg-blue-100 dark:bg-blue-900/40', stroke: '#3b82f6', svg: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/>' },
+    warning: { bg: 'bg-yellow-100 dark:bg-yellow-900/40', stroke: '#eab308', svg: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>' }
+  };
+  const c = colors[type] || colors.info;
+  const toast = document.createElement('div');
+  toast.id = id;
+  toast.className = 'toast bg-white dark:bg-ink-800 rounded-xl shadow-2xl border border-ink-200 dark:border-ink-700 p-4 flex items-start gap-3 max-w-sm';
+  toast.innerHTML = `
+    <div class="w-9 h-9 rounded-full ${c.bg} flex items-center justify-center flex-shrink-0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c.stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg>
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="font-bold text-sm mb-0.5">${title}</div>
+      <div class="text-xs text-ink-600 dark:text-ink-400">${message}</div>
+    </div>
+    <button onclick="document.getElementById('${id}').remove()" class="flex-shrink-0 text-ink-400 hover:text-ink-600 dark:hover:text-ink-200">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  `;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 400);
+  }, duration);
+}
+
+// ============================================
+// CONFETTI
+// ============================================
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#1f93b6', '#1faf7a', '#f59e0b', '#a855f7', '#ec4899', '#ef4444'];
+  const pieces = [];
+  for (let i = 0; i < 100; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -20,
+      w: Math.random() * 8 + 4,
+      h: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.random() * 3 + 2,
+      vx: (Math.random() - 0.5) * 4,
+      rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - 0.5) * 10
+    });
+  }
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rotation += p.rotationSpeed;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 180) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// ============================================
+// SCROLL REVEAL
+// ============================================
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
 function navigate(page) {
   state.currentPage = page;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -888,7 +1193,12 @@ function navigate(page) {
   document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
   window.history.pushState({}, '', `/${page}`);
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (page === 'admin' && isAdminLoggedIn()) renderDashboard();
+  document.querySelectorAll('.nav-link, .nav-link-mobile').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll(`[data-nav="${page}"]`).forEach(l => {
+    if (l.classList.contains('nav-link') || l.classList.contains('nav-link-mobile')) l.classList.add('active');
+  });
+  if (page === 'admin' && auth.currentUser) renderDashboard();
+  setTimeout(initScrollReveal, 100);
 }
 
 function handleRouting() {
@@ -899,26 +1209,56 @@ function handleRouting() {
 
 window.addEventListener('popstate', handleRouting);
 
-let toastTimeout;
-function showToast(type, title, message) {
-  const icon = document.getElementById('toastIcon');
-  const colors = {
-    success: { bg: 'bg-green-100 dark:bg-green-900/40', stroke: '#22c55e', svg: '<polyline points="20 6 9 17 4 12"/>' },
-    error:   { bg: 'bg-red-100 dark:bg-red-900/40', stroke: '#ef4444', svg: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>' },
-    info:    { bg: 'bg-blue-100 dark:bg-blue-900/40', stroke: '#3b82f6', svg: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/>' }
-  };
-  const c = colors[type] || colors.info;
-  icon.className = `w-9 h-9 rounded-full ${c.bg} flex items-center justify-center flex-shrink-0`;
-  icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c.stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg>`;
-  document.getElementById('toastTitle').textContent = title;
-  document.getElementById('toastMessage').textContent = message;
-  document.getElementById('toast').classList.add('show');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(hideToast, 4500);
-}
-function hideToast() { document.getElementById('toast').classList.remove('show'); }
+// ============================================
+// COMMAND PALETTE
+// ============================================
+const commands = [
+  { id: 'home', label: 'Go to Home', icon: '🏠', action: () => navigate('home'), keywords: 'home main page' },
+  { id: 'submit', label: 'Submit New Issue', icon: '➕', action: () => navigate('submit'), keywords: 'new create report issue' },
+  { id: 'track', label: 'Track Issue Status', icon: '🔍', action: () => navigate('track'), keywords: 'track search find status' },
+  { id: 'admin', label: 'Open Admin Dashboard', icon: '🔐', action: () => navigate('admin'), keywords: 'admin login dashboard' },
+  { id: 'theme', label: 'Toggle Dark Mode', icon: '🌓', action: toggleTheme, keywords: 'theme dark light mode' },
+];
 
-/* ===== VALIDATION ===== */
+function openCommandPalette() {
+  document.getElementById('commandPalette').classList.add('show');
+  document.getElementById('commandInput').value = '';
+  document.getElementById('commandInput').focus();
+  renderCommandResults('');
+}
+
+function closeCommandPalette() {
+  document.getElementById('commandPalette').classList.remove('show');
+}
+
+function renderCommandResults(query) {
+  const q = query.toLowerCase();
+  const results = commands.filter(c => 
+    c.label.toLowerCase().includes(q) || (c.keywords && c.keywords.includes(q))
+  );
+  const container = document.getElementById('commandResults');
+  if (results.length === 0) {
+    container.innerHTML = '<div class="p-8 text-center text-sm text-ink-500">No commands found</div>';
+    return;
+  }
+  container.innerHTML = results.map((c, i) => `
+    <button data-cmd="${c.id}" class="cmd-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-700 transition-colors text-left ${i === 0 ? 'bg-ink-50 dark:bg-ink-900' : ''}">
+      <span class="text-xl">${c.icon}</span>
+      <span class="flex-1 text-sm font-medium">${c.label}</span>
+      <kbd class="kbd">↵</kbd>
+    </button>
+  `).join('');
+  container.querySelectorAll('.cmd-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const cmd = commands.find(c => c.id === el.dataset.cmd);
+      if (cmd) { cmd.action(); closeCommandPalette(); }
+    });
+  });
+}
+
+// ============================================
+// VALIDATION
+// ============================================
 function showFieldError(fieldId, errorId, message) {
   const field = document.getElementById(fieldId);
   const error = document.getElementById(errorId);
@@ -936,11 +1276,74 @@ function clearAllErrors() {
   clearFieldError('classDept', 'classDeptError');
   clearFieldError('category', 'categoryError');
   clearFieldError('description', 'descriptionError');
+  clearFieldError('captchaAnswer', 'captchaError');
   const ue = document.getElementById('userTypeError'); if (ue) ue.innerHTML = '';
   const pe = document.getElementById('priorityError'); if (pe) pe.innerHTML = '';
 }
 
-/* ===== STEPS ===== */
+// ============================================
+// CAPTCHA
+// ============================================
+function generateCaptcha() {
+  const a = Math.floor(Math.random() * 10) + 1;
+  const b = Math.floor(Math.random() * 10) + 1;
+  state.captchaAnswer = a + b;
+  document.getElementById('captchaQuestion').textContent = `${a} + ${b} = ?`;
+  document.getElementById('captchaAnswer').value = '';
+}
+
+// ============================================
+// IMAGE UPLOAD
+// ============================================
+function setupImageUpload() {
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const preview = document.getElementById('imagePreview');
+  const previewImg = document.getElementById('previewImg');
+  const removeBtn = document.getElementById('removeImageBtn');
+
+  dropZone.addEventListener('click', () => fileInput.click());
+
+  ['dragenter', 'dragover'].forEach(ev => {
+    dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  });
+  ['dragleave', 'drop'].forEach(ev => {
+    dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('dragover'); });
+  });
+
+  dropZone.addEventListener('drop', e => {
+    const file = e.dataTransfer.files[0];
+    handleImageFile(file);
+  });
+
+  fileInput.addEventListener('change', e => handleImageFile(e.target.files[0]));
+
+  function handleImageFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { showToast('error', 'Invalid File', 'Please upload an image file.'); return; }
+    if (file.size > 2 * 1024 * 1024) { showToast('error', 'File Too Large', 'Image must be smaller than 2MB.'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      state.uploadedImage = e.target.result;
+      previewImg.src = e.target.result;
+      document.getElementById('dropZoneContent').classList.add('hidden');
+      preview.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  removeBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    state.uploadedImage = null;
+    fileInput.value = '';
+    document.getElementById('dropZoneContent').classList.remove('hidden');
+    preview.classList.add('hidden');
+  });
+}
+
+// ============================================
+// STEPS
+// ============================================
 function setStep(step) {
   state.currentStep = step;
   document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
@@ -952,7 +1355,7 @@ function setStep(step) {
       circle.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
       circle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     } else if (stepNum === step) {
-      circle.className = 'step-circle w-9 h-9 rounded-full bg-gradient-to-br from-primary-600 to-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
+      circle.className = 'step-circle w-9 h-9 rounded-full premium-gradient text-white flex items-center justify-center font-bold text-sm shadow-soft';
       circle.textContent = stepNum;
     } else {
       circle.className = 'step-circle w-9 h-9 rounded-full bg-ink-200 dark:bg-ink-700 text-ink-500 flex items-center justify-center font-bold text-sm';
@@ -969,8 +1372,7 @@ function validateStep(step) {
   if (step === 1) {
     const userType = document.querySelector('input[name="userType"]:checked');
     if (!userType) {
-      const ue = document.getElementById('userTypeError');
-      ue.innerHTML = `<div class="error-msg"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Please select whether you are a Student or Teacher.</div>`;
+      document.getElementById('userTypeError').innerHTML = `<div class="error-msg">Please select whether you are a Student or Teacher.</div>`;
       valid = false;
     }
     if (!state.isAnonymous) {
@@ -987,8 +1389,13 @@ function validateStep(step) {
     if (!cat) { showFieldError('category', 'categoryError', 'Please select a category.'); valid = false; }
     if (desc.length < 10) { showFieldError('description', 'descriptionError', 'Please provide at least 10 characters of description.'); valid = false; }
     if (!prio) {
-      const pe = document.getElementById('priorityError');
-      pe.innerHTML = `<div class="error-msg"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Please select a priority level.</div>`;
+      document.getElementById('priorityError').innerHTML = `<div class="error-msg">Please select a priority level.</div>`;
+      valid = false;
+    }
+    const captcha = parseInt(document.getElementById('captchaAnswer').value);
+    if (captcha !== state.captchaAnswer) {
+      showFieldError('captchaAnswer', 'captchaError', 'Incorrect answer. Please try again.');
+      generateCaptcha();
       valid = false;
     }
   }
@@ -1008,6 +1415,7 @@ function renderReview() {
       <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Priority</div><div><span class="badge ${prioColor[data.priority]}">${data.priority}</span></div></div>
     </div>
     <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-1">Description</div><div class="text-sm">${escapeHtml(data.description)}</div></div>
+    ${state.uploadedImage ? `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Attachment</div><img src="${state.uploadedImage}" class="rounded-lg max-h-40"></div>` : ''}
   `;
 }
 
@@ -1024,21 +1432,14 @@ function gatherFormData() {
   };
 }
 
-/* ===== DYNAMIC UNIQUE ID GENERATOR ===== */
-function generateId() {
-  // Get all existing IDs to ensure uniqueness
-  const existingIds = new Set(state.issues.map(i => i.id));
-  let newId;
-  let attempts = 0;
-  do {
-    newId = 'HV-' + Math.floor(1000 + Math.random() * 9000);
-    attempts++;
-  } while (existingIds.has(newId) && attempts < 100);
-  // Fallback to timestamp-based if we somehow get 100 collisions
-  if (existingIds.has(newId)) {
-    newId = 'HV-' + Date.now().toString().slice(-6);
-  }
-  return newId;
+function sanitize(str) {
+  return String(str).replace(/[<>]/g, '').trim();
+}
+
+function generateComplaintId() {
+  const year = new Date().getFullYear();
+  const random = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
+  return `HV-${year}-${random}`;
 }
 
 function escapeHtml(str) {
@@ -1049,13 +1450,17 @@ function resetForm() {
   document.getElementById('submitForm').reset();
   document.getElementById('anonymousToggle').checked = false;
   state.isAnonymous = false;
+  state.uploadedImage = null;
   document.getElementById('identityFields').style.opacity = '1';
   document.getElementById('identityFields').style.pointerEvents = 'auto';
   document.getElementById('name').required = true;
   document.getElementById('classDept').required = true;
   document.getElementById('anonymousNote').textContent = 'Your identity will remain completely hidden from the administration.';
   document.getElementById('charCount').textContent = '0';
+  document.getElementById('dropZoneContent').classList.remove('hidden');
+  document.getElementById('imagePreview').classList.add('hidden');
   clearAllErrors();
+  generateCaptcha();
   setStep(1);
   document.querySelectorAll('.form-step, #submitSuccess').forEach(el => {
     if (el.id === 'submitSuccess') el.classList.add('hidden');
@@ -1064,23 +1469,78 @@ function resetForm() {
   document.querySelector('.form-step[data-step="1"]').classList.add('active');
 }
 
-/* ===== TRACKER ===== */
-function searchIssue(id) {
+// ============================================
+// FIRESTORE - SUBMIT ISSUE
+// ============================================
+async function submitIssue() {
+  const data = gatherFormData();
+  const sanitizedData = {
+    name: sanitize(data.name),
+    classDept: sanitize(data.classDept),
+    description: sanitize(data.description)
+  };
+
+  // Rate limiting
+  const lastSubmit = localStorage.getItem('hv_last_submit');
+  if (lastSubmit && Date.now() - parseInt(lastSubmit) < 30000) {
+    showToast('warning', 'Slow Down', 'Please wait 30 seconds before submitting another issue.');
+    return null;
+  }
+
+  const issue = {
+    id: generateComplaintId(),
+    ...sanitizedData,
+    userType: data.userType,
+    category: data.category,
+    priority: data.priority,
+    anonymous: data.anonymous,
+    status: 'Pending',
+    image: state.uploadedImage,
+    history: [{ action: 'Submitted', by: 'Anonymous Reporter', at: new Date().toISOString(), note: 'Issue received' }],
+    adminNote: '',
+    resolutionNote: '',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+
+  try {
+    await setDoc(doc(db, 'complaints', issue.id), issue);
+    await setDoc(doc(db, 'activity_log', `${issue.id}_${Date.now()}`), {
+      action: 'Issue Created',
+      issueId: issue.id,
+      category: issue.category,
+      priority: issue.priority,
+      timestamp: serverTimestamp()
+    });
+    localStorage.setItem('hv_last_submit', Date.now().toString());
+    return issue;
+  } catch (error) {
+    console.error('Submit error:', error);
+    showToast('error', 'Submission Failed', 'Please try again later.');
+    return null;
+  }
+}
+
+// ============================================
+// TRACK ISSUE
+// ============================================
+async function searchIssue(id) {
   const input = (id || document.getElementById('trackInput').value.trim()).toUpperCase();
   if (!input) { showToast('error', 'Empty Field', 'Please enter a Complaint ID.'); return; }
 
-  // Show loading
   document.getElementById('trackBtnContent').classList.add('hidden');
   document.getElementById('trackBtnLoading').classList.remove('hidden');
   document.getElementById('trackBtn').disabled = true;
 
-  setTimeout(() => {
-    const issue = state.issues.find(i => i.id.toUpperCase() === input);
+  try {
+    const docRef = doc(db, 'complaints', input);
+    const docSnap = await getDoc(docRef);
+
     document.getElementById('trackBtnContent').classList.remove('hidden');
     document.getElementById('trackBtnLoading').classList.add('hidden');
     document.getElementById('trackBtn').disabled = false;
 
-    if (!issue) {
+    if (!docSnap.exists()) {
       document.getElementById('trackResult').classList.add('hidden');
       document.getElementById('trackEmpty').innerHTML = `
         <div class="inline-flex w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/40 items-center justify-center mb-4">
@@ -1092,38 +1552,52 @@ function searchIssue(id) {
       document.getElementById('trackEmpty').classList.remove('hidden');
       return;
     }
-    renderTrackResult(issue);
-  }, 400);
+    renderTrackResult({ id: docSnap.id, ...docSnap.data() });
+  } catch (error) {
+    console.error('Track error:', error);
+    document.getElementById('trackBtnContent').classList.remove('hidden');
+    document.getElementById('trackBtnLoading').classList.add('hidden');
+    document.getElementById('trackBtn').disabled = false;
+    showToast('error', 'Lookup Failed', 'Could not fetch issue. Try again.');
+  }
 }
 
 function renderTrackResult(issue) {
   document.getElementById('trackEmpty').classList.add('hidden');
-  const statusIndex = { 'Pending': 0, 'In Progress': 1, 'Resolved': 2 }[issue.status];
+  const statusIndex = { 'Pending': 0, 'In Progress': 1, 'Resolved': 2 }[issue.status] ?? 0;
   const fillPercent = statusIndex === 0 ? 0 : statusIndex === 1 ? 50 : 100;
   const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
   const prioColor = { 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' };
-  const date = new Date(issue.date);
+  const date = issue.createdAt?.toDate ? issue.createdAt.toDate() : new Date(issue.createdAt || Date.now());
   const dateStr = date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-  const adminName = state.loggedInUser || 'Maithreyan';
+  const adminName = state.loggedInUser || ADMIN_DISPLAY_NAME;
 
-  const privacyBlocked = issue.anonymous;
-  const descriptionHtml = privacyBlocked
+  const descriptionHtml = issue.anonymous
     ? `<div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 flex items-start gap-3">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-0.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <div class="text-sm">
           <div class="font-semibold text-yellow-800 dark:text-yellow-200 mb-1">Privacy Protected</div>
-          <div class="text-yellow-700 dark:text-yellow-300">This issue was submitted anonymously. Description is hidden from public tracking to protect the reporter.</div>
+          <div class="text-yellow-700 dark:text-yellow-300">This issue was submitted anonymously. Description is hidden to protect the reporter.</div>
         </div>
       </div>`
-    : `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div><p class="text-sm">${escapeHtml(issue.description)}</p></div>`;
+    : `<div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div><p class="text-sm whitespace-pre-wrap">${escapeHtml(issue.description)}</p></div>`;
+
+  const timelineHtml = (issue.history || []).map(h => `
+    <div class="timeline-item pb-4">
+      <div class="timeline-dot"></div>
+      <div class="text-xs font-semibold text-primary-600 dark:text-primary-400">${h.action}</div>
+      <div class="text-sm font-medium mt-0.5">${h.note || ''}</div>
+      <div class="text-xs text-ink-500 mt-0.5">${new Date(h.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div>
+    </div>
+  `).join('');
 
   document.getElementById('trackResult').innerHTML = `
-    <div class="bg-white dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-200 dark:border-ink-700 p-6 sm:p-8 animate-fade-in-up">
+    <div class="glass-card rounded-2xl shadow-soft p-6 sm:p-8 animate-fade-in-up">
       <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
         <div>
           <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Complaint ID</div>
-          <div class="text-2xl sm:text-3xl font-extrabold gradient-text">#${issue.id}</div>
+          <div class="text-2xl sm:text-3xl font-extrabold gradient-text font-mono">#${issue.id}</div>
           <div class="text-xs text-ink-500 mt-1">Submitted on ${dateStr} at ${timeStr}</div>
         </div>
         <div class="flex flex-col items-end gap-2">
@@ -1137,15 +1611,15 @@ function renderTrackResult(issue) {
           <div class="stepper-fill" style="left: 8%; width: ${fillPercent * 0.84}%;"></div>
           <div class="grid grid-cols-3 gap-2 relative">
             <div class="text-center">
-              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 0 ? 'bg-gradient-to-br from-primary-600 to-teal-500' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 0 ? 'premium-gradient' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
                 ${statusIndex > 0 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'}
               </div>
               <div class="text-xs font-bold mt-2">Pending</div>
               <div class="text-[10px] text-ink-500">Received</div>
             </div>
             <div class="text-center">
-              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 1 ? 'bg-gradient-to-br from-primary-600 to-teal-500' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
-                ${statusIndex > 1 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/><path d="M2 12h4"/></svg>'}
+              <div class="w-10 h-10 mx-auto rounded-full ${statusIndex >= 1 ? 'premium-gradient' : 'bg-ink-200 dark:bg-ink-700'} flex items-center justify-center text-white shadow-soft relative z-10">
+                ${statusIndex > 1 ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.4 7.4-2.8-2.8"/></svg>'}
               </div>
               <div class="text-xs font-bold mt-2">In Progress</div>
               <div class="text-[10px] text-ink-500">Being worked on</div>
@@ -1161,6 +1635,13 @@ function renderTrackResult(issue) {
         </div>
       </div>
       ${descriptionHtml}
+      ${issue.image ? `<div class="mt-4"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Attachment</div><img src="${issue.image}" class="rounded-xl max-h-64 border border-ink-200 dark:border-ink-700"></div>` : ''}
+      ${(issue.history && issue.history.length > 0) ? `
+        <div class="mt-6 pt-6 border-t border-ink-200 dark:border-ink-700">
+          <div class="text-sm font-bold mb-4 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg> Activity Timeline</div>
+          <div class="space-y-1">${timelineHtml}</div>
+        </div>
+      ` : ''}
       ${issue.status === 'Resolved' && issue.resolutionNote ? `
         <div class="mt-4 bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-900/20 dark:to-teal-900/20 border border-green-200 dark:border-green-800 rounded-xl p-5">
           <div class="flex items-center gap-2 mb-2">
@@ -1168,41 +1649,68 @@ function renderTrackResult(issue) {
             <div class="font-bold text-green-800 dark:text-green-200">Resolution Remark</div>
           </div>
           <p class="text-sm text-green-700 dark:text-green-300">${escapeHtml(issue.resolutionNote)}</p>
-          <div class="text-xs text-green-600 dark:text-green-400 mt-2 italic">— ${escapeHtml(adminName)}, Health Minister</div>
+          <div class="text-xs text-green-600 dark:text-green-400 mt-2 italic">— ${escapeHtml(adminName)}</div>
         </div>` : ''}
     </div>
   `;
   document.getElementById('trackResult').classList.remove('hidden');
 }
 
-/* ===== ADMIN ===== */
-function isAdminLoggedIn() { return sessionStorage.getItem(STORAGE.admin) === '1'; }
-
-function loginAdmin(user, pass) {
-  if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
-    sessionStorage.setItem(STORAGE.admin, '1');
-    sessionStorage.setItem(STORAGE.adminName, user);
-    state.loggedInUser = user;
+// ============================================
+// AUTH
+// ============================================
+async function loginAdmin(email, password) {
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    state.loggedInUser = userCredential.user.displayName || userCredential.user.email.split('@')[0];
     return true;
+  } catch (error) {
+    console.error('Login error:', error);
+    return false;
   }
-  return false;
 }
 
-function logoutAdmin() {
-  sessionStorage.removeItem(STORAGE.admin);
-  sessionStorage.removeItem(STORAGE.adminName);
-  state.loggedInUser = null;
-  document.getElementById('adminDashboard').classList.add('hidden');
-  document.getElementById('adminLogin').classList.remove('hidden');
-  document.getElementById('loginUser').value = '';
-  document.getElementById('loginPass').value = '';
-  showToast('info', 'Logged Out', 'You have been signed out successfully.');
+async function logoutAdmin() {
+  try {
+    await signOut(auth);
+    state.loggedInUser = null;
+    if (unsubscribeIssues) { unsubscribeIssues(); unsubscribeIssues = null; }
+    document.getElementById('adminDashboard').classList.add('hidden');
+    document.getElementById('adminLogin').classList.remove('hidden');
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+    showToast('info', 'Logged Out', 'You have been signed out successfully.');
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
 }
 
-let categoryChart, resolutionChart;
+// ============================================
+// REAL-TIME LISTENER
+// ============================================
+function subscribeToIssues() {
+  if (unsubscribeIssues) unsubscribeIssues();
+  const q = query(collection(db, 'complaints'), orderBy('createdAt', 'desc'));
+  unsubscribeIssues = onSnapshot(q, (snapshot) => {
+    const previousCount = state.issues.length;
+    state.issues = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (state.currentPage === 'admin' && auth.currentUser) {
+      renderDashboard();
+      if (state.issues.length > previousCount) {
+        showToast('info', 'New Issue', `${state.issues.length - previousCount} new complaint(s) received.`);
+      }
+    }
+  }, (error) => {
+    console.error('Snapshot error:', error);
+    showToast('error', 'Connection Error', 'Could not load issues.');
+  });
+}
 
+// ============================================
+// DASHBOARD
+// ============================================
 function renderDashboard() {
-  if (!isAdminLoggedIn()) {
+  if (!auth.currentUser) {
     document.getElementById('adminDashboard').classList.add('hidden');
     document.getElementById('adminLogin').classList.remove('hidden');
     return;
@@ -1210,11 +1718,9 @@ function renderDashboard() {
   document.getElementById('adminLogin').classList.add('hidden');
   document.getElementById('adminDashboard').classList.remove('hidden');
 
-  // Set dynamic admin name
-  const adminName = state.loggedInUser || sessionStorage.getItem(STORAGE.adminName) || 'Admin';
-  document.getElementById('adminGreeting').textContent = adminName;
+  state.loggedInUser = auth.currentUser.displayName || auth.currentUser.email.split('@')[0] || 'Admin';
+  document.getElementById('adminGreeting').textContent = state.loggedInUser;
 
-  // Show skeletons briefly to indicate loading
   document.getElementById('kpiSkeleton').classList.remove('hidden');
   document.getElementById('chartsSkeleton').classList.remove('hidden');
   document.getElementById('kpiCards').classList.add('hidden');
@@ -1226,7 +1732,6 @@ function renderDashboard() {
     const progress = state.issues.filter(i => i.status === 'In Progress').length;
     const resolved = state.issues.filter(i => i.status === 'Resolved').length;
 
-    // Animate numbers
     animateNumber('kpiTotal', total);
     animateNumber('kpiPending', pending);
     animateNumber('kpiProgress', progress);
@@ -1283,9 +1788,9 @@ function renderCharts() {
   const resolved = new Array(12).fill(0);
   const now = new Date();
   state.issues.forEach(i => {
-    const d = new Date(i.date);
-    if (d.getFullYear() === now.getFullYear()) {
-      const m = d.getMonth();
+    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt);
+    if (ts.getFullYear() === now.getFullYear()) {
+      const m = ts.getMonth();
       submitted[m]++;
       if (i.status === 'Resolved') resolved[m]++;
     }
@@ -1329,7 +1834,11 @@ function getFilteredIssues() {
       (i.name || '').toLowerCase().includes(s)
     );
   }
-  if (state.sortBy === 'date') filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+  if (state.sortBy === 'date') filtered.sort((a, b) => {
+    const da = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt);
+    const db = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt);
+    return db - da;
+  });
   else if (state.sortBy === 'priority') {
     const order = { 'High': 0, 'Medium': 1, 'Low': 2 };
     filtered.sort((a, b) => order[a.priority] - order[b.priority]);
@@ -1377,8 +1886,8 @@ function renderTickets() {
 
   const tbody = document.getElementById('ticketTableBody');
   tbody.innerHTML = filtered.map(i => {
-    const d = new Date(i.date);
-    const ds = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt || Date.now());
+    const ds = ts.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
     return `
       <tr class="hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors" data-id="${i.id}">
         <td class="px-5 py-3 font-mono font-bold text-primary-600 dark:text-primary-400">#${i.id}</td>
@@ -1402,8 +1911,8 @@ function renderTickets() {
 
   const cards = document.getElementById('ticketCardsContainer');
   cards.innerHTML = filtered.map(i => {
-    const d = new Date(i.date);
-    const ds = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt || Date.now());
+    const ds = ts.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
     return `
       <div class="p-4 hover:bg-ink-50 dark:hover:bg-ink-900/50 cursor-pointer transition-colors manage-card" data-id="${i.id}">
         <div class="flex items-start justify-between gap-2 mb-2">
@@ -1426,25 +1935,31 @@ function renderTickets() {
   document.querySelectorAll('.manage-btn, .manage-card').forEach(el => {
     el.addEventListener('click', e => { e.stopPropagation(); openTicketModal(el.dataset.id); });
   });
-  document.querySelectorAll('#ticketTableBody tr').forEach(tr => {
-    tr.addEventListener('click', () => openTicketModal(tr.dataset.id));
-  });
 }
 
-function openTicketModal(id) {
+async function openTicketModal(id) {
   const issue = state.issues.find(i => i.id === id);
   if (!issue) return;
   const catEmoji = { 'Cleanliness': '🧹', 'Washroom Issues': '🚻', 'Drinking Water': '💧', 'Waste Management': '♻️', 'Classroom Hygiene': '🏫', 'Health & Safety': '⚕️', 'Other': '📝' };
   const prioBadge = { 'High': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300', 'Medium': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300', 'Low': 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' };
-  const d = new Date(issue.date);
-  const ds = d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  const ts = issue.createdAt?.toDate ? issue.createdAt.toDate() : new Date(issue.createdAt);
+  const ds = ts.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+  const historyHtml = (issue.history || []).map(h => `
+    <div class="timeline-item pb-3">
+      <div class="timeline-dot"></div>
+      <div class="text-xs font-semibold text-primary-600 dark:text-primary-400">${h.action}</div>
+      <div class="text-sm mt-0.5">${h.note || ''}</div>
+      <div class="text-xs text-ink-500 mt-0.5">${new Date(h.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} • ${h.by || 'System'}</div>
+    </div>
+  `).join('');
 
   document.getElementById('modalBody').innerHTML = `
     <div class="p-6 sm:p-8">
       <div class="flex items-start justify-between gap-3 mb-5 pb-5 border-b border-ink-200 dark:border-ink-700">
         <div>
           <div class="text-xs font-semibold text-ink-500 uppercase mb-1">Complaint ID</div>
-          <div class="text-2xl font-extrabold gradient-text">#${issue.id}</div>
+          <div class="text-2xl font-extrabold gradient-text font-mono">#${issue.id}</div>
           <div class="text-xs text-ink-500 mt-1">${ds}</div>
         </div>
         <button onclick="closeModal()" aria-label="Close" class="w-9 h-9 rounded-lg bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 flex items-center justify-center transition-colors">
@@ -1459,9 +1974,11 @@ function openTicketModal(id) {
       </div>
       <div class="mb-5">
         <div class="text-xs font-semibold text-ink-500 uppercase mb-2">Description</div>
-        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4 text-sm">${escapeHtml(issue.description)}</div>
+        <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-4 text-sm whitespace-pre-wrap">${escapeHtml(issue.description)}</div>
       </div>
-      <div class="space-y-4">
+      ${issue.image ? `<div class="mb-5"><div class="text-xs font-semibold text-ink-500 uppercase mb-2">Attachment</div><img src="${issue.image}" class="rounded-xl max-h-64 w-full object-cover border border-ink-200 dark:border-ink-700"></div>` : ''}
+      ${historyHtml ? `<div class="mb-5"><div class="text-xs font-semibold text-ink-500 uppercase mb-3">Activity Timeline</div><div class="space-y-1">${historyHtml}</div></div>` : ''}
+      <div class="space-y-4 border-t border-ink-200 dark:border-ink-700 pt-5">
         <div>
           <label class="block text-sm font-semibold mb-2">Update Status</label>
           <select id="statusSelect" class="custom-select w-full px-4 py-2.5 rounded-lg border border-ink-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm">
@@ -1480,7 +1997,7 @@ function openTicketModal(id) {
         </div>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 mt-6 pt-5 border-t border-ink-200 dark:border-ink-700">
-        <button onclick="saveTicket('${issue.id}')" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:from-primary-700 hover:to-teal-600 text-white font-semibold rounded-xl shadow-lg transition-all">
+        <button id="saveTicketBtn" data-id="${issue.id}" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 premium-gradient hover:shadow-glow-lg text-white font-semibold rounded-xl shadow-lg transition-all">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           Save Changes
         </button>
@@ -1490,38 +2007,154 @@ function openTicketModal(id) {
   `;
   document.getElementById('modal').classList.add('show');
   document.body.style.overflow = 'hidden';
+  document.getElementById('saveTicketBtn').addEventListener('click', e => saveTicket(e.currentTarget.dataset.id));
 }
 
-function saveTicket(id) {
+async function saveTicket(id) {
   const issue = state.issues.find(i => i.id === id);
   if (!issue) return;
   const newStatus = document.getElementById('statusSelect').value;
   const adminNote = document.getElementById('adminNoteInput').value.trim();
   const resolutionNote = document.getElementById('resolutionInput').value.trim();
-  issue.status = newStatus;
-  issue.adminNote = adminNote;
-  issue.resolutionNote = resolutionNote;
-  saveIssues();
-  closeModal();
-  renderDashboard();
-  showToast('success', 'Issue Updated', `#${id} has been updated successfully.`);
+
+  const history = issue.history || [];
+  if (newStatus !== issue.status) {
+    history.push({ action: `Status changed to ${newStatus}`, by: state.loggedInUser || ADMIN_DISPLAY_NAME, at: new Date().toISOString(), note: '' });
+  }
+  if (resolutionNote && newStatus === 'Resolved' && resolutionNote !== issue.resolutionNote) {
+    history.push({ action: 'Resolution remark added', by: state.loggedInUser || ADMIN_DISPLAY_NAME, at: new Date().toISOString(), note: resolutionNote });
+  }
+
+  const updates = {
+    status: newStatus,
+    adminNote,
+    resolutionNote,
+    history,
+    updatedAt: serverTimestamp()
+  };
+
+  try {
+    await updateDoc(doc(db, 'complaints', id), updates);
+    await setDoc(doc(db, 'activity_log', `${id}_${Date.now()}`), {
+      action: `Issue Updated`,
+      issueId: id,
+      newStatus,
+      by: state.loggedInUser || ADMIN_DISPLAY_NAME,
+      timestamp: serverTimestamp()
+    });
+    closeModal();
+    showToast('success', 'Issue Updated', `#${id} has been updated successfully.`);
+  } catch (error) {
+    console.error('Save error:', error);
+    showToast('error', 'Update Failed', 'Could not save changes.');
+  }
 }
 
-function closeModal() {
+window.closeModal = function() {
   document.getElementById('modal').classList.remove('show');
   document.body.style.overflow = '';
+};
+
+// ============================================
+// EXPORT
+// ============================================
+function exportToCSV() {
+  const filtered = getFilteredIssues();
+  if (filtered.length === 0) {
+    showToast('warning', 'No Data', 'There are no issues to export.');
+    return;
+  }
+  const headers = ['ID', 'Date', 'Reporter', 'Class/Dept', 'Type', 'Category', 'Priority', 'Status', 'Description', 'Anonymous'];
+  const rows = filtered.map(i => {
+    const ts = i.createdAt?.toDate ? i.createdAt.toDate() : new Date(i.createdAt);
+    return [
+      i.id,
+      ts.toISOString(),
+      i.name,
+      i.classDept,
+      i.userType,
+      i.category,
+      i.priority,
+      i.status,
+      (i.description || '').replace(/"/g, '""'),
+      i.anonymous ? 'Yes' : 'No'
+    ];
+  });
+  const csv = [headers, ...rows].map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `health-voice-export-${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('success', 'Exported!', `${filtered.length} records exported to CSV.`);
 }
 
-/* ===== INIT ===== */
-document.addEventListener('DOMContentLoaded', () => {
-  checkVersion();
-  initTheme();
-  loadIssues();
+async function showActivityLog() {
+  try {
+    const q = query(collection(db, 'activity_log'), orderBy('timestamp', 'desc'));
+    const snapshot = await getDocs(q);
+    const logs = snapshot.docs.map(d => d.data()).slice(0, 50);
 
-  // Restore logged-in user
-  if (isAdminLoggedIn()) {
-    state.loggedInUser = sessionStorage.getItem(STORAGE.adminName) || 'Admin';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold">Activity Log</h2>
+            <p class="text-sm text-ink-500">Recent system activities</p>
+          </div>
+          <button onclick="closeModal()" class="w-9 h-9 rounded-lg bg-ink-100 dark:bg-ink-700 hover:bg-ink-200 dark:hover:bg-ink-600 flex items-center justify-center transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="space-y-2 max-h-96 overflow-y-auto">
+          ${logs.length === 0 ? '<p class="text-center text-sm text-ink-500 py-8">No activity yet</p>' :
+            logs.map(l => {
+              const ts = l.timestamp?.toDate ? l.timestamp.toDate() : new Date(l.timestamp);
+              return `
+                <div class="bg-ink-50 dark:bg-ink-900 rounded-xl p-3">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-sm font-semibold">${l.action}</span>
+                    <span class="text-xs text-ink-500">${ts.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+                  </div>
+                  <div class="text-xs text-ink-600 dark:text-ink-400">${l.issueId ? `Issue: #${l.issueId}` : ''} ${l.by ? `• By: ${l.by}` : ''}</div>
+                </div>
+              `;
+            }).join('')}
+        </div>
+      </div>
+    `;
+    document.getElementById('modal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  } catch (error) {
+    console.error('Activity log error:', error);
+    showToast('error', 'Error', 'Could not load activity log.');
   }
+}
+
+// ============================================
+// INIT
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  generateCaptcha();
+  setupImageUpload();
+
+  // Auth state listener
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      state.loggedInUser = user.displayName || user.email.split('@')[0] || 'Admin';
+      if (state.currentPage === 'admin') {
+        document.getElementById('adminLogin').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        document.getElementById('adminGreeting').textContent = state.loggedInUser;
+      }
+      subscribeToIssues();
+    } else {
+      if (unsubscribeIssues) { unsubscribeIssues(); unsubscribeIssues = null; }
+    }
+  });
 
   document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
@@ -1536,6 +2169,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-nav]').forEach(el => {
     el.addEventListener('click', e => { e.preventDefault(); navigate(el.dataset.nav); });
+  });
+
+  // Command palette
+  document.getElementById('commandPaletteBtn').addEventListener('click', openCommandPalette);
+  document.getElementById('commandInput').addEventListener('input', e => renderCommandResults(e.target.value));
+  document.getElementById('commandPalette').addEventListener('click', e => {
+    if (e.target.id === 'commandPalette') closeCommandPalette();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      openCommandPalette();
+    }
+    if (e.key === 'Escape') {
+      closeCommandPalette();
+      closeModal();
+    }
   });
 
   // Anonymous toggle
@@ -1559,7 +2209,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Real-time character counter
   const descEl = document.getElementById('description');
   const charCountEl = document.getElementById('charCount');
   descEl.addEventListener('input', () => {
@@ -1570,11 +2219,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('name').addEventListener('input', () => clearFieldError('name', 'nameError'));
   document.getElementById('classDept').addEventListener('input', () => clearFieldError('classDept', 'classDeptError'));
   document.querySelectorAll('input[name="userType"]').forEach(el => el.addEventListener('change', () => {
-    const ue = document.getElementById('userTypeError'); if (ue) ue.innerHTML = '';
+    document.getElementById('userTypeError').innerHTML = '';
   }));
   document.querySelectorAll('input[name="priority"]').forEach(el => el.addEventListener('change', () => {
-    const pe = document.getElementById('priorityError'); if (pe) pe.innerHTML = '';
+    document.getElementById('priorityError').innerHTML = '';
   }));
+  document.getElementById('captchaAnswer').addEventListener('input', () => clearFieldError('captchaAnswer', 'captchaError'));
 
   document.querySelectorAll('.btn-next').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1588,40 +2238,30 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => { setStep(state.currentStep - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   });
 
-  // Form submit with loading state
-  document.getElementById('submitForm').addEventListener('submit', e => {
+  document.getElementById('submitForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const data = gatherFormData();
-    const newId = generateId();
-    const issue = {
-      id: newId, ...data,
-      status: 'Pending',
-      date: new Date().toISOString(),
-      adminNote: '',
-      resolutionNote: ''
-    };
-
-    // Show loading
     document.getElementById('submitBtnContent').classList.add('hidden');
     document.getElementById('submitBtnLoading').classList.remove('hidden');
     document.getElementById('submitBtn').disabled = true;
 
-    setTimeout(() => {
-      state.issues.unshift(issue);
-      saveIssues();
+    const issue = await submitIssue();
+
+    document.getElementById('submitBtnContent').classList.remove('hidden');
+    document.getElementById('submitBtnLoading').classList.add('hidden');
+    document.getElementById('submitBtn').disabled = false;
+
+    if (issue) {
       document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
       document.getElementById('submitSuccess').classList.remove('hidden');
-      document.getElementById('generatedId').textContent = '#' + newId;
+      document.getElementById('generatedId').textContent = '#' + issue.id;
       document.getElementById('progressFill').style.width = '100%';
       document.querySelectorAll('.step-circle').forEach(c => {
         c.className = 'step-circle w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-soft';
         c.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
       });
-      document.getElementById('submitBtnContent').classList.remove('hidden');
-      document.getElementById('submitBtnLoading').classList.add('hidden');
-      document.getElementById('submitBtn').disabled = false;
-      showToast('success', 'Issue Submitted!', `Your Complaint ID is ${newId}`);
-    }, 600);
+      launchConfetti();
+      showToast('success', 'Issue Submitted!', `Your Complaint ID is ${issue.id}`);
+    }
   });
 
   document.getElementById('copyIdBtn').addEventListener('click', () => {
@@ -1632,37 +2272,39 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('trackNowBtn').addEventListener('click', () => {
     const id = document.getElementById('generatedId').textContent.replace('#', '');
     navigate('track');
-    setTimeout(() => { document.getElementById('trackInput').value = id; searchIssue(id); }, 100);
+    setTimeout(() => { document.getElementById('trackInput').value = id; searchIssue(id); }, 200);
   });
   document.getElementById('newSubmitBtn').addEventListener('click', resetForm);
 
   document.getElementById('trackBtn').addEventListener('click', () => searchIssue());
   document.getElementById('trackInput').addEventListener('keypress', e => { if (e.key === 'Enter') searchIssue(); });
 
-  // Login with loading state
-  document.getElementById('loginForm').addEventListener('submit', e => {
+  document.getElementById('loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     const u = document.getElementById('loginUser').value.trim();
     const p = document.getElementById('loginPass').value;
+    const email = u.includes('@') ? u : `${u.toLowerCase()}@healthvoice.com`;
 
     document.getElementById('loginBtnContent').classList.add('hidden');
     document.getElementById('loginBtnLoading').classList.remove('hidden');
     document.getElementById('loginBtn').disabled = true;
 
-    setTimeout(() => {
-      if (loginAdmin(u, p)) {
-        showToast('success', 'Welcome Back', 'Signed in successfully.');
-        renderDashboard();
-      } else {
-        showToast('error', 'Login Failed', 'Invalid credentials. Please try again.');
-      }
-      document.getElementById('loginBtnContent').classList.remove('hidden');
-      document.getElementById('loginBtnLoading').classList.add('hidden');
-      document.getElementById('loginBtn').disabled = false;
-    }, 500);
+    const success = await loginAdmin(email, p);
+
+    document.getElementById('loginBtnContent').classList.remove('hidden');
+    document.getElementById('loginBtnLoading').classList.add('hidden');
+    document.getElementById('loginBtn').disabled = false;
+
+    if (success) {
+      showToast('success', 'Welcome Back', 'Signed in successfully.');
+    } else {
+      showToast('error', 'Login Failed', 'Invalid credentials. Please try again.');
+    }
   });
 
   document.getElementById('logoutBtn').addEventListener('click', logoutAdmin);
+  document.getElementById('exportBtn').addEventListener('click', exportToCSV);
+  document.getElementById('activityLogBtn').addEventListener('click', showActivityLog);
 
   document.getElementById('adminSearch').addEventListener('input', e => { state.filters.search = e.target.value; renderTickets(); });
   document.getElementById('filterCategory').addEventListener('change', e => { state.filters.category = e.target.value; renderTickets(); });
@@ -1674,12 +2316,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-  // Handle initial route
+  // PWA install
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const btn = document.getElementById('installPwaBtn');
+    btn.classList.remove('hidden');
+    btn.classList.add('inline-flex');
+    btn.addEventListener('click', async () => {
+      btn.classList.add('hidden');
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') showToast('success', 'Installed!', 'Health Voice is now installed.');
+      deferredPrompt = null;
+    });
+  });
+
+  // Resize handler for confetti canvas
+  window.addEventListener('resize', () => {
+    const canvas = document.getElementById('confettiCanvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
   handleRouting();
-
-  if (isAdminLoggedIn()) renderDashboard();
+  setTimeout(initScrollReveal, 200);
 });
 </script>
 </body>
